@@ -25,7 +25,7 @@ jobs:
       - name: Cài đặt Node.js LTS
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
 
       - name: Cài đặt Java JDK 21
         uses: actions/setup-java@v4
@@ -34,12 +34,23 @@ jobs:
           java-version: '21'
 
       - name: Cấu hình Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          sudo chown -R "$USER:$USER" "${SDK_DIR}"
+          echo "ANDROID_HOME=${SDK_DIR}" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=${SDK_DIR}" >> "$GITHUB_ENV"
+          SDKMANAGER=$(find "${SDK_DIR}" -name sdkmanager -type f | head -n 1)
+          if [ -n "${SDKMANAGER}" ]; then
+            yes | "${SDKMANAGER}" --sdk_root="${SDK_DIR}" --licenses > /dev/null || true
+          fi
 
       - name: Cài đặt gói phụ thuộc npm (tương thích Linux)
         run: |
           rm -rf node_modules package-lock.json
           npm install
+          if [ -f node_modules/esbuild/install.js ]; then
+            node node_modules/esbuild/install.js
+          fi
 
       - name: Chạy kiểm tra kiểu và kiểm thử đơn vị
         run: |
@@ -57,7 +68,7 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon
 
       - name: Đổi tên tệp APK theo số phiên bản
         id: meta
@@ -76,10 +87,11 @@ jobs:
           path: ${{ steps.meta.outputs.apk_name }}
           retention-days: 30
 
-      - name: Phát hành trực tiếp file APK tại mục Releases (khi có thẻ v*)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Phát hành trực tiếp file APK tại mục Releases
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ steps.meta.outputs.version }}
+          name: Ma Sói Từ Khóa v${{ steps.meta.outputs.version }}
           files: |
             ${{ steps.meta.outputs.apk_name }}
             MaSoiTuKhoa-latest.apk
