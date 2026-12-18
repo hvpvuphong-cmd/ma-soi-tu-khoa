@@ -1,0 +1,15 @@
+node_modules
+dist
+.dev.vars
+.wrangler
+*.local
+.DS_Store
+Thumbs.db
+android/.gradle
+android/build
+android/app/build
+android/capacitor-cordova-android-plugins/build
+android/local.properties
+*.apk
+*.aab
+*.docx

@@ -1,0 +1,9 @@
+{
+  "appId": "vn.masoituduy.app",
+  "appName": "Ma Sói Từ Khóa",
+  "webDir": "dist",
+  "backgroundColor": "#020617",
+  "android": {
+    "backgroundColor": "#020617"
+  }
+}

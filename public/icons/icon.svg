@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#020617"/>
+  <circle cx="256" cy="256" r="184" fill="#0f172a" stroke="#fbbf24" stroke-width="14"/>
+  <!-- Tai sói & mặt sói tối giản -->
+  <path d="M156 144 L196 220 L316 220 L356 144 L344 276 L256 368 L168 276 Z" fill="#fbbf24"/>
+  <!-- Đôi mắt sắc -->
+  <polygon points="196,256 236,270 206,282" fill="#020617"/>
+  <polygon points="316,256 276,270 306,282" fill="#020617"/>
+  <!-- Mũi sói -->
+  <polygon points="242,324 270,324 256,344" fill="#020617"/>
+</svg>

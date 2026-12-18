@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Ma Sói Từ Khóa</string>
+    <string name="title_activity_main">Ma Sói Từ Khóa</string>
+    <string name="package_name">vn.masoituduy.app</string>
+    <string name="custom_url_scheme">vn.masoituduy.app</string>
+</resources>

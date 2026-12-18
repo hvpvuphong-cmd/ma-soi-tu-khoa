@@ -1,0 +1,86 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      api_base_url:
+        description: 'Link Cloudflare Worker (VD: https://ma-soi-tu-khoa.<ten>.workers.dev). Để trống nếu chỉ chơi 120 cặp từ ngoại tuyến.'
+        required: false
+        default: ''
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*.*.*'
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Tải mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Cài đặt Node.js LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Cài đặt Java JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Cấu hình Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Cài đặt gói phụ thuộc npm (tương thích Linux)
+        run: |
+          rm -rf node_modules package-lock.json
+          npm install
+
+      - name: Chạy kiểm tra kiểu và kiểm thử đơn vị
+        run: |
+          npm run typecheck
+          npm test
+
+      - name: Đóng gói giao diện Web và đồng bộ sang dự án Android
+        env:
+          VITE_API_BASE_URL: ${{ inputs.api_base_url || vars.VITE_API_BASE_URL || '' }}
+        run: |
+          npm run build
+          npx cap sync android
+
+      - name: Biên dịch tệp cài đặt Android (.apk)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Đổi tên tệp APK theo số phiên bản
+        id: meta
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          APK_NAME="MaSoiTuKhoa-v${VERSION}.apk"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "${APK_NAME}"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "MaSoiTuKhoa-latest.apk"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "apk_name=${APK_NAME}" >> "$GITHUB_OUTPUT"
+
+      - name: Tải tệp APK lên mục Artifacts để tải về máy
+        uses: actions/upload-artifact@v4
+        with:
+          name: MaSoiTuKhoa-APK-v${{ steps.meta.outputs.version }}
+          path: ${{ steps.meta.outputs.apk_name }}
+          retention-days: 30
+
+      - name: Phát hành trực tiếp file APK tại mục Releases (khi có thẻ v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ${{ steps.meta.outputs.apk_name }}
+            MaSoiTuKhoa-latest.apk
+          generate_release_notes: true
