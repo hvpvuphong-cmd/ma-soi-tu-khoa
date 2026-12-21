@@ -1,11 +1,13 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
+  countRemainingFallbackPairs,
   countUnusedCachedPairs,
   prefetchIfNeeded,
   resetPairServiceCooldown,
   selectWordPairInstant,
+  TOTAL_FALLBACK_PAIRS_COUNT,
 } from '../../services/pairService';
-import type { WordPair } from '../types';
+import { canonicalPairKey, type WordPair } from '../types';
 
 afterEach(() => {
   resetPairServiceCooldown();
@@ -140,5 +142,38 @@ describe('pairService: chọn từ tức thì và nạp nền êm ái', () => {
     expect(mockFetch).toHaveBeenCalledTimes(1);
     expect(r1).toHaveLength(2);
     expect(r2).toHaveLength(2);
+  });
+
+  it('loại trừ vĩnh viễn các cặp từ trong permanentUsedPairs khỏi cả kho AI và kho 520 cặp trên máy', () => {
+    expect(TOTAL_FALLBACK_PAIRS_COUNT).toBe(520);
+    const stats0 = countRemainingFallbackPairs([], []);
+    expect(stats0).toEqual({ remaining: 520, total: 520 });
+
+    const statsAfter2 = countRemainingFallbackPairs(
+      ['phở bò|bún bò huế'],
+      ['bún bò huế|phở bò', 'áo mưa|ô cầm tay'],
+    );
+    expect(statsAfter2).toEqual({ remaining: 518, total: 520 });
+
+    const aiLocked: WordPair = {
+      wordA: 'Phở bò',
+      wordB: 'Bún bò Huế',
+      category: 'Ẩm thực',
+      difficulty: 'de',
+      hintWhyClose: 'Cùng món nước ăn sáng.',
+    };
+
+    for (let i = 0; i < 30; i++) {
+      const picked = selectWordPairInstant({
+        cachedPairs: [aiLocked],
+        usedPairs: [],
+        permanentUsedPairs: ['bún bò huế|phở bò'],
+        theme: 'Ẩm thực',
+        difficulty: 'de',
+      });
+      expect(
+        canonicalPairKey(picked.pair.wordA, picked.pair.wordB),
+      ).not.toBe(canonicalPairKey('Phở bò', 'Bún bò Huế'));
+    }
   });
 });

@@ -309,4 +309,34 @@ describe('Cloudflare Worker: /api/generate-pair và hậu kiểm Gemini', () => 
       apkDownloadUrl: 'https://example.com/MaSoi-v1.3.0.apk',
     });
   });
+
+  it('khởi tạo phòng chơi Online 6 chữ số tại POST /api/rooms/create', async () => {
+    const stubFetch = vi
+      .fn()
+      .mockResolvedValueOnce(new Response('{}', { status: 404 }))
+      .mockResolvedValueOnce(new Response('{"ok":true}', { status: 200 }));
+
+    const env = createMockEnv({
+      GAME_ROOMS: {
+        idFromName: vi.fn().mockReturnValue('mock-do-id'),
+        get: vi.fn().mockReturnValue({ fetch: stubFetch }),
+      } as unknown as DurableObjectNamespace,
+    });
+
+    const res = await worker.fetch(
+      new Request('https://masoi.example/api/rooms/create', {
+        method: 'POST',
+        headers: { Origin: 'https://localhost' },
+      }),
+      env,
+    );
+
+    expect(res.status).toBe(200);
+    expect(res.headers.get('Access-Control-Allow-Origin')).toBe(
+      'https://localhost',
+    );
+    const data = (await res.json()) as { roomId: string };
+    expect(data.roomId).toMatch(/^\d{6}$/);
+    expect(stubFetch).toHaveBeenCalledTimes(2);
+  });
 });

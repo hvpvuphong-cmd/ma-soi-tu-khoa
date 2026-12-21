@@ -1,14 +1,14 @@
 import { createInitialState } from './gameReducer';
-import type {
-  Difficulty,
-  EliminationReveal,
-  GameConfig,
-  GameState,
-  Phase,
-  Player,
-  Role,
-  WhiteGuessTrigger,
-  WordPair,
+import {
+  buildTwoCycleTurnQueue,
+   type Difficulty,
+  type EliminationReveal,
+  type GameConfig,
+  type GameState,
+  type Phase,
+  type Player,
+  type Role,
+  type WordPair,
 } from './types';
 
 export const STORAGE_KEY = 'masoi_word_state_v1';
@@ -25,13 +25,11 @@ const VALID_PHASES: readonly Phase[] = [
   'DISTRIBUTING',
   'DISCUSSING',
   'VOTING',
-  'WHITE_GUESS',
   'RESULT',
 ];
 
 const VALID_ROLES: readonly Role[] = ['civilian', 'wolf', 'white'];
 const VALID_DIFFICULTIES: readonly Difficulty[] = ['de', 'trung_binh', 'kho'];
-const VALID_TRIGGERS: readonly WhiteGuessTrigger[] = ['ELIMINATED', 'FINAL_TWO'];
 
 function isRecord(val: unknown): val is Record<string, unknown> {
   return typeof val === 'object' && val !== null && !Array.isArray(val);
@@ -109,21 +107,16 @@ function isValidGameState(val: unknown): val is GameState {
     return false;
   }
   if (
-    val.pendingEliminatedId !== null &&
-    typeof val.pendingEliminatedId !== 'string'
-  ) {
-    return false;
-  }
-  if (
-    val.whiteGuessTrigger !== null &&
-    !VALID_TRIGGERS.includes(val.whiteGuessTrigger as WhiteGuessTrigger)
-  ) {
-    return false;
-  }
-  if (
     val.recentElimination !== undefined &&
     val.recentElimination !== null &&
     !isValidEliminationReveal(val.recentElimination)
+  ) {
+    return false;
+  }
+  if (
+    val.roundNotice !== undefined &&
+    val.roundNotice !== null &&
+    typeof val.roundNotice !== 'string'
   ) {
     return false;
   }
@@ -146,19 +139,12 @@ function isValidGameState(val: unknown): val is GameState {
     return false;
   }
 
-  // Kiểm tra bất biến theo pha để tránh crash UI khi dữ liệu dở dang
   const phase = val.phase as Phase;
   if (phase !== 'SETUP') {
     if (val.players.length < 5 || !val.currentPair) return false;
     if (
       phase === 'DISTRIBUTING' &&
       val.distributeIndex >= val.players.length
-    ) {
-      return false;
-    }
-    if (
-      phase === 'WHITE_GUESS' &&
-      (!val.pendingEliminatedId || !val.whiteGuessTrigger)
     ) {
       return false;
     }
@@ -192,9 +178,32 @@ export function loadGameState(storage?: StorageLike | null): GameState {
       return createInitialState();
     }
 
+    const rawQueue = (parsed as Partial<GameState>).turnQueueIds;
+    const turnQueueIds =
+      Array.isArray(rawQueue) &&
+      rawQueue.length > 0 &&
+      rawQueue.every((id) => typeof id === 'string')
+        ? rawQueue
+        : parsed.phase === 'DISCUSSING'
+          ? buildTwoCycleTurnQueue(parsed.players, parsed.firstSpeakerId)
+          : [];
+    const rawCursor = (parsed as Partial<GameState>).turnCursor;
+    const turnCursor =
+      typeof rawCursor === 'number' &&
+      rawCursor >= 0 &&
+      rawCursor < Math.max(1, turnQueueIds.length)
+        ? rawCursor
+        : 0;
+
     return {
       ...parsed,
+      turnQueueIds,
+      turnCursor,
       recentElimination: parsed.recentElimination ?? null,
+      roundNotice:
+        typeof (parsed as Partial<GameState>).roundNotice === 'string'
+          ? ((parsed as Partial<GameState>).roundNotice ?? null)
+          : null,
       config: {
         ...parsed.config,
         showRoleToWolfAndCiv: false,
@@ -207,7 +216,7 @@ export function loadGameState(storage?: StorageLike | null): GameState {
     try {
       store.removeItem(STORAGE_KEY);
     } catch {
-      // Bỏ qua lỗi xóa
+      // Bỏ qua
     }
     return createInitialState();
   }
@@ -223,7 +232,7 @@ export function saveGameState(
   try {
     store.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
-    // Bỏ qua lỗi đầy bộ nhớ hoặc chế độ ẩn danh hạn chế
+    // Bỏ qua
   }
 }
 
@@ -234,6 +243,6 @@ export function clearGameState(storage?: StorageLike | null): void {
   try {
     store.removeItem(STORAGE_KEY);
   } catch {
-    // Bỏ qua lỗi
+    // Bỏ qua
   }
 }

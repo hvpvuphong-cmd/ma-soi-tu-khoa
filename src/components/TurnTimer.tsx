@@ -36,7 +36,7 @@ export function TurnTimer() {
               Đồng hồ đếm ngược 60 giây
             </p>
             <p className="text-xs text-slate-400">
-              Tùy chọn giới hạn thời gian mỗi lượt nói
+              Tùy chọn giới hạn thời gian nói (mặc định tắt)
             </p>
           </div>
           <button
@@ -63,7 +63,7 @@ export function TurnTimer() {
       <div className="flex items-center justify-between">
         <div>
           <p className="text-xs font-semibold tracking-wider text-slate-400 uppercase">
-            Đồng hồ lượt mô tả
+            Đồng hồ tùy chọn
           </p>
           <p
             className={`font-mono text-3xl font-extrabold ${

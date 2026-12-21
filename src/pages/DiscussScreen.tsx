@@ -34,7 +34,6 @@ export function DiscussScreen({
         </span>
       </header>
 
-      {/* Thẻ người mở lời */}
       {firstSpeaker && (
         <section className="rounded-2xl border border-amber-400/50 bg-amber-500/10 p-4 text-center">
           <p className="text-xs font-bold tracking-wider text-amber-200 uppercase">
@@ -56,7 +55,6 @@ export function DiscussScreen({
       {/* Đồng hồ tùy chọn 60 giây (mặc định tắt) */}
       <TurnTimer />
 
-      {/* Danh sách người chơi (tuyệt đối không lộ vai trò hay từ khóa) */}
       <section className="space-y-2.5 rounded-2xl border border-slate-800 bg-slate-900/85 p-4">
         <h2 className="text-sm font-bold text-slate-200">
           Thứ tự người chơi trên bàn

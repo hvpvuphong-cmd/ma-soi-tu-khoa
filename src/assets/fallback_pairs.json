@@ -49,6 +49,167 @@
     "hintWhyClose": "Không gian công cộng ngoài trời có người đi bộ hóng mát, khác nhau về quy mô cây xanh và vị trí sát lòng đường."
   },
   {
+    "wordA": "Chổi quét nhà",
+    "wordB": "Cây lau nhà",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "de",
+    "hintWhyClose": "Đều dùng làm sạch sàn nhà hằng ngày, một quét khô gom bụi rác, một nhúng nước vắt ẩm lau sạch."
+  },
+  {
+    "wordA": "Ấm đun siêu tốc",
+    "wordB": "Bình thủy giữ nhiệt",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "de",
+    "hintWhyClose": "Đồ gia dụng gắn với nước sôi pha trà pha mì, một cắm điện đun sôi nhanh, một trữ nước nóng lâu cả ngày."
+  },
+  {
+    "wordA": "Chiếu cói",
+    "wordB": "Nệm cao su",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "de",
+    "hintWhyClose": "Đồ trải trên giường để nằm ngủ, một mỏng mát cuộn gọn mùa hè, một dày êm đàn hồi nâng đỡ lưng."
+  },
+  {
+    "wordA": "Màn chống muỗi",
+    "wordB": "Vợt bắt muỗi",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "de",
+    "hintWhyClose": "Vật dụng chống muỗi quen thuộc trong gia đình Việt, một giăng che lúc ngủ, một cầm tay vung nổ lách tách."
+  },
+  {
+    "wordA": "Nồi cơm điện",
+    "wordB": "Nồi áp suất",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "de",
+    "hintWhyClose": "Nồi nấu đậy nắp kín trong gian bếp, một chuyên nấu hạt gạo chín dẻo mỗi bữa, một hầm xương nhừ cực nhanh."
+  },
+  {
+    "wordA": "Bếp ga",
+    "wordB": "Bếp từ",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "de",
+    "hintWhyClose": "Bếp nấu ăn chính của gia đình, khác giữa ngọn lửa xanh dùng bình ga và mặt kính phẳng làm nóng bằng điện."
+  },
+  {
+    "wordA": "Thau nhựa",
+    "wordB": "Xô đựng nước",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "de",
+    "hintWhyClose": "Đồ nhựa chứa nước trong nhà tắm, một miệng rộng thấp để giặt rửa, một thân sâu có quai xách đi dễ dàng."
+  },
+  {
+    "wordA": "Móc phơi đồ",
+    "wordB": "Dây phơi quần áo",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "de",
+    "hintWhyClose": "Vật dụng phơi đồ ngoài ban công sân thượng, một luồn giữ từng chiếc áo, một căng dài ngang sân để treo lên."
+  },
+  {
+    "wordA": "Sân thượng",
+    "wordB": "Ban công",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "de",
+    "hintWhyClose": "Khoảng không thoáng gió trồng cây phơi đồ của nhà phố, một nằm trên nóc cao nhất, một nhô ra trước mặt tầng lầu."
+  },
+  {
+    "wordA": "Cầu thang bộ",
+    "wordB": "Thang máy",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "de",
+    "hintWhyClose": "Lối di chuyển lên xuống giữa các tầng nhà, một bước chân tốn sức rèn thể lực, một bấm nút đứng chờ hộp kín kéo lên."
+  },
+  {
+    "wordA": "Ổ khóa cửa",
+    "wordB": "Chuông cửa",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "de",
+    "hintWhyClose": "Vật gắn ngay cổng hoặc cửa chính ngôi nhà, một giữ an ninh chống trộm, một bấm phát tiếng gọi chủ nhà ra mở."
+  },
+  {
+    "wordA": "Đèn bàn",
+    "wordB": "Đèn ngủ",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "de",
+    "hintWhyClose": "Đèn chiếu sáng nhỏ đặt trong phòng, một rọi sáng rõ để đọc sách làm việc, một tỏa ánh dịu mờ suốt đêm."
+  },
+  {
+    "wordA": "Gương soi",
+    "wordB": "Lược chải tóc",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "de",
+    "hintWhyClose": "Hai món dùng cùng nhau mỗi sáng chỉnh trang trước khi ra ngoài, một phản chiếu hình ảnh, một gỡ rối suôn tóc."
+  },
+  {
+    "wordA": "Bàn chải đánh răng",
+    "wordB": "Chỉ nha khoa",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "de",
+    "hintWhyClose": "Dụng cụ vệ sinh răng miệng hằng ngày, một chà bề mặt răng cùng bọt kem, một luồn sợi mảnh làm sạch kẽ răng."
+  },
+  {
+    "wordA": "Khăn mặt",
+    "wordB": "Khăn tắm",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "de",
+    "hintWhyClose": "Khăn vải bông treo sẵn trong phòng tắm, khác hẳn nhau về kích thước nhỏ lau mặt sáng sớm và tấm lớn quấn người."
+  },
+  {
+    "wordA": "Giấy vệ sinh",
+    "wordB": "Khăn giấy ướt",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "de",
+    "hintWhyClose": "Giấy lau tiện lợi dùng một lần trong sinh hoạt, một cuộn khô mềm dễ tan, một đóng gói giữ ẩm mát."
+  },
+  {
+    "wordA": "Thùng rác",
+    "wordB": "Túi đựng rác",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "de",
+    "hintWhyClose": "Vật gom rác thải sinh hoạt góc bếp góc nhà, một là vật chứa cố định có nắp, một là bao mỏng lót bên trong cột mang đi."
+  },
+  {
+    "wordA": "Đồng hồ treo tường",
+    "wordB": "Lịch bloc",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "de",
+    "hintWhyClose": "Đồ treo trên tường phòng khách gia đình Việt để theo dõi thời gian, một chỉ giờ phút mỗi ngày, một xé từng tờ ngày âm dương."
+  },
+  {
+    "wordA": "Ghế đẩu nhựa",
+    "wordB": "Ghế xếp inox",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "de",
+    "hintWhyClose": "Loại ghế gọn nhẹ hay bày ở quán vỉa hè và hiên nhà, một chồng khít lên nhau không tựa, một gập phẳng có lưng dựa."
+  },
+  {
+    "wordA": "Bình lọc nước",
+    "wordB": "Cây nước nóng lạnh",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "de",
+    "hintWhyClose": "Thiết bị cung cấp nước uống trực tiếp trong nhà, một lọc qua lõi gốm than, một có hai vòi xả nóng và mát tức thì."
+  },
+  {
+    "wordA": "Áo chống nắng",
+    "wordB": "Găng tay chống nắng",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "de",
+    "hintWhyClose": "Trang phục che chắn kín mít khi chạy xe giữa trưa nắng gắt, một khoác trùm thân trên và mũ, một xỏ bảo vệ mu bàn tay."
+  },
+  {
+    "wordA": "Dép tổ ong",
+    "wordB": "Dép lào",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "de",
+    "hintWhyClose": "Đôi dép nhựa huyền thoại mang trong nhà ngoài ngõ, một có quai ngang đục nhiều lỗ tròn, một kẹp giữa ngón chân cái."
+  },
+  {
+    "wordA": "Quạt cầm tay",
+    "wordB": "Quạt tích điện",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "de",
+    "hintWhyClose": "Quạt dùng pin cứu cánh lúc oi bức hoặc mất điện, khác kích thước bỏ túi mang đi và cỡ lớn đặt bàn chạy nhiều giờ."
+  },
+  {
     "wordA": "Nhà trọ",
     "wordB": "Chung cư mini",
     "category": "Đời sống Việt Nam",
@@ -98,6 +259,160 @@
     "hintWhyClose": "Đều nhắc tới cảnh đông nghịt phương tiện ngoài đường, một chỉ khung thời gian cố định, một chỉ trạng thái ùn tắc."
   },
   {
+    "wordA": "Sổ tạm trú",
+    "wordB": "Hợp đồng thuê nhà",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Giấy tờ quan trọng của người đi thuê trọ xa quê, một đăng ký khai báo với công an phường, một ký thỏa thuận giá tiền với chủ nhà."
+  },
+  {
+    "wordA": "Tiền đặt cọc",
+    "wordB": "Tiền thuê nhà",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Khoản tiền người thuê trọ chuyển cho chủ nhà, một đóng giữ chỗ ban đầu sẽ hoàn lại, một trả đều đặn mỗi đầu tháng."
+  },
+  {
+    "wordA": "Hóa đơn tiền điện",
+    "wordB": "Hóa đơn tiền nước",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Phiếu thu chi phí sinh hoạt hằng tháng tính theo đồng hồ đo, một nhảy vọt mùa nắng bật điều hòa, một tính theo khối sinh hoạt."
+  },
+  {
+    "wordA": "Người giao hàng",
+    "wordB": "Tài xế xe tải",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Người vận chuyển hàng hóa tới nơi nhận mỗi ngày, khác giữa chạy xe máy gọi điện giao bưu phẩm lẻ và chở kiện hàng lớn đường dài."
+  },
+  {
+    "wordA": "Bưu cục chuyển phát",
+    "wordB": "Tủ khóa nhận hàng",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Nơi gửi và lấy kiện hàng mua sắm trực tuyến, một có nhân viên tra mã giao tay, một bấm mật khẩu cửa tủ tự bật mở."
+  },
+  {
+    "wordA": "Chợ đầu mối",
+    "wordB": "Chợ cóc",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Nơi buôn bán nông sản thực phẩm tấp nập, khác quy mô đổ sỉ tấp nập từ nửa đêm và vài sạp nhỏ họp nhanh đầu ngõ."
+  },
+  {
+    "wordA": "Xe buýt",
+    "wordB": "Tàu điện trên cao",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Phương tiện giao thông công cộng giá rẻ bán vé tháng ở thành phố lớn, một luồn trên mặt đường dễ kẹt, một chạy ray riêng trên cao."
+  },
+  {
+    "wordA": "Trạm xăng",
+    "wordB": "Trạm sạc xe điện",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Điểm dừng tiếp năng lượng cho phương tiện tiếp tục lăn bánh, khác giữa bơm nhiên liệu lỏng vài phút và cắm cáp nạp pin."
+  },
+  {
+    "wordA": "Vá săm xe",
+    "wordB": "Thay nhớt xe",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Việc bảo dưỡng quen thuộc ở tiệm sửa xe ven đường, một khắc phục bánh xẹp cán đinh đột xuất, một làm định kỳ cho êm máy."
+  },
+  {
+    "wordA": "Đèn giao thông",
+    "wordB": "Biển báo cấm",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hệ thống điều tiết trật tự tại các ngã tư đường phố, một đổi ba màu theo giây đếm, một in hình cố định nhắc điều không được làm."
+  },
+  {
+    "wordA": "Vạch kẻ sang đường",
+    "wordB": "Cầu vượt bộ hành",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Lối dành riêng cho người đi bộ băng qua đường lớn an toàn, một sơn sọc trắng dưới mặt nhựa, một bắc bậc thang bắc ngang phía trên."
+  },
+  {
+    "wordA": "Hộp thuốc gia đình",
+    "wordB": "Tủ thuốc phường",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Nơi dự trữ bông băng thuốc hạ sốt phòng khi trái gió trở trời, một cất gọn trong góc nhà, một phục vụ khám sơ cứu cộng đồng."
+  },
+  {
+    "wordA": "Khám tổng quát",
+    "wordB": "Tiêm vắc xin",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hoạt động y tế chủ động lúc cơ thể đang khỏe mạnh, một kiểm tra xét nghiệm phát hiện sớm bệnh, một đưa kháng nguyên tạo miễn dịch."
+  },
+  {
+    "wordA": "Cắt tóc gội đầu",
+    "wordB": "Lấy ráy tai",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Dịch vụ thư giãn chăm sóc quen thuộc ở tiệm tóc nam truyền thống, một tỉa gọn mái tóc mát da đầu, một dùng dụng cụ nhỏ làm sạch tai êm ái."
+  },
+  {
+    "wordA": "Tiệm giặt ủi",
+    "wordB": "Tiệm sửa quần áo",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Cửa tiệm nhỏ đầu hẻm chăm sóc trang phục hằng ngày, một làm sạch sấy thơm đồ bẩn, một lên lai bóp eo thay khóa kéo."
+  },
+  {
+    "wordA": "Nuôi chó giữ nhà",
+    "wordB": "Nuôi mèo bắt chuột",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Thú cưng gắn bó thân thiết trong nếp nhà người Việt, một sủa vang canh cổng mừng chủ, một nằm sưởi nắng rình mồi đêm."
+  },
+  {
+    "wordA": "Chậu cây cảnh",
+    "wordB": "Bể cá cảnh",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Thú vui chăm sóc góc thiên nhiên sống động ngay phòng khách ban công, một tưới nước tỉa lá xanh, một sục khí cho ăn dưới nước."
+  },
+  {
+    "wordA": "Hương muỗi",
+    "wordB": "Tinh dầu sả",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Cách xua đuổi côn trùng bằng mùi hương lan tỏa trong phòng, một đốt cháy vòng khói từ từ, một khuếch tán hơi thơm dễ chịu."
+  },
+  {
+    "wordA": "Cúng giao thừa",
+    "wordB": "Xông đất đầu năm",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Nghi thức thiêng liêng mở đầu năm mới âm lịch của gia đình Việt, một bày lễ thời khắc chuyển giao nửa đêm, một là vị khách hợp tuổi bước vào nhà đầu tiên."
+  },
+  {
+    "wordA": "Đi lễ chùa",
+    "wordB": "Xin chữ đầu xuân",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Nét đẹp văn hóa du xuân cầu bình an may mắn dịp Tết, một thắp nhang lễ Phật thanh tịnh, một gặp ông đồ viết nét mực tàu trên giấy đỏ."
+  },
+  {
+    "wordA": "Mừng thọ ông bà",
+    "wordB": "Đầy tháng em bé",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Dịp sum vầy đại gia đình chúc phúc cho hai thế hệ đầu cuối trong nhà, một tôn vinh tuổi cao bách niên, một đón thành viên sơ sinh tròn tháng."
+  },
+  {
+    "wordA": "Đám giỗ",
+    "wordB": "Tảo mộ cuối năm",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Truyền thống uống nước nhớ nguồn tưởng nhớ ông bà tổ tiên, một nấu mâm cơm quây quần tại nhà đúng ngày mất, một ra nghĩa trang dọn cỏ thắp hương dịp chạp."
+  },
+  {
     "wordA": "Tất niên",
     "wordB": "Tân niên",
     "category": "Đời sống Việt Nam",
@@ -138,6 +453,160 @@
     "category": "Đời sống Việt Nam",
     "difficulty": "kho",
     "hintWhyClose": "Sự cố hạ tầng bất ngờ làm đảo lộn sinh hoạt gia đình mùa nóng, tác động lên hai nguồn thiết yếu khác nhau."
+  },
+  {
+    "wordA": "Sổ tiết kiệm",
+    "wordB": "Ví điện tử",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "kho",
+    "hintWhyClose": "Nơi cất giữ tiền bạc không phải cầm xấp tiền giấy bên người, một gửi kỳ hạn sinh lãi ở ngân hàng, một nạp sẵn trên điện thoại quét chi tiêu vặt."
+  },
+  {
+    "wordA": "Trả góp hàng tháng",
+    "wordB": "Mua trước trả sau",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "kho",
+    "hintWhyClose": "Hình thức sở hữu món đồ ngay khi chưa trả hết một lần toàn bộ tiền, khác giữa chia đều kỳ hạn cố định có hợp đồng và hạn mức thanh toán ngắn hạn."
+  },
+  {
+    "wordA": "Khuyến mãi giảm giá",
+    "wordB": "Tích điểm đổi quà",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "kho",
+    "hintWhyClose": "Chiêu thu hút khách mua sắm ở siêu thị cửa hàng, một trừ thẳng tiền trên hóa đơn lúc mua, một cộng dồn nhiều lần mới quy đổi ưu đãi."
+  },
+  {
+    "wordA": "Hàng chính hãng",
+    "wordB": "Hàng xách tay",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "kho",
+    "hintWhyClose": "Đều là sản phẩm thật có thương hiệu được người mua săn tìm, khác giữa phân phối bảo hành đại lý trong nước và mang lẻ từ nước ngoài về."
+  },
+  {
+    "wordA": "Bảo hành sản phẩm",
+    "wordB": "Đổi trả hàng lỗi",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "kho",
+    "hintWhyClose": "Quyền lợi hậu mãi khi thiết bị mua về trục trặc kỹ thuật, một là sửa chữa thay linh kiện suốt thời hạn dài, một là lấy máy mới hoàn tiền những ngày đầu."
+  },
+  {
+    "wordA": "Chìa khóa cơ",
+    "wordB": "Khóa vân tay",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "kho",
+    "hintWhyClose": "Cơ chế mở cửa chính bảo vệ căn hộ gia đình, khác giữa chùm kim loại tra ổ vặn tay hay quên và chạm ngón tay mở chốt điện tử."
+  },
+  {
+    "wordA": "Camera an ninh",
+    "wordB": "Chuông hình thông minh",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "kho",
+    "hintWhyClose": "Thiết bị có ống kính lắp trước cửa theo dõi qua điện thoại, một ghi hình giám sát liên tục ngày đêm, một đàm thoại nhìn mặt khi khách bấm gọi cửa."
+  },
+  {
+    "wordA": "Mạng cáp quang",
+    "wordB": "Dữ liệu di động",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai đường truyền kết nối Internet không thể thiếu mỗi ngày, một kéo dây phát sóng cố định trong nhà, một phủ sóng theo sim điện thoại khắp mọi nơi."
+  },
+  {
+    "wordA": "Sạc dự phòng",
+    "wordB": "Củ sạc nhanh",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "kho",
+    "hintWhyClose": "Phụ kiện cứu nguy khi pin điện thoại báo đỏ vạch cuối, một tích sẵn điện mang bỏ túi dùng ngoài đường, một phải cắm trực tiếp vào ổ điện tường."
+  },
+  {
+    "wordA": "Tin nhắn rác",
+    "wordB": "Cuộc gọi lừa đảo",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "kho",
+    "hintWhyClose": "Phiền toái công nghệ khiến người dùng điện thoại cảnh giác chặn số, một gửi văn bản đường link lạ hàng loạt, một giả danh nói chuyện trực tiếp thao túng."
+  },
+  {
+    "wordA": "Phân loại rác",
+    "wordB": "Tái chế phế liệu",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "kho",
+    "hintWhyClose": "Hành động bảo vệ môi trường gắn với vỏ lon giấy vụn sinh hoạt, một là tách riêng ngay tại thùng rác gia đình, một là thu gom biến thành nguyên liệu mới."
+  },
+  {
+    "wordA": "Túi vải đi chợ",
+    "wordB": "Hộp cơm thủy tinh",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "kho",
+    "hintWhyClose": "Vật dụng dùng lại nhiều lần giúp giảm túi nilon nhựa một lần, một xách rau củ thực phẩm tươi, một bảo quản thức ăn chín mang đi."
+  },
+  {
+    "wordA": "Nắng nóng gay gắt",
+    "wordB": "Mưa rào ngập phố",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai kiểu thời tiết cực đoan mùa hè đô thị Việt Nam làm người đi đường vất vả, một hầm hập bỏng rát mặt nhựa, một nước dâng chết máy xe."
+  },
+  {
+    "wordA": "Gió mùa đông bắc",
+    "wordB": "Nồm ẩm mùa xuân",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "kho",
+    "hintWhyClose": "Đặc sản thời tiết miền Bắc khiến sinh hoạt gia đình thay đổi hẳn, một lạnh khô rét buốt phải mặc áo phao, một sàn nhà đổ mồ hôi quần áo phơi mãi không khô."
+  },
+  {
+    "wordA": "Phơi nắng chăn màn",
+    "wordB": "Hút ẩm phòng ngủ",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "kho",
+    "hintWhyClose": "Cách giữ chỗ nằm luôn khô thơm sạch nấm mốc sau chuỗi ngày mưa ẩm, một mang ra sân đón nắng trời tự nhiên, một đóng kín cửa bật máy rút hơi nước."
+  },
+  {
+    "wordA": "Tập dưỡng sinh",
+    "wordB": "Đi bộ quanh hồ",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "kho",
+    "hintWhyClose": "Hoạt động rèn sức khỏe sáng sớm rất quen ở công viên bờ hồ Việt Nam, một múa động tác chậm đồng đều theo nhạc, một sải bước tự do vòng quanh mặt nước."
+  },
+  {
+    "wordA": "Cờ tướng vỉa hè",
+    "wordB": "Trà chanh chém gió",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "kho",
+    "hintWhyClose": "Nét sinh hoạt tụ tập bình dân rôm rả trên ghế nhựa lề đường, một căng não vây chiếu tướng giữa vòng người xem, một nhóm bạn trẻ uống nước tán gẫu đủ chuyện."
+  },
+  {
+    "wordA": "Loa phường thông báo",
+    "wordB": "Bảng tin khu phố",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "kho",
+    "hintWhyClose": "Kênh truyền đạt tin tức tiêm chủng bầu cử sát sườn tới từng hộ dân, một vang tiếng đọc truyền thanh buổi sáng chiều, một dán văn bản giấy đầu ngõ cho dân dừng đọc."
+  },
+  {
+    "wordA": "Họp tổ dân phố",
+    "wordB": "Ngày hội khu phố",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "kho",
+    "hintWhyClose": "Dịp các hộ gia đình cùng khu dân cư tề tựu đông đủ ở nhà văn hóa, một bàn bạc đóng góp quy ước chung, một liên hoan văn nghệ gắn kết tình làng nghĩa xóm."
+  },
+  {
+    "wordA": "Giữ xe miễn phí",
+    "wordB": "Trà đá miễn phí",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai tấm biển nhỏ ấm lòng khách ghé quán hoặc người đi đường ở phố Việt, một có bác bảo vệ dắt trông xe hộ, một đặt bình nước mát sạch ngay vỉa hè."
+  },
+  {
+    "wordA": "Gánh hàng rong",
+    "wordB": "Xe đồ ăn vặt",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "kho",
+    "hintWhyClose": "Hình ảnh mưu sinh lưu động len lỏi khắp các con phố chiều tan tầm, một đội nón gánh thúng rao tiếng quen, một đẩy tủ kính có bếp chiên nướng thơm lừng."
+  },
+  {
+    "wordA": "Chuyển nhà trọn gói",
+    "wordB": "Thanh lý đồ cũ",
+    "category": "Đời sống Việt Nam",
+    "difficulty": "kho",
+    "hintWhyClose": "Việc tất bật phát sinh mỗi khi đổi chỗ ở sang nơi mới, một thuê đội tháo lắp chở toàn bộ đồ đạc đi, một đăng bán bớt vật dụng không mang theo."
   },
   {
     "wordA": "Phở bò",
@@ -189,6 +658,167 @@
     "hintWhyClose": "Đồ chấm quen thuộc luôn có sẵn trên bàn ăn Việt, khác vị mặn chiết xuất từ cá và vị cay sệt màu đỏ."
   },
   {
+    "wordA": "Bún riêu cua",
+    "wordB": "Bún ốc",
+    "category": "Ẩm thực",
+    "difficulty": "de",
+    "hintWhyClose": "Món bún nước miền Bắc có vị chua thanh màu đỏ cà chua hấp dẫn, khác giữa gạch cua đồng đóng bánh và con ốc giòn sần sật."
+  },
+  {
+    "wordA": "Bánh tráng trộn",
+    "wordB": "Bánh tráng nướng",
+    "category": "Ẩm thực",
+    "difficulty": "de",
+    "hintWhyClose": "Đồ ăn vặt quốc dân làm từ bánh tráng của học sinh sinh viên, một trộn mềm đẫm sốt bò khô xoài, một quạt than giòn rụm như pizza Việt."
+  },
+  {
+    "wordA": "Gà rán giòn",
+    "wordB": "Gà nướng mật ong",
+    "category": "Ẩm thực",
+    "difficulty": "de",
+    "hintWhyClose": "Món gà thơm phức khiến trẻ nhỏ lẫn người lớn mê mẩn, khác lớp bột chiên xù vàng rụm và lớp da bóng nâu quết mật."
+  },
+  {
+    "wordA": "Canh chua cá lóc",
+    "wordB": "Cá kho tộ",
+    "category": "Ẩm thực",
+    "difficulty": "de",
+    "hintWhyClose": "Hai món trụ cột trong mâm cơm miền Nam ăn cực tốn cơm, một là tô nước chua thanh dọc mùng giá đỗ, một rim mặn ngọt sệt màu cánh gián."
+  },
+  {
+    "wordA": "Rau muống xào tỏi",
+    "wordB": "Cải sốt dầu hào",
+    "category": "Ẩm thực",
+    "difficulty": "de",
+    "hintWhyClose": "Đĩa rau xanh xào lửa lớn bóng mượt trên mâm cơm gia đình, khác vị tỏi đập dập dân dã ăn kèm nước luộc dầm sấu và sốt sánh ngọt kiểu Hoa."
+  },
+  {
+    "wordA": "Trứng ốp la",
+    "wordB": "Trứng chiên hành",
+    "category": "Ẩm thực",
+    "difficulty": "de",
+    "hintWhyClose": "Món trứng rán nhanh gọn chỉ mất vài phút cho bữa ăn bận rộn, một giữ nguyên lòng đỏ tròn béo ngậy, một đánh bông đều thơm hành lá."
+  },
+  {
+    "wordA": "Xúc xích nướng",
+    "wordB": "Cá viên chiên",
+    "category": "Ẩm thực",
+    "difficulty": "de",
+    "hintWhyClose": "Đồ xiên que nóng hổi bán trước cổng trường và phố đi bộ, khác cây thịt dài khía vảy và những viên tròn dai giòn chấm tương."
+  },
+  {
+    "wordA": "Khoai lang nướng",
+    "wordB": "Bắp nướng mỡ hành",
+    "category": "Ẩm thực",
+    "difficulty": "de",
+    "hintWhyClose": "Món nướng vỉa hè thơm nức mũi đêm gió lạnh, một bóc vỏ cháy xem ruột mật bùi ngọt, một phết mỡ hành mặn béo lên từng hàng hạt."
+  },
+  {
+    "wordA": "Sữa đậu nành",
+    "wordB": "Nước rau má",
+    "category": "Ẩm thực",
+    "difficulty": "de",
+    "hintWhyClose": "Thức uống bình dân tốt cho sức khỏe bán ở xe đẩy buổi sáng chiều, một xay hạt đậu nấu nóng béo bùi, một xay lá xanh tươi mát giải nhiệt."
+  },
+  {
+    "wordA": "Nước dừa tươi",
+    "wordB": "Nước cam vắt",
+    "category": "Ẩm thực",
+    "difficulty": "de",
+    "hintWhyClose": "Đồ uống trái cây tự nhiên bổ sung khoáng và vitamin không cần pha phẩm màu, một chặt quả hút nước trong ngọt thanh, một vắt múi vàng chua ngọt."
+  },
+  {
+    "wordA": "Sinh tố bơ",
+    "wordB": "Sinh tố xoài",
+    "category": "Ẩm thực",
+    "difficulty": "de",
+    "hintWhyClose": "Ly trái cây xay nhuyễn đặc sánh cùng sữa đặc và đá bào, một màu xanh nhạt béo ngậy bùi mịn, một màu vàng tươi thơm ngọt chua dịu."
+  },
+  {
+    "wordA": "Kem ốc quế",
+    "wordB": "Kem que đậu xanh",
+    "category": "Ẩm thực",
+    "difficulty": "de",
+    "hintWhyClose": "Món lạnh ngọt ngào tan ngay đầu lưỡi ngày hè, một xoắn kem mềm trên vỏ bánh giòn ăn được luôn, một cầm que gỗ cứng vị bùi mát."
+  },
+  {
+    "wordA": "Bánh kem sinh nhật",
+    "wordB": "Bánh su kem",
+    "category": "Ẩm thực",
+    "difficulty": "de",
+    "hintWhyClose": "Bánh ngọt có lớp kem sữa béo mịn làm quà dịp vui, một chiếc lớn thắp nến cắt chia phần, một từng chiếc nhỏ vừa miệng nhân kem bên trong."
+  },
+  {
+    "wordA": "Hạt hướng dương",
+    "wordB": "Hạt dưa đỏ",
+    "category": "Ẩm thực",
+    "difficulty": "de",
+    "hintWhyClose": "Món hạt cắn tí tách trên khay mứt Tết và quán nước vỉa hè, khác vỏ sọc đen dài dễ tách và hạt nhỏ vỏ đỏ bùi béo."
+  },
+  {
+    "wordA": "Mứt dừa ngày Tết",
+    "wordB": "Ô mai mơ",
+    "category": "Ẩm thực",
+    "difficulty": "de",
+    "hintWhyClose": "Thức quà nhâm nhi cùng chén trà nóng tiếp khách dịp xuân, một sợi dài ngọt béo phủ đường trắng, một quả nhỏ chua cay mặn ngọt."
+  },
+  {
+    "wordA": "Dưa hành muối",
+    "wordB": "Củ kiệu ngâm",
+    "category": "Ẩm thực",
+    "difficulty": "de",
+    "hintWhyClose": "Món chua giòn ăn kèm bánh chưng bánh tét chống ngán ngày Tết, một phổ biến mâm cỗ miền Bắc, một trắng giòn ngọt dịu đặc trưng miền Nam."
+  },
+  {
+    "wordA": "Thịt kho tàu",
+    "wordB": "Sườn xào chua ngọt",
+    "category": "Ẩm thực",
+    "difficulty": "de",
+    "hintWhyClose": "Món thịt heo đưa cơm bậc nhất trong bữa ăn gia đình Việt, một hầm mềm rục cùng trứng nước dừa, một áo sốt bóng đỏ đậm đà."
+  },
+  {
+    "wordA": "Đậu phộng rang muối",
+    "wordB": "Khô mực nướng",
+    "category": "Ẩm thực",
+    "difficulty": "de",
+    "hintWhyClose": "Món nhắm lai rai quen thuộc trên bàn tụ tập bạn bè, một bùi giòn mằn mặn nhón từng hạt, một xé sợi thơm nồng chấm tương ớt."
+  },
+  {
+    "wordA": "Mì ăn liền",
+    "wordB": "Phở ăn liền",
+    "category": "Ẩm thực",
+    "difficulty": "de",
+    "hintWhyClose": "Gói đồ ăn khô cứu đói đêm khuya chỉ cần chế nước sôi ba phút, khác sợi mì vàng chiên dai và sợi bánh gạo trắng dẹt mềm."
+  },
+  {
+    "wordA": "Chả lụa",
+    "wordB": "Nem chua",
+    "category": "Ẩm thực",
+    "difficulty": "de",
+    "hintWhyClose": "Đặc sản thịt heo gói lá chuối vuông tròn thường bày mâm cỗ, một hấp chín vị ngọt thanh tiêu sọ, một lên men tự nhiên vị chua cay tỏi ớt."
+  },
+  {
+    "wordA": "Bánh đa cua",
+    "wordB": "Miến lươn",
+    "category": "Ẩm thực",
+    "difficulty": "de",
+    "hintWhyClose": "Món sợi nước nóng đậm đà đặc sản vùng miền phía Bắc, một sợi bánh đa đỏ nâu Hải Phòng thơm gạch cua, một sợi miến trong giòn lươn Nghệ An."
+  },
+  {
+    "wordA": "Chè khúc bạch",
+    "wordB": "Tào phớ nước đường",
+    "category": "Ẩm thực",
+    "difficulty": "de",
+    "hintWhyClose": "Món giải nhiệt thanh mát mềm mịn trôi tuột nơi cổ họng, một cắt viên sữa hạnh nhân ăn cùng nhãn vải, một hớt lát đậu nành chan nước đường hoa nhài."
+  },
+  {
+    "wordA": "Bánh đúc nóng",
+    "wordB": "Bánh bột lọc",
+    "category": "Ẩm thực",
+    "difficulty": "de",
+    "hintWhyClose": "Món bánh dân dã dẻo dai chấm hoặc chan nước mắm chua ngọt, một múc bát nóng sánh thịt băm mộc nhĩ, một gói lá trong suốt lộ nhân tôm thịt."
+  },
+  {
     "wordA": "Cà phê sữa đá",
     "wordB": "Bạc xỉu",
     "category": "Ẩm thực",
@@ -229,6 +859,160 @@
     "category": "Ẩm thực",
     "difficulty": "trung_binh",
     "hintWhyClose": "Bánh nếp nhân đậu xanh thịt mỡ gói lá ngày Tết cổ truyền, khác dáng vuông miền Bắc và đòn tròn dài miền Nam."
+  },
+  {
+    "wordA": "Cà phê trứng",
+    "wordB": "Cà phê muối",
+    "category": "Ẩm thực",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai biến tấu cà phê Việt Nam độc đáo có lớp kem sánh mịn phủ bên trên, một béo thơm lòng đỏ trứng Hà Nội, một mặn dịu kem sữa xứ Huế."
+  },
+  {
+    "wordA": "Cơm gà Hội An",
+    "wordB": "Cơm gà xối mỡ",
+    "category": "Ẩm thực",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Đĩa cơm vàng ươm ăn cùng thịt gà cực kỳ đắt khách, một là gà luộc xé trộn rau răm hành tây, một là đùi gà chiên da giòn rụm."
+  },
+  {
+    "wordA": "Bánh canh cua",
+    "wordB": "Bún mắm miền Tây",
+    "category": "Ẩm thực",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Tô món nước miền Nam đầy ắp tôm thịt hải sản hấp dẫn, khác sợi bánh canh tròn sệt ngọt gạch cua và nước lèo mắm cá linh đậm mùi sả."
+  },
+  {
+    "wordA": "Bò kho bánh mì",
+    "wordB": "Phá lấu bò",
+    "category": "Ẩm thực",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Món hầm đậm gia vị ngũ vị hương thơm nồng chấm bánh mì giòn rụm, một hầm thịt gân bò cà rốt, một nấu nội tạng béo ngậy nước cốt dừa."
+  },
+  {
+    "wordA": "Nem nướng Nha Trang",
+    "wordB": "Bò lá lốt",
+    "category": "Ẩm thực",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Món thịt nướng xém cạnh cuốn bánh tráng rau sống chấm sốt đặc trưng, một là thịt heo quết dẻo chấm tương nếp, một bọc lá lốt xanh thơm chấm mắm nêm."
+  },
+  {
+    "wordA": "Mắm nêm pha dứa",
+    "wordB": "Muối ớt xanh",
+    "category": "Ẩm thực",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai loại nước chấm thần thánh nâng tầm món cuốn và hải sản, một dậy mùi mắm cá lên men bằm thơm, một sánh xanh cay nồng vị ớt xiêm chanh."
+  },
+  {
+    "wordA": "Lẩu bò nhúng dấm",
+    "wordB": "Lẩu gà lá é",
+    "category": "Ẩm thực",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Nồi lẩu thanh nhẹ không ngấy dầu mỡ rất hợp tối se lạnh, một có vị chua dịu cuốn bánh tráng, một the mát hương lá é măng tươi Phú Yên."
+  },
+  {
+    "wordA": "Vịt quay Bắc Kinh",
+    "wordB": "Vịt nướng chao",
+    "category": "Ẩm thực",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Món vịt tẩm ướp cầu kỳ nướng lên da nâu bóng thơm lừng, khác lớp da giòn cuốn bánh pía xì dầu và thịt ướp chao đỏ béo ngậy miền Nam."
+  },
+  {
+    "wordA": "Chả cá Lã Vọng",
+    "wordB": "Cá lóc nướng trui",
+    "category": "Ẩm thực",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Món cá đặc sản ăn kèm bún tươi rau thơm đậu phộng rang, một đảo chảo mỡ nóng ngập thì là hành hoa, một nướng nguyên con dân dã cuốn rau đồng."
+  },
+  {
+    "wordA": "Bánh mì chảo",
+    "wordB": "Bò né bít tết",
+    "category": "Ẩm thực",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Bữa sáng xèo xèo trên chảo gang nóng hổi ăn kèm ổ bánh mì giòn, một đầy ắp pate trứng xúc xích sốt cà, một chủ đạo miếng thịt bò mềm cùng bơ trứng."
+  },
+  {
+    "wordA": "Xôi xéo hành phi",
+    "wordB": "Xôi gấc đậu xanh",
+    "category": "Ẩm thực",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Món xôi nếp dẻo thơm truyền thống gắn với bữa sáng và mâm lễ, một vàng nghệ phủ đậu xanh nắm bào mỏng rưới mỡ hành, một đỏ cam ngọt dịu may mắn."
+  },
+  {
+    "wordA": "Bánh căn Đà Lạt",
+    "wordB": "Bánh khọt Vũng Tàu",
+    "category": "Ẩm thực",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Những chiếc bánh bột gạo nhỏ tròn đổ trong khuôn nóng hổi ăn kèm nước mắm, một nướng khuôn đất không dầu nhân trứng cút, một chiên giòn vành vàng có tôm tươi."
+  },
+  {
+    "wordA": "Gỏi ngó sen",
+    "wordB": "Nộm bò khô",
+    "category": "Ẩm thực",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Món trộn chua cay mặn ngọt giòn sần sật khai vị cực bắt miệng, một thanh mát cọng sen tôm luộc, một bào sợi đu đủ xanh rắc bò khô rau kinh giới."
+  },
+  {
+    "wordA": "Chè bưởi cốt dừa",
+    "wordB": "Chè trôi nước",
+    "category": "Ẩm thực",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Món chè truyền thống sánh nước cốt dừa béo ngậy rắc mè hoặc đậu, một ăn mát giòn cùi bưởi đậu xanh, một viên bột nếp tròn ấm nồng nước đường gừng."
+  },
+  {
+    "wordA": "Sữa chua nếp cẩm",
+    "wordB": "Tàu hũ trân châu",
+    "category": "Ẩm thực",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Món tráng miệng chiều lòng giới trẻ nhờ sự hòa quyện dẻo mềm béo mát, một chua dịu trộn hạt nếp tím dẻo bùi, một mềm mịn ấm nhẹ ăn kèm trân châu đường đen."
+  },
+  {
+    "wordA": "Bánh tráng thịt heo",
+    "wordB": "Phở cuốn Hà Nội",
+    "category": "Ẩm thực",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Món cuốn thanh đạm đầy rau thơm không qua chiên dầu, khác vỏ bánh tráng phơi sương cuốn thịt hai đầu da và lá bánh phở mềm cuốn bò xào."
+  },
+  {
+    "wordA": "Cơm lam ống tre",
+    "wordB": "Gà nướng cơm cháy",
+    "category": "Ẩm thực",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Đặc sản vùng cao Tây Nguyên mang hương lửa nướng thơm bùi hạt gạo, một nướng nếp trong ống tre chấm muối vừng, một dọn gà nướng nguyên con kèm mảng cơm cháy giòn."
+  },
+  {
+    "wordA": "Bún cá rô đồng",
+    "wordB": "Bún chả cá biển",
+    "category": "Ẩm thực",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Tô bún cá nước dùng thanh ngọt không hề tanh được ưa chuộng khắp nơi, một dùng cá đồng chiên rim rau cải cần, một dùng lát chả cá biển dai ngọt vị sứa."
+  },
+  {
+    "wordA": "Mì Quảng tôm thịt",
+    "wordB": "Cao lầu Hội An",
+    "category": "Ẩm thực",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai niềm tự hào ẩm thực xứ Quảng ăn với rất ít nước lèo đậm đặc, khác giữa sợi mì bản rộng kèm bánh tráng mè nướng và sợi vàng dai ăn cùng tóp mỡ ram giòn."
+  },
+  {
+    "wordA": "Bánh gai Ninh Giang",
+    "wordB": "Bánh ít lá gai",
+    "category": "Ẩm thực",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Thức bánh quê vỏ đen nhánh dẻo thơm làm từ lá gai nhân đậu ngọt bùi, một gói vuông lá chuối khô miền Bắc, một nắn chóp tháp nhỏ xinh miền Trung."
+  },
+  {
+    "wordA": "Trà sen Tây Hồ",
+    "wordB": "Trà gừng mật ong",
+    "category": "Ẩm thực",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Tách trà nóng thơm dịu giúp thư thái tinh thần mỗi sớm mai, một ướp hương nhị sen thanh tao chát ngọt, một cay ấm cổ họng giải cảm ngày lạnh."
+  },
+  {
+    "wordA": "Nước sấu ngâm",
+    "wordB": "Nước mơ ngâm đường",
+    "category": "Ẩm thực",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hũ quả ngâm đường giải khát mùa hè quen thuộc trong tủ bếp miền Bắc, một giòn chua thanh quả sấu cạo vỏ, một thơm dịu sắc vàng hổ phách của trái mơ rừng."
   },
   {
     "wordA": "Bún chả",
@@ -280,6 +1064,160 @@
     "hintWhyClose": "Bánh vỏ nướng mềm nhân ngọt bùi thường cắt múi nhâm nhi trà nóng, khác bánh mùa rằm tháng tám và đặc sản sầu riêng."
   },
   {
+    "wordA": "Bún mọc dọc mùng",
+    "wordB": "Bún thang Hà Nội",
+    "category": "Ẩm thực",
+    "difficulty": "kho",
+    "hintWhyClose": "Tô bún nước dùng trong veo thanh nhã đất Kinh kỳ, một nổi bật viên mọc nấm hương và dọc mùng giòn, một cầu kỳ thái chỉ trứng giò gà rắc chút mắm tôm."
+  },
+  {
+    "wordA": "Phở tái lăn",
+    "wordB": "Phở bò sốt vang",
+    "category": "Ẩm thực",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai cách chế biến phở bò đậm đà khác hẳn phở tái chần nước trong truyền thống, một xào nhanh thịt bò lửa lớn dậy mùi tỏi, một hầm thịt gân sánh đỏ thơm rượu ngũ vị."
+  },
+  {
+    "wordA": "Hủ tiếu khô",
+    "wordB": "Miến trộn thập cẩm",
+    "category": "Ẩm thực",
+    "difficulty": "kho",
+    "hintWhyClose": "Món sợi trộn sốt đậm đà kèm chén nước súp nóng để riêng bên cạnh, khác sợi hủ tiếu dai trộn xì dầu mỡ tỏi và sợi miến dong tơi trộn giò chả rau."
+  },
+  {
+    "wordA": "Cháo lòng tiết canh",
+    "wordB": "Cháo trai hành răm",
+    "category": "Ẩm thực",
+    "difficulty": "kho",
+    "hintWhyClose": "Bát cháo nóng rắc tiêu ớt rau thơm xì xụp ấm bụng buổi xế chiều, một nấu gạo hạt vỡ cùng dồi gan béo đậm, một nấu bột gạo mịn ngọt thịt trai xào hành khô."
+  },
+  {
+    "wordA": "Bánh giầy giò",
+    "wordB": "Bánh chưng rán",
+    "category": "Ẩm thực",
+    "difficulty": "kho",
+    "hintWhyClose": "Món ăn sáng từ gạo nếp dẻo chắc bụng bán dọc phố sớm, một kẹp lát giò lụa trắng mịn giữa hai miếng bánh dẻo, một chiên giòn rụm lớp vỏ nếp ăn kèm dưa góp."
+  },
+  {
+    "wordA": "Bánh mì que",
+    "wordB": "Bánh mì thịt nướng",
+    "category": "Ẩm thực",
+    "difficulty": "kho",
+    "hintWhyClose": "Ổ bánh mì nóng giòn ăn lót dạ cực bắt miệng trên phố, khác dáng thuôn nhỏ phết pate chí chương cay nồng và ổ lớn nhồi đầy thịt nướng đồ chua rau ngò."
+  },
+  {
+    "wordA": "Ốc hương rang muối",
+    "wordB": "Càng ghẹ rang me",
+    "category": "Ẩm thực",
+    "difficulty": "kho",
+    "hintWhyClose": "Đĩa hải sản áo lớp sốt đậm vị khiến thực khách mút tay xuýt xoa ở quán ốc, một khô ráo mặn cay lớp muối ớt bám vỏ xoắn, một sánh quyện vị chua ngọt me dẻo."
+  },
+  {
+    "wordA": "Nầm bò nướng bơ",
+    "wordB": "Lòng nướng phố cổ",
+    "category": "Ẩm thực",
+    "difficulty": "kho",
+    "hintWhyClose": "Món nướng chảo gang vỉa hè thơm phức quy tụ nhóm bạn tối mùa thu đông, một thái lát giòn sần sật xèo bơ bắp ngọt, một tẩm ướp đậm đà nướng than hoa chấm tương ớt."
+  },
+  {
+    "wordA": "Đậu sốt tứ xuyên",
+    "wordB": "Đậu hũ nhồi thịt",
+    "category": "Ẩm thực",
+    "difficulty": "kho",
+    "hintWhyClose": "Món đậu phụ mềm nóng ăn kèm cơm trắng rất hao nồi, một cắt vuông nhỏ sốt cay tê thịt băm kiểu Hoa, một kho cà chua đỏ dịu quen thuộc bữa cơm nhà Việt."
+  },
+  {
+    "wordA": "Canh cua rau đay",
+    "wordB": "Canh ngao nấu chua",
+    "category": "Ẩm thực",
+    "difficulty": "kho",
+    "hintWhyClose": "Bát canh giải nhiệt mùa hè chan cơm ăn kèm cà pháo giòn tan, một ngọt mát gạch cua đồng mướp hương, một trong thanh vị dứa khế thì là từ ngao biển."
+  },
+  {
+    "wordA": "Cá hấp xì dầu",
+    "wordB": "Cá chép om dưa",
+    "category": "Ẩm thực",
+    "difficulty": "kho",
+    "hintWhyClose": "Món cá nguyên con dọn nóng giữa bàn tiệc gia đình, một thanh ngọt dậy hương gừng hành xì dầu, một chua dịu dưa cải muối tóp mỡ béo bùi."
+  },
+  {
+    "wordA": "Bê thui Cầu Mống",
+    "wordB": "Dê tái chanh",
+    "category": "Ẩm thực",
+    "difficulty": "kho",
+    "hintWhyClose": "Món thịt đặc sản thái mỏng cuốn rau chấm tương bần hoặc mắm nêm trứ danh, một thui da vàng giòn thịt hồng mềm xứ Quảng, một bóp thính chanh lá chanh thơm bùi."
+  },
+  {
+    "wordA": "Chả rươi vỏ quýt",
+    "wordB": "Chả cốm Hà Nội",
+    "category": "Ẩm thực",
+    "difficulty": "kho",
+    "hintWhyClose": "Thức chả rán vàng thơm đặc trưng mùa thu Hà Nội khiến người xa quê nhớ mãi, một béo ngậy trứng rươi dậy hương vỏ quýt thì là, một dẻo hạt cốm xanh quyện giò sống."
+  },
+  {
+    "wordA": "Bánh cốm Hàng Than",
+    "wordB": "Bánh phu thê",
+    "category": "Ẩm thực",
+    "difficulty": "kho",
+    "hintWhyClose": "Cặp bánh truyền thống luôn sóng đôi trong tráp ăn hỏi cưới xin của người Việt, một vỏ cốm xanh dẻo nhân đậu xanh dừa, một vỏ bột lọc trong giòn gói lá dừa."
+  },
+  {
+    "wordA": "Kẹo lạc trà xanh",
+    "wordB": "Kẹo dừa Bến Tre",
+    "category": "Ẩm thực",
+    "difficulty": "kho",
+    "hintWhyClose": "Viên kẹo đặc sản quê hương ngọt ngào dùng nhâm nhi chén trà mạn đắng, một giòn tan hạt lạc vừng rang, một dẻo mềm béo ngậy cốt dừa sầu riêng."
+  },
+  {
+    "wordA": "Cà phê cốt dừa",
+    "wordB": "Sữa chua đánh đá",
+    "category": "Ẩm thực",
+    "difficulty": "kho",
+    "hintWhyClose": "Món đồ uống đá xay mát lạnh ngọt béo chiều lòng người hảo ngọt ở quán cà phê, một xay cốt dừa trắng tuyết rưới cà phê đắng thơm, một đánh bông sữa chua chanh mát rượi."
+  },
+  {
+    "wordA": "Nước ép dưa hấu",
+    "wordB": "Nước ép ổi hồng",
+    "category": "Ẩm thực",
+    "difficulty": "kho",
+    "hintWhyClose": "Ly nước ép trái cây tươi nguyên chất không cần pha nhiều đường vẫn ngọt mát, một đỏ tươi mọng nước giải khát tức thì, một sánh nhẹ giàu vitamin thơm mùi ổi chín."
+  },
+  {
+    "wordA": "Trà tắc xí muội",
+    "wordB": "Đá me hạt đác",
+    "category": "Ẩm thực",
+    "difficulty": "kho",
+    "hintWhyClose": "Ly nước giải khát chua ngọt mằn mặn cực đã khát buổi trưa oi ả, một thơm vỏ tắc tươi và quả xí muội dầm, một sánh cốt me nâu rắc đậu phộng hạt đác giòn."
+  },
+  {
+    "wordA": "Bánh tráng phơi sương",
+    "wordB": "Bánh đa vừng đen",
+    "category": "Ẩm thực",
+    "difficulty": "kho",
+    "hintWhyClose": "Đều tráng mỏng từ bột gạo nhưng trải nghiệm thưởng thức trái ngược hoàn toàn, một mềm dẻo mặn nhẹ dùng cuốn rau thịt, một quạt than phồng giòn rụm bẻ chấm ăn chơi."
+  },
+  {
+    "wordA": "Mật ong rừng",
+    "wordB": "Sữa đặc ông thọ",
+    "category": "Ẩm thực",
+    "difficulty": "kho",
+    "hintWhyClose": "Chất tạo ngọt sánh đặc rót từ chai lon dùng pha đồ uống chấm bánh, một vàng óng tự nhiên từ hoa rừng, một trắng ngà béo sữa quen thuộc mọi căn bếp."
+  },
+  {
+    "wordA": "Tiêu đen xay",
+    "wordB": "Ớt bột khô",
+    "category": "Ẩm thực",
+    "difficulty": "kho",
+    "hintWhyClose": "Lọ gia vị tạo độ cay nồng dậy mùi đặt cạnh bếp nấu ăn, một cay ấm thơm hắc rắc lên cháo phở, một đỏ rực tạo màu và vị cay xè đầu lưỡi."
+  },
+  {
+    "wordA": "Dưa chuột muối",
+    "wordB": "Kim chi cải thảo",
+    "category": "Ẩm thực",
+    "difficulty": "kho",
+    "hintWhyClose": "Đồ muối lên men chua giòn ăn kèm thịt nướng chống ngấy cực hiệu quả, một quả nhỏ xanh giòn chua nhẹ, một tẩm ớt đỏ cay nồng đậm vị tỏi gừng."
+  },
+  {
     "wordA": "Máy chấm công",
     "wordB": "Thẻ nhân viên",
     "category": "Công sở",
@@ -320,6 +1258,167 @@
     "category": "Công sở",
     "difficulty": "de",
     "hintWhyClose": "Hai dấu mốc mở đầu và khép lại hành trình tại một công ty, đều có buổi trao đổi riêng với bộ phận nhân sự."
+  },
+  {
+    "wordA": "Bàn phím máy tính",
+    "wordB": "Chuột không dây",
+    "category": "Công sở",
+    "difficulty": "de",
+    "hintWhyClose": "Bộ đôi thiết bị ngoại vi đặt ngay trước màn hình dân văn phòng suốt ngày làm việc, một gõ chữ nhập liệu mười ngón, một di chuyển con trỏ nhấp chọn."
+  },
+  {
+    "wordA": "Màn hình phụ",
+    "wordB": "Giá đỡ laptop",
+    "category": "Công sở",
+    "difficulty": "de",
+    "hintWhyClose": "Phụ kiện nâng cấp góc làm việc giúp dân công sở đỡ mỏi cổ và xử lý đa nhiệm, một mở rộng không gian hiển thị cửa sổ, một nâng cao máy thoáng tản nhiệt."
+  },
+  {
+    "wordA": "Tai nghe chống ồn",
+    "wordB": "Loa hội nghị",
+    "category": "Công sở",
+    "difficulty": "de",
+    "hintWhyClose": "Thiết bị âm thanh phục vụ công việc ở văn phòng mở, một chụp kín tai tập trung cá nhân không nghe tạp âm, một đặt giữa bàn thu phát cho cả phòng họp chung."
+  },
+  {
+    "wordA": "Sổ tay ghi chép",
+    "wordB": "Giấy nhớ màu vàng",
+    "category": "Công sở",
+    "difficulty": "de",
+    "hintWhyClose": "Văn phòng phẩm bằng giấy dùng ghi nhanh đầu việc cần làm trước mặt, một đóng cuốn lưu giữ lâu dài, một tờ nhỏ có keo dán ngay viền màn hình."
+  },
+  {
+    "wordA": "Kẹp ghim giấy",
+    "wordB": "Máy dập ghim",
+    "category": "Công sở",
+    "difficulty": "de",
+    "hintWhyClose": "Dụng cụ giữ xấp tài liệu in ra không bị thất lạc rời trang, một tháo ra kẹp lại nhẹ nhàng không rách giấy, một bấm ghim kim loại cố định chặt góc."
+  },
+  {
+    "wordA": "Máy hủy tài liệu",
+    "wordB": "Tủ hồ sơ khóa",
+    "category": "Công sở",
+    "difficulty": "de",
+    "hintWhyClose": "Thiết bị bảo mật giấy tờ quan trọng tại phòng hành chính kế toán, một cắt vụn văn bản hết giá trị sử dụng, một cất giữ an toàn hợp đồng gốc lâu năm."
+  },
+  {
+    "wordA": "Ly giữ nhiệt",
+    "wordB": "Ly sứ văn phòng",
+    "category": "Công sở",
+    "difficulty": "de",
+    "hintWhyClose": "Vật đựng cà phê nước lọc luôn đặt ở góc bàn mỗi nhân viên, một có nắp kín giữ đá lạnh cả buổi không đổ mồ hôi, một có quai cầm pha trà nóng tiện rửa."
+  },
+  {
+    "wordA": "Gối tựa lưng",
+    "wordB": "Gối kê cổ",
+    "category": "Công sở",
+    "difficulty": "de",
+    "hintWhyClose": "Vật dụng êm ái cứu nguy cột sống dân ngồi bàn giấy tám tiếng, một đặt sau ghế giảm đau thắt lưng, một quàng quanh cổ chợp mắt giờ nghỉ trưa."
+  },
+  {
+    "wordA": "Thang máy tòa nhà",
+    "wordB": "Hầm để xe",
+    "category": "Công sở",
+    "difficulty": "de",
+    "hintWhyClose": "Hai khu vực đông đúc nhất phải xếp hàng chờ đợi lúc tám giờ sáng và năm giờ chiều, một đưa nhân viên lên tầng cao, một ken đặc xe máy quẹt thẻ ra vào."
+  },
+  {
+    "wordA": "Quầy lễ tân",
+    "wordB": "Phòng bảo vệ",
+    "category": "Công sở",
+    "difficulty": "de",
+    "hintWhyClose": "Điểm tiếp đón và kiểm soát người lạ đầu tiên khi bước vào trụ sở công ty, một hướng dẫn khách liên hệ lịch hẹn lịch sự, một trực an ninh trật tự vòng ngoài."
+  },
+  {
+    "wordA": "Phòng nhân sự",
+    "wordB": "Phòng kế toán",
+    "category": "Công sở",
+    "difficulty": "de",
+    "hintWhyClose": "Hai bộ phận hậu phương mà mọi nhân viên công ty đều thường xuyên liên hệ thủ tục, một lo tuyển dụng hợp đồng chấm công, một lo bảng lương hóa đơn thuế."
+  },
+  {
+    "wordA": "Danh thiếp cá nhân",
+    "wordB": "Chữ ký email",
+    "category": "Công sở",
+    "difficulty": "de",
+    "hintWhyClose": "Thông tin giới thiệu họ tên chức danh số điện thoại khi giao dịch đối tác, một là tấm thẻ cứng trao tận tay lúc gặp mặt, một tự động đính cuối mỗi thư điện tử."
+  },
+  {
+    "wordA": "Sơ mi công sở",
+    "wordB": "Thẻ đeo dây cổ",
+    "category": "Công sở",
+    "difficulty": "de",
+    "hintWhyClose": "Hình ảnh chỉn chu quen thuộc của nhân viên văn phòng ngày đi làm đầu tuần, một là trang phục phẳng phiu lịch sự, một in ảnh mã số nhận diện người nội bộ."
+  },
+  {
+    "wordA": "Lịch để bàn",
+    "wordB": "Bảng kế hoạch tuần",
+    "category": "Công sở",
+    "difficulty": "de",
+    "hintWhyClose": "Vật nhắc nhở mốc hẹn công việc đặt ngay tầm mắt nơi góc làm việc, một lật từng tháng khoanh tròn ngày quan trọng, một viết xóa các đầu việc ưu tiên trong tuần."
+  },
+  {
+    "wordA": "Tủ lạnh văn phòng",
+    "wordB": "Lò vi sóng chung",
+    "category": "Công sở",
+    "difficulty": "de",
+    "hintWhyClose": "Bộ đôi thiết bị khu bếp chung giúp dân mang cơm nhà đi làm tiết kiệm, một bảo quản hộp cơm trái cây tươi mát buổi sáng, một hâm nóng thơm phức lúc mười hai giờ trưa."
+  },
+  {
+    "wordA": "Bình nước úp ngược",
+    "wordB": "Máy pha cà phê",
+    "category": "Công sở",
+    "difficulty": "de",
+    "hintWhyClose": "Góc giải khát miễn phí nhân viên hay đứng trò chuyện vài phút giữa giờ, một rót nước tinh khiết giải khát, một xay chiết tách cà phê tỉnh táo buổi sáng."
+  },
+  {
+    "wordA": "Hồ sơ xin việc",
+    "wordB": "Thư mời nhận việc",
+    "category": "Công sở",
+    "difficulty": "de",
+    "hintWhyClose": "Hai văn bản nối liền quá trình ứng tuyển thành công của ứng viên, một do người tìm việc biên soạn gửi đi, một do công ty gửi xác nhận mức lương ngày đi làm."
+  },
+  {
+    "wordA": "Ngày nhận lương",
+    "wordB": "Ngày cuối tuần",
+    "category": "Công sở",
+    "difficulty": "de",
+    "hintWhyClose": "Hai thời điểm khiến tinh thần cả văn phòng phấn chấn vui vẻ hẳn lên, một nghe tiếng chuông báo số dư tài khoản tăng, một được tạm gác báo cáo nghỉ ngơi hai ngày."
+  },
+  {
+    "wordA": "Họp đầu tuần",
+    "wordB": "Tổng kết cuối tháng",
+    "category": "Công sở",
+    "difficulty": "de",
+    "hintWhyClose": "Cuộc họp định kỳ quen thuộc của mọi phòng ban doanh nghiệp, một phân chia kế hoạch việc mới sáng thứ hai, một rà soát kết quả hoàn thành sau bốn tuần."
+  },
+  {
+    "wordA": "Đơn xin nghỉ phép",
+    "wordB": "Giấy đi đường",
+    "category": "Công sở",
+    "difficulty": "de",
+    "hintWhyClose": "Biểu mẫu hành chính cần chữ ký phê duyệt của quản lý trực tiếp, một xin vắng mặt nghỉ việc riêng ít ngày, một chứng thực đi làm việc với đối tác ở xa."
+  },
+  {
+    "wordA": "Sổ bảo hiểm",
+    "wordB": "Thẻ khám bảo hiểm",
+    "category": "Công sở",
+    "difficulty": "de",
+    "hintWhyClose": "Quyền lợi phúc lợi gắn liền hợp đồng lao động chính thức của người đi làm, một tích lũy chế độ hưu trí thai sản lâu dài, một hỗ trợ thanh toán viện phí khám chữa bệnh."
+  },
+  {
+    "wordA": "Thiệp mừng sinh nhật",
+    "wordB": "Quà Tết công ty",
+    "category": "Công sở",
+    "difficulty": "de",
+    "hintWhyClose": "Món quà khích lệ tinh thần từ công đoàn và ban giám đốc trao tặng, một mừng riêng từng cá nhân đúng tháng sinh, một phát đồng loạt giỏ quà trước kỳ nghỉ xuân."
+  },
+  {
+    "wordA": "Nhóm ăn trưa",
+    "wordB": "Nhóm đặt trà sữa",
+    "category": "Công sở",
+    "difficulty": "de",
+    "hintWhyClose": "Hội đồng nghiệp thân thiết rủ rê nhau rôm rả mỗi ngày ở công ty, một mười một giờ rưỡi hỏi nhau hôm nay ăn quán nào, một ba giờ chiều gom đơn áp mã giảm phí giao."
   },
   {
     "wordA": "Làm thêm giờ",
@@ -371,6 +1470,160 @@
     "hintWhyClose": "Hoạt động phúc lợi quy tụ đông đủ các phòng ban vui chơi, khác chuyến đi nghỉ mát nhiều ngày và đêm tiệc tổng kết."
   },
   {
+    "wordA": "Họp trực tuyến",
+    "wordB": "Họp trực tiếp",
+    "category": "Công sở",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai hình thức thảo luận công việc cùng đồng nghiệp khách hàng, khác giữa bật camera chia sẻ màn hình qua mạng và ngồi quanh bàn mặt đối mặt."
+  },
+  {
+    "wordA": "Thuyết trình dự án",
+    "wordB": "Đàm phán hợp đồng",
+    "category": "Công sở",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Buổi làm việc quan trọng đòi hỏi chuẩn bị kỹ lưỡng và ăn nói thuyết phục, một trình bày ý tưởng giải pháp bằng slide, một thương lượng giá cả điều khoản đôi bên cùng có lợi."
+  },
+  {
+    "wordA": "Trưởng nhóm chuyên môn",
+    "wordB": "Quản lý dự án",
+    "category": "Công sở",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai vị trí dẫn dắt đội ngũ hoàn thành sản phẩm đúng chất lượng, một sâu sát giải quyết kỹ thuật nghiệp vụ, một điều phối tiến độ nguồn lực và làm việc với khách hàng."
+  },
+  {
+    "wordA": "Chăm sóc khách hàng",
+    "wordB": "Phát triển kinh doanh",
+    "category": "Công sở",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai bộ phận tuyến đầu thường xuyên giao tiếp với khách của doanh nghiệp, một giải đáp thắc mắc giữ chân khách cũ hài lòng, một mở rộng thị trường mang hợp đồng mới về."
+  },
+  {
+    "wordA": "Khảo sát thị trường",
+    "wordB": "Chiến dịch quảng cáo",
+    "category": "Công sở",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hoạt động trọng tâm của đội ngũ tiếp thị trước và khi tung sản phẩm, một lắng nghe thu thập nhu cầu người dùng, một lan tỏa thông điệp thu hút người mua."
+  },
+  {
+    "wordA": "Ngân sách dự án",
+    "wordB": "Báo cáo quyết toán",
+    "category": "Công sở",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai bảng số liệu tài chính đi liền từ lúc mở đầu tới khi khép lại công việc, một dự trù định mức chi tiêu cho phép, một đối chiếu hóa đơn chi thật sau khi xong."
+  },
+  {
+    "wordA": "Chấm công vân tay",
+    "wordB": "Quét khuôn mặt",
+    "category": "Công sở",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Thiết bị sinh trắc học đặt ở cửa văn phòng ghi nhận giờ đến giờ về chính xác, một phải đặt ngón tay lên mặt kính quét, một chỉ cần đứng nhìn thoáng qua ống kính."
+  },
+  {
+    "wordA": "Phụ cấp ăn trưa",
+    "wordB": "Phụ cấp xăng xe",
+    "category": "Công sở",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Khoản hỗ trợ chi phí đi làm cộng thêm ngoài lương cơ bản hằng tháng, một bù đắp bữa cơm giữa ca, một hỗ trợ quãng đường di chuyển tới văn phòng."
+  },
+  {
+    "wordA": "Thuế thu nhập",
+    "wordB": "Khấu trừ bảo hiểm",
+    "category": "Công sở",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai khoản trích tự động trên phiếu lương trước khi tiền thực nhận về tài khoản, một nộp nghĩa vụ ngân sách theo bậc thu nhập, một đóng vào quỹ an sinh bắt buộc."
+  },
+  {
+    "wordA": "Đào tạo nội bộ",
+    "wordB": "Học khóa ngắn hạn",
+    "category": "Công sở",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hoạt động bồi dưỡng kỹ năng chuyên môn cho đội ngũ nhân sự công ty, một do đàn anh trong công ty đứng lớp chia sẻ, một tài trợ học phí lấy chứng chỉ bên ngoài."
+  },
+  {
+    "wordA": "Luân chuyển bộ phận",
+    "wordB": "Kiêm nhiệm công việc",
+    "category": "Công sở",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Sự thay đổi phạm vi nhiệm vụ giúp nhân viên trải nghiệm nhiều mảng mới, một chuyển hẳn sang phòng ban khác, một vẫn giữ việc cũ và gánh thêm đầu việc mới."
+  },
+  {
+    "wordA": "Hộp thư góp ý",
+    "wordB": "Khảo sát nhân sự",
+    "category": "Công sở",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Kênh để ban lãnh đạo lắng nghe tâm tư ẩn danh của tập thể nhân viên, một nhận phản ánh bất cứ lúc nào, một gửi bảng câu hỏi đánh giá định kỳ hằng năm."
+  },
+  {
+    "wordA": "Văn phòng khép kín",
+    "wordB": "Văn phòng chia sẻ",
+    "category": "Công sở",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Nơi đặt bàn ghế mạng điện cho đội ngũ ngồi làm việc mỗi ngày, một thuê riêng khép kín cho một công ty, một chia sẻ sảnh trà phòng họp với nhiều công ty khởi nghiệp khác."
+  },
+  {
+    "wordA": "Giờ làm linh hoạt",
+    "wordB": "Ca làm xoay vòng",
+    "category": "Công sở",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Chế độ thời gian khác với khung tám giờ sáng năm giờ chiều cố định, một cho phép tự chọn giờ đến miễn đủ tám tiếng, một chia ca sáng chiều đêm luân phiên theo lịch phân công."
+  },
+  {
+    "wordA": "Bàn đứng nâng hạ",
+    "wordB": "Ghế công thái học",
+    "category": "Công sở",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Nội thất văn phòng hiện đại đầu tư bảo vệ sức khỏe dân công nghệ, một bấm nút thay đổi độ cao để đổi tư thế đứng ngồi, một ôm sát cột sống ngả lưng thoáng lưới."
+  },
+  {
+    "wordA": "Lưu trữ đám mây",
+    "wordB": "Máy chủ nội bộ",
+    "category": "Công sở",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Nơi cất và chia sẻ thư mục tài liệu dùng chung cho cả phòng ban, một truy cập mọi nơi qua tài khoản trực tuyến, một chỉ mở được khi cắm vào mạng riêng công ty."
+  },
+  {
+    "wordA": "Mật khẩu đăng nhập",
+    "wordB": "Xác thực hai lớp",
+    "category": "Công sở",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Lớp hàng rào an toàn thông tin bảo vệ tài khoản công việc khỏi kẻ xâm nhập, một là chuỗi ký tự bí mật tự nhớ, một yêu cầu thêm mã số tức thời trên điện thoại cá nhân."
+  },
+  {
+    "wordA": "Nghiệm thu dự án",
+    "wordB": "Thanh lý hợp đồng",
+    "category": "Công sở",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai bước thủ tục pháp lý cuối cùng khi hoàn tất giao dịch giữa hai doanh nghiệp, một xác nhận chất lượng sản phẩm bàn giao đạt yêu cầu, một khép lại toàn bộ nghĩa vụ công nợ."
+  },
+  {
+    "wordA": "Tiệc chia tay",
+    "wordB": "Đón nhân sự mới",
+    "category": "Công sở",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Buổi liên hoan ấm cúng tạo nét văn hóa thân tình nơi công sở, một lưu luyến chúc may mắn người sắp chuyển bến đỗ, một giới thiệu làm quen người vừa nhận việc ngày đầu."
+  },
+  {
+    "wordA": "Giải bóng công ty",
+    "wordB": "Hội diễn văn nghệ",
+    "category": "Công sở",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Sân chơi phong trào sôi nổi kết nối nhân viên các phòng ban ngoài giờ làm, một tranh tài sức bền trên sân bóng đường chạy, một tập luyện ca múa biểu diễn trên sân khấu hội diễn."
+  },
+  {
+    "wordA": "Cộng tác viên",
+    "wordB": "Nhân sự chính thức",
+    "category": "Công sở",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai hình thức hợp tác làm việc cùng đóng góp đầu ra cho dự án công ty, một nhận thù lao theo sản phẩm không bó buộc chỗ ngồi, một gắn bó tám tiếng hưởng đủ chế độ phúc lợi."
+  },
+  {
+    "wordA": "Thư tiến cử",
+    "wordB": "Chứng chỉ hành nghề",
+    "category": "Công sở",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Giấy tờ gia tăng uy tín đáng kể trong bộ hồ sơ ứng tuyển vị trí cao, một là lời nhận xét bảo chứng từ cấp trên cũ, một là văn bằng công nhận trình độ chuyên môn chuẩn."
+  },
+  {
     "wordA": "Nghỉ phép năm",
     "wordB": "Nghỉ ốm",
     "category": "Công sở",
@@ -418,6 +1671,160 @@
     "category": "Công sở",
     "difficulty": "kho",
     "hintWhyClose": "Quá trình chỉ dẫn quy trình và tài liệu cho nhân sự khác, khác bối cảnh chuẩn bị rời vị trí và khi đón thành viên mới vào nhóm."
+  },
+  {
+    "wordA": "Lương tháng mười ba",
+    "wordB": "Thưởng nóng dự án",
+    "category": "Công sở",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai khoản thu nhập tăng thêm ngoài lương cứng khiến nhân viên háo hức, một trả cố định theo thâm niên dịp cuối năm, một thưởng theo thành tích thắng lợi của từng thương vụ."
+  },
+  {
+    "wordA": "Cổ phiếu thưởng",
+    "wordB": "Hoa hồng doanh số",
+    "category": "Công sở",
+    "difficulty": "kho",
+    "hintWhyClose": "Chính sách chia sẻ thành quả giữ chân người giỏi ở doanh nghiệp, một trao quyền sở hữu gắn bó dài hạn nhiều năm, một trích tỷ lệ phần trăm ngay theo doanh thu bán hàng tháng đó."
+  },
+  {
+    "wordA": "Cam kết bảo mật",
+    "wordB": "Cam kết độc quyền",
+    "category": "Công sở",
+    "difficulty": "kho",
+    "hintWhyClose": "Điều khoản pháp lý nhân viên ký kèm để bảo vệ lợi ích cốt lõi của công ty, một cấm tiết lộ bí quyết dữ liệu nội bộ, một hạn chế đầu quân ngay cho đối thủ trực tiếp sau khi nghỉ."
+  },
+  {
+    "wordA": "Xung đột lợi ích",
+    "wordB": "Lạm dụng tín nhiệm",
+    "category": "Công sở",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai vi phạm đạo đức nghề nghiệp nghiêm trọng trong quản trị doanh nghiệp, một là đặt lợi ích cá nhân chồng chéo việc công, một là lợi dụng quyền được giao gây thất thoát tài sản."
+  },
+  {
+    "wordA": "Đình trệ quy trình",
+    "wordB": "Chồng chéo thẩm quyền",
+    "category": "Công sở",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai căn bệnh tổ chức khiến công việc phối hợp giữa các phòng ban trở nên chậm chạp, một do qua quá nhiều khâu chờ ký duyệt, một do không phân định rõ ai là người quyết cuối cùng."
+  },
+  {
+    "wordA": "Ủy quyền ký duyệt",
+    "wordB": "Phân cấp quản lý",
+    "category": "Công sở",
+    "difficulty": "kho",
+    "hintWhyClose": "Cách thức trao quyền giúp giám đốc giảm tải việc sự vụ hằng ngày, một giao tạm thời cho cấp phó thay mặt ký khi vắng, một thiết lập hệ thống quyền hạn lâu dài theo từng tầng bậc."
+  },
+  {
+    "wordA": "Báo cáo khả thi",
+    "wordB": "Kế hoạch kinh doanh",
+    "category": "Công sở",
+    "difficulty": "kho",
+    "hintWhyClose": "Tài liệu phân tích trình ban giám đốc trước khi rót vốn mở mảng mới, một đánh giá xem ý tưởng có làm được về kỹ thuật pháp lý không, một vạch lộ trình doanh thu tiếp thị vận hành chi tiết."
+  },
+  {
+    "wordA": "Điểm hòa vốn",
+    "wordB": "Biên lợi nhuận ròng",
+    "category": "Công sở",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai chỉ số sống còn mà ban điều hành luôn soi kỹ trên bảng tài chính, một là mốc doanh thu vừa đủ bù chi phí không lỗ, một là tỷ lệ lãi thực còn lại sau khi trừ mọi chi phí thuế."
+  },
+  {
+    "wordA": "Tối ưu chi phí",
+    "wordB": "Cắt giảm nhân sự",
+    "category": "Công sở",
+    "difficulty": "kho",
+    "hintWhyClose": "Biện pháp thắt lưng buộc bụng của doanh nghiệp giai đoạn kinh tế khó khăn, một tiết kiệm điện giấy ngân sách vận hành dư thừa, một thu hẹp bộ máy cho thôi việc một phần đội ngũ."
+  },
+  {
+    "wordA": "Kiệt sức nghề nghiệp",
+    "wordB": "Chán nản công việc",
+    "category": "Công sở",
+    "difficulty": "kho",
+    "hintWhyClose": "Trạng thái tâm lý tiêu cực khiến nhân viên giỏi dễ nộp đơn nghỉ việc, một là vắt kiệt thể chất tinh thần sau thời gian dài cày cuốc quá sức, một là nhàm chán không thấy hướng phát triển."
+  },
+  {
+    "wordA": "Phản hồi xây dựng",
+    "wordB": "Phê bình kỷ luật",
+    "category": "Công sở",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai cách cấp trên trao đổi khi nhân viên mắc thiếu sót trong công việc, một góp ý riêng chân thành giúp sửa sai tiến bộ, một lập biên bản khiển trách chính thức ảnh hưởng xét thưởng."
+  },
+  {
+    "wordA": "Cố vấn nghề nghiệp",
+    "wordB": "Đàn anh kèm cặp",
+    "category": "Công sở",
+    "difficulty": "kho",
+    "hintWhyClose": "Người đi trước giàu kinh nghiệm dìu dắt nhân viên trẻ trưởng thành, một định hướng con đường sự nghiệp dài hạn bằng góc nhìn rộng, một cầm tay chỉ việc sát sao từng tác vụ hằng ngày."
+  },
+  {
+    "wordA": "Phỏng vấn đầu vào",
+    "wordB": "Phỏng vấn thôi việc",
+    "category": "Công sở",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai cuộc trò chuyện một đối một giữa bộ phận nhân sự và người lao động, một tìm hiểu năng lực để quyết định tuyển chọn, một lắng nghe lý do thật sự trước ngày nhân viên rời công ty."
+  },
+  {
+    "wordA": "Săn đầu người",
+    "wordB": "Tiến cử người quen",
+    "category": "Công sở",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai kênh hiệu quả để doanh nghiệp tìm được nhân sự chất lượng cho vị trí khó, một thuê đơn vị chuyên nghiệp tìm kiếm bên ngoài, một thưởng tiền cho nhân viên công ty giới thiệu bạn giỏi."
+  },
+  {
+    "wordA": "Thương hiệu tuyển dụng",
+    "wordB": "Văn hóa doanh nghiệp",
+    "category": "Công sở",
+    "difficulty": "kho",
+    "hintWhyClose": "Giá trị vô hình quyết định sức hút và sự gắn bó của nhân tài với tổ chức, một là hình ảnh nơi làm việc mơ ước trong mắt ứng viên bên ngoài, một là nếp ứng xử chia sẻ thực chất bên trong mỗi ngày."
+  },
+  {
+    "wordA": "Họp đứng mười phút",
+    "wordB": "Họp rút kinh nghiệm",
+    "category": "Công sở",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai nghi thức họp ngắn gọn hiệu quả của các nhóm làm sản phẩm hiện đại, một cập nhật nhanh ba câu đầu mỗi sáng để gỡ vướng tức thì, một ngồi nhìn lại điều tốt điều dở sau mỗi chặng bàn giao."
+  },
+  {
+    "wordA": "Bản mẫu thử nghiệm",
+    "wordB": "Sản phẩm hoàn thiện",
+    "category": "Công sở",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai giai đoạn của một giải pháp trước khi và khi chính thức bán rộng rãi cho khách hàng, một dựng nhanh tính năng cốt lõi để lấy ý kiến sớm, một trau chuốt ổn định đầy đủ tiêu chuẩn thương mại."
+  },
+  {
+    "wordA": "Sự cố hệ thống",
+    "wordB": "Bảo trì định kỳ",
+    "category": "Công sở",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai lý do khiến phần mềm dịch vụ của công ty tạm ngưng hoạt động, một xảy ra bất ngờ khẩn cấp làm đội kỹ thuật thức trắng cứu chữa, một lên lịch báo trước vào ban đêm để nâng cấp an toàn."
+  },
+  {
+    "wordA": "Sao lưu dữ liệu",
+    "wordB": "Khôi phục hệ thống",
+    "category": "Công sở",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai mắt xích bảo vệ tài sản số sống còn của doanh nghiệp trước rủi ro mất mát, một là tạo bản sao dự phòng đều đặn mỗi ngày, một là dựng lại toàn bộ dịch vụ chạy tiếp khi máy chủ sập."
+  },
+  {
+    "wordA": "Hóa đơn điện tử",
+    "wordB": "Phiếu thu tiền mặt",
+    "category": "Công sở",
+    "difficulty": "kho",
+    "hintWhyClose": "Chứng từ kế toán xác nhận giao dịch thanh toán của khách hàng với công ty, một phát hành mã số cơ quan thuế hợp chuẩn khấu trừ, một lập giấy ký tay chứng nhận đã nộp tiền tại quỹ."
+  },
+  {
+    "wordA": "Công tác phí",
+    "wordB": "Tiền tiếp khách",
+    "category": "Công sở",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai khoản chi nghiệp vụ được công ty thanh toán lại khi có đủ chứng từ hợp lệ, một gồm vé máy bay khách sạn cho chuyến đi tỉnh xa, một chi cho bữa ăn gặp gỡ xây dựng quan hệ đối tác."
+  },
+  {
+    "wordA": "Nghỉ thai sản",
+    "wordB": "Nghỉ không hưởng lương",
+    "category": "Công sở",
+    "difficulty": "kho",
+    "hintWhyClose": "Kỳ tạm nghỉ dài ngày vẫn giữ vị trí tại công ty theo quy định, một hưởng chế độ trợ cấp bảo hiểm đón em bé chào đời, một tự túc tài chính để giải quyết việc riêng dài hạn."
   },
   {
     "wordA": "Bảng đen",
@@ -469,6 +1876,167 @@
     "hintWhyClose": "Hai người sát sao nhắc nhở kỷ luật và phong trào của tập thể lớp, một là thầy cô phụ trách, một là bạn học đứng đầu cán sự."
   },
   {
+    "wordA": "Phấn trắng",
+    "wordB": "Khăn lau bảng",
+    "category": "Học đường",
+    "difficulty": "de",
+    "hintWhyClose": "Hai vật luôn đặt cạnh nhau trên máng bảng lớp học, một dùng viết bài giảng rõ nét, một dùng xóa sạch trước tiết mới."
+  },
+  {
+    "wordA": "Thước kẻ nhựa",
+    "wordB": "Compa vẽ tròn",
+    "category": "Học đường",
+    "difficulty": "de",
+    "hintWhyClose": "Dụng cụ học hình học nằm trong hộp bút học sinh, một kẻ đường thẳng đo độ dài, một xoay mũi nhọn vẽ đường tròn."
+  },
+  {
+    "wordA": "Cục tẩy chì",
+    "wordB": "Bút xóa nước",
+    "category": "Học đường",
+    "difficulty": "de",
+    "hintWhyClose": "Vật cứu cánh khi viết sai trong vở học trò, một chà bay nét chì xám, một quét lớp sơn trắng đè lên nét mực."
+  },
+  {
+    "wordA": "Bút dạ quang",
+    "wordB": "Bút máy mực tím",
+    "category": "Học đường",
+    "difficulty": "de",
+    "hintWhyClose": "Cây bút gắn liền với sách vở học tập, một tô nổi bật dòng ý chính cần nhớ, một rèn nét chữ thanh chữ đậm tiểu học."
+  },
+  {
+    "wordA": "Gọt bút chì",
+    "wordB": "Hộp đựng bút",
+    "category": "Học đường",
+    "difficulty": "de",
+    "hintWhyClose": "Đồ dùng nhỏ gọn mang tới lớp hằng ngày, một xoay vát nhọn đầu chì bị gãy, một cất gọn toàn bộ bút thước tẩy."
+  },
+  {
+    "wordA": "Sách giáo khoa",
+    "wordB": "Sách bài tập",
+    "category": "Học đường",
+    "difficulty": "de",
+    "hintWhyClose": "Hai cuốn sách đi theo cặp của từng môn học, một in lý thuyết bài giảng chuẩn trên lớp, một gồm câu hỏi thực hành về nhà."
+  },
+  {
+    "wordA": "Nhãn vở",
+    "wordB": "Giấy bọc vở",
+    "category": "Học đường",
+    "difficulty": "de",
+    "hintWhyClose": "Hai món chuẩn bị rộn ràng mỗi mùa tựu trường, một dán ngoài bìa ghi tên trường lớp, một bao quanh chống quăn mép rách bìa."
+  },
+  {
+    "wordA": "Trống trường",
+    "wordB": "Loa phát thanh trường",
+    "category": "Học đường",
+    "difficulty": "de",
+    "hintWhyClose": "Âm thanh vang khắp sân trường báo hiệu hoạt động chung, một đánh dồn báo vào tiết tan học, một phát nhạc tin tức giờ ra chơi."
+  },
+  {
+    "wordA": "Sân bóng trường",
+    "wordB": "Nhà đa năng",
+    "category": "Học đường",
+    "difficulty": "de",
+    "hintWhyClose": "Khu vực rộng cho học sinh tập luyện thi đấu thể thao, một thoáng đãng ngoài trời dưới nắng, một có mái che kín dù trời mưa."
+  },
+  {
+    "wordA": "Phòng y tế trường",
+    "wordB": "Phòng bảo vệ trường",
+    "category": "Học đường",
+    "difficulty": "de",
+    "hintWhyClose": "Hai căn phòng trực xuyên suốt hỗ trợ học sinh trong khuôn viên, một chăm sóc khi đau bụng trầy xước, một canh cổng giữ trật tự ra vào."
+  },
+  {
+    "wordA": "Áo dài trắng",
+    "wordB": "Áo cử nhân",
+    "category": "Học đường",
+    "difficulty": "de",
+    "hintWhyClose": "Trang phục gắn với những bức ảnh kỷ niệm đẹp nhất đời học sinh, một thướt tha nữ sinh trung học, một khoác trang trọng ngày nhận bằng."
+  },
+  {
+    "wordA": "Thẻ học sinh",
+    "wordB": "Thẻ thư viện",
+    "category": "Học đường",
+    "difficulty": "de",
+    "hintWhyClose": "Tấm thẻ nhựa in ảnh và mã số cá nhân ở trường, một chứng nhận học viên khi qua cổng, một quẹt mượn trả giáo trình tài liệu."
+  },
+  {
+    "wordA": "Thời khóa biểu",
+    "wordB": "Lịch thi cuối kỳ",
+    "category": "Học đường",
+    "difficulty": "de",
+    "hintWhyClose": "Bảng tra cứu thời gian môn học học trò luôn chụp lưu điện thoại, một xếp lịch học lặp lại hằng tuần, một ấn định giờ phòng kiểm tra."
+  },
+  {
+    "wordA": "Bàn giáo viên",
+    "wordB": "Bục giảng",
+    "category": "Học đường",
+    "difficulty": "de",
+    "hintWhyClose": "Vị trí trang trọng phía đầu lớp hướng xuống các dãy bàn học trò, một là nơi đặt sổ đầu bài giáo án, một là bậc gỗ cao đứng giảng bài."
+  },
+  {
+    "wordA": "Tiết toán",
+    "wordB": "Tiết ngữ văn",
+    "category": "Học đường",
+    "difficulty": "de",
+    "hintWhyClose": "Hai môn học chính chiếm nhiều tiết nhất thời phổ thông, một rèn tư duy con số phương trình, một cảm thụ thơ văn viết nghị luận."
+  },
+  {
+    "wordA": "Tiết tiếng Anh",
+    "wordB": "Tiết tin học",
+    "category": "Học đường",
+    "difficulty": "de",
+    "hintWhyClose": "Giờ học kỹ năng hội nhập hiện đại ở trường, một luyện nghe nói từ vựng ngoại ngữ, một ngồi phòng máy gõ phím lập trình."
+  },
+  {
+    "wordA": "Tiết âm nhạc",
+    "wordB": "Tiết mỹ thuật",
+    "category": "Học đường",
+    "difficulty": "de",
+    "hintWhyClose": "Giờ học năng khiếu nhẹ nhàng giúp học trò thư giãn sáng tạo, một tập hát xướng âm gõ phách, một pha màu ký họa trên giấy vẽ."
+  },
+  {
+    "wordA": "Máy tính bỏ túi",
+    "wordB": "Bảng tuần hoàn",
+    "category": "Học đường",
+    "difficulty": "de",
+    "hintWhyClose": "Trợ thủ đắc lực được phép mang vào phòng thi tự nhiên, một bấm tính nhanh căn số lượng giác, một tra cứu nguyên tử khối hóa học."
+  },
+  {
+    "wordA": "Ống nghiệm thủy tinh",
+    "wordB": "Kính hiển vi",
+    "category": "Học đường",
+    "difficulty": "de",
+    "hintWhyClose": "Thiết bị quen thuộc trong phòng thực hành sinh hóa nhà trường, một đựng dung dịch pha phản ứng đổi màu, một soi phóng đại tế bào mẫu vật."
+  },
+  {
+    "wordA": "Quả địa cầu",
+    "wordB": "Bản đồ treo tường",
+    "category": "Học đường",
+    "difficulty": "de",
+    "hintWhyClose": "Giáo cụ trực quan môn địa lý giúp hình dung các châu lục đại dương, một xoay tròn ba chiều trên trục nghiêng, một trải phẳng treo trên bảng."
+  },
+  {
+    "wordA": "Lễ khai giảng",
+    "wordB": "Ngày nhà giáo",
+    "category": "Học đường",
+    "difficulty": "de",
+    "hintWhyClose": "Hai ngày lễ rực rỡ cờ hoa đáng nhớ nhất trong năm học, một đón năm học mới đầu tháng chín, một tri ân thầy cô hai mươi tháng mười một."
+  },
+  {
+    "wordA": "Nghỉ hè",
+    "wordB": "Nghỉ Tết âm lịch",
+    "category": "Học đường",
+    "difficulty": "de",
+    "hintWhyClose": "Hai kỳ nghỉ dài được học sinh đếm ngược mong chờ nhất năm, một kéo dài suốt mùa phượng đỏ ve kêu, một sum họp gia đình hai tuần xuân."
+  },
+  {
+    "wordA": "Xe đạp đi học",
+    "wordB": "Xe đưa đón trường",
+    "category": "Học đường",
+    "difficulty": "de",
+    "hintWhyClose": "Phương tiện đưa học sinh tới cổng trường mỗi sáng, một tự đạp thong dong cùng bạn bè, một ngồi ô tô vàng đón theo tuyến cố định."
+  },
+  {
     "wordA": "Kiểm tra miệng",
     "wordB": "Kiểm tra giấy",
     "category": "Học đường",
@@ -518,6 +2086,160 @@
     "hintWhyClose": "Không gian gắn bó mật thiết với sinh viên xa nhà, một là khu nội trú ăn ngủ giường tầng, một là phòng yên tĩnh ngồi ôn thi."
   },
   {
+    "wordA": "Lớp phó học tập",
+    "wordB": "Bí thư đoàn lớp",
+    "category": "Học đường",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai cán sự năng nổ hỗ trợ lớp trưởng điều hành tập thể, một phụ trách truy bài giải đáp môn học, một khuấy động văn nghệ phong trào đoàn."
+  },
+  {
+    "wordA": "Tổ trưởng",
+    "wordB": "Cờ đỏ chấm điểm",
+    "category": "Học đường",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Học sinh được giao nhiệm vụ theo dõi nề nếp hằng ngày, một kiểm tra bài cũ thành viên tổ mình, một đi chấm vệ sinh đồng phục lớp khác."
+  },
+  {
+    "wordA": "Giáo viên bộ môn",
+    "wordB": "Giảng viên hướng dẫn",
+    "category": "Học đường",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Thầy cô truyền đạt kiến thức chuyên sâu cho người học, một dạy theo tiết cố định ở phổ thông, một kèm riêng định hướng đề tài đại học."
+  },
+  {
+    "wordA": "Phòng thí nghiệm",
+    "wordB": "Xưởng thực hành",
+    "category": "Học đường",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Không gian học đi đôi với hành ngoài giảng đường lý thuyết, một nghiên cứu phản ứng mẫu vật khoa học, một rèn tay nghề máy móc cơ khí điện."
+  },
+  {
+    "wordA": "Giảng đường lớn",
+    "wordB": "Phòng thảo luận nhóm",
+    "category": "Học đường",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai kiểu phòng học quen thuộc ở bậc đại học, một xếp bậc thang hàng trăm ghế nghe giảng chung, một bàn tròn nhỏ kín tiếng trao đổi nhóm."
+  },
+  {
+    "wordA": "Tín chỉ bắt buộc",
+    "wordB": "Môn học tự chọn",
+    "category": "Học đường",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai nhóm học phần trên cổng đăng ký môn của sinh viên, một ai cùng ngành cũng phải hoàn thành, một được chọn theo sở thích để gom đủ điểm."
+  },
+  {
+    "wordA": "Đăng ký tín chỉ",
+    "wordB": "Rút bớt học phần",
+    "category": "Học đường",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai thao tác cân não trên cổng đào tạo đầu và giữa học kỳ, một canh mạng tranh suất lớp đẹp giờ tốt, một xin hủy môn quá sức trước hạn khóa."
+  },
+  {
+    "wordA": "Học bổng khuyến khích",
+    "wordB": "Miễn giảm học phí",
+    "category": "Học đường",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Chính sách hỗ trợ tài chính quý giá từ nhà trường cho sinh viên, một thưởng cho người đứng đầu điểm học tập, một san sẻ gánh nặng hoàn cảnh khó khăn."
+  },
+  {
+    "wordA": "Vay vốn sinh viên",
+    "wordB": "Đi làm gia sư",
+    "category": "Học đường",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai cách giúp sinh viên xa quê trang trải chi phí ăn học tự lập, một nhận gói tín dụng ưu đãi trả sau khi ra trường, một kèm bài học sinh buổi tối."
+  },
+  {
+    "wordA": "Câu lạc bộ trường",
+    "wordB": "Đội tình nguyện",
+    "category": "Học đường",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Nơi sinh viên kết bạn rèn kỹ năng mềm sôi nổi ngoài giờ học, một sinh hoạt theo đam mê đàn hát học thuật, một khoác áo xanh đi mùa hè xanh tiếp sức."
+  },
+  {
+    "wordA": "Mùa hè xanh",
+    "wordB": "Tiếp sức mùa thi",
+    "category": "Học đường",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai chiến dịch thanh niên tình nguyện rực lửa tuổi sinh viên, một về vùng sâu xây cầu dạy học cho trẻ, một đứng cổng trường phát nước chỉ phòng cho sĩ tử."
+  },
+  {
+    "wordA": "Kỳ thi đại học",
+    "wordB": "Thi học sinh giỏi",
+    "category": "Học đường",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai đấu trường trí tuệ lớn quyết định bước ngoặt thời học sinh, một xét tuyển cánh cửa giảng đường toàn quốc, một tranh giải chuyên sâu một môn mũi nhọn."
+  },
+  {
+    "wordA": "Điểm chuyên cần",
+    "wordB": "Điểm giữa kỳ",
+    "category": "Học đường",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai cột điểm thành phần gộp vào kết quả tổng kết môn học, một tính theo số buổi có mặt phát biểu, một đánh giá qua bài kiểm tra nửa chặng đường."
+  },
+  {
+    "wordA": "Phúc khảo bài thi",
+    "wordB": "Thi cải thiện điểm",
+    "category": "Học đường",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Cơ hội nâng kết quả môn học khi điểm công bố thấp hơn kỳ vọng, một nộp đơn xin chấm rà soát lại bài vừa làm, một đăng ký học thi lại đợt sau lấy điểm cao hơn."
+  },
+  {
+    "wordA": "Bản kiểm điểm",
+    "wordB": "Giấy xin phép nghỉ",
+    "category": "Học đường",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Tờ giấy viết tay trình giáo viên chủ nhiệm có chữ ký phụ huynh, một nhận lỗi hứa sửa sai sau khi vi phạm, một báo lý do chính đáng xin vắng buổi học."
+  },
+  {
+    "wordA": "Sổ liên lạc",
+    "wordB": "Nhóm chat phụ huynh",
+    "category": "Học đường",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Kênh trao đổi tình hình học tập của con giữa gia đình và nhà trường, một ghi tay đóng dấu truyền thống hằng kỳ, một nhắn tin báo bài tức thời trên điện thoại."
+  },
+  {
+    "wordA": "Kỷ yếu cuối cấp",
+    "wordB": "Lưu bút học trò",
+    "category": "Học đường",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Kỷ vật lưu giữ thanh xuân trước ngày chia tay mái trường, một là bộ ảnh tập thể chụp trang phục đẹp, một là cuốn sổ chuyền tay viết lời chúc tâm sự."
+  },
+  {
+    "wordA": "Hội trại trường",
+    "wordB": "Hội khỏe Phù Đổng",
+    "category": "Học đường",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Sự kiện ngoại khóa náo nhiệt quy tụ tất cả các lớp tranh tài, một dựng lều trang trí cổng trại đốt lửa đêm, một thi chạy nhảy kéo co giành huy chương."
+  },
+  {
+    "wordA": "Bán trú buổi trưa",
+    "wordB": "Trường nội trú",
+    "category": "Học đường",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Mô hình học sinh ăn nghỉ ngay tại trường thay vì về buổi trưa, một chiều tối vẫn được bố mẹ đón về nhà, một ở lại ký túc xá suốt cả tuần mới về."
+  },
+  {
+    "wordA": "Cổng trường giờ tan",
+    "wordB": "Nhà xe học sinh",
+    "category": "Học đường",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai khu vực ùn ứ nhộn nhịp nhất ngay sau hồi trống tan trường, một chật kín phụ huynh đứng đón hàng quán, một xếp hàng dắt xe soát vé phấn ghi yên."
+  },
+  {
+    "wordA": "Giáo án điện tử",
+    "wordB": "Bảng tương tác",
+    "category": "Học đường",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Phương tiện dạy học hiện đại thay dần lối đọc chép phấn trắng xưa, một là tệp bài giảng sinh động hình ảnh âm thanh, một là màn hình cảm ứng chạm viết trực tiếp."
+  },
+  {
+    "wordA": "Học trực tuyến",
+    "wordB": "Học qua video",
+    "category": "Học đường",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hình thức tiếp thu bài giảng qua màn hình không cần tới lớp, một vào phòng họp đúng giờ tương tác trực tiếp với thầy, một xem lại bài quay sẵn bất cứ lúc nào."
+  },
+  {
     "wordA": "Thi học kỳ",
     "wordB": "Thi thử",
     "category": "Học đường",
@@ -558,6 +2280,160 @@
     "category": "Học đường",
     "difficulty": "kho",
     "hintWhyClose": "Lỗi vi phạm chuyên cần dễ bị trừ điểm thi đua của lớp, khác giữa cố tình vắng mặt cả buổi tiết đó và hớt hải chạy vào lớp sau tiếng trống."
+  },
+  {
+    "wordA": "Đạo văn học thuật",
+    "wordB": "Trích dẫn tài liệu",
+    "category": "Học đường",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai khái niệm sát ranh giới khi sử dụng ý tưởng người khác trong tiểu luận, một là sao chép không ghi nguồn bị kỷ luật, một là ghi chú tác giả chuẩn mực khoa học."
+  },
+  {
+    "wordA": "Bảo vệ khóa luận",
+    "wordB": "Thực tập tốt nghiệp",
+    "category": "Học đường",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai chặng cuối cùng sinh viên năm tư phải vượt qua trước lễ nhận bằng, một đứng thuyết trình phản biện trước hội đồng thầy cô, một đi làm thực tế tại doanh nghiệp lấy dấu xác nhận."
+  },
+  {
+    "wordA": "Tín chỉ tiên quyết",
+    "wordB": "Học phần song hành",
+    "category": "Học đường",
+    "difficulty": "kho",
+    "hintWhyClose": "Điều kiện ràng buộc thứ tự đăng ký môn trong khung chương trình đại học, một bắt buộc phải học đỗ từ kỳ trước mới mở khóa, một cho phép đăng ký học đồng thời trong cùng học kỳ."
+  },
+  {
+    "wordA": "Cảnh báo học vụ",
+    "wordB": "Đình chỉ học tập",
+    "category": "Học đường",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai mức chế tài nghiêm khắc của phòng đào tạo khi điểm trung bình tụt quá thấp, một là lời nhắc nhở giới hạn tín chỉ để kịp kéo điểm, một là buộc dừng việc học một thời gian."
+  },
+  {
+    "wordA": "Bằng giỏi xuất sắc",
+    "wordB": "Thủ khoa đầu ra",
+    "category": "Học đường",
+    "difficulty": "kho",
+    "hintWhyClose": "Danh hiệu vinh danh sinh viên đạt thành tích đỉnh cao ngày tốt nghiệp, một trao cho tất cả những ai vượt ngưỡng điểm chuẩn cao, một chỉ tôn vinh duy nhất người đứng đầu toàn khóa."
+  },
+  {
+    "wordA": "Học văn bằng hai",
+    "wordB": "Học lên cao học",
+    "category": "Học đường",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai hướng học tập tiếp nối sau khi đã cầm tấm bằng đại học đầu tiên, một học thêm ngành mới khác chuyên môn để mở rộng nghề, một đào sâu nghiên cứu lấy bằng thạc sĩ."
+  },
+  {
+    "wordA": "Du học học bổng",
+    "wordB": "Trao đổi sinh viên",
+    "category": "Học đường",
+    "difficulty": "kho",
+    "hintWhyClose": "Cơ hội ra nước ngoài trải nghiệm môi trường giáo dục quốc tế, một theo học trọn khóa lấy bằng tại trường ngoại, một sang học ngắn hạn một hai kỳ rồi về trường cũ."
+  },
+  {
+    "wordA": "Thi trắc nghiệm",
+    "wordB": "Thi tự luận mở",
+    "category": "Học đường",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai hình thức đề thi đòi hỏi chiến thuật ôn bài hoàn toàn khác nhau, một tô kín ô tròn bốn đáp án chấm máy cực nhanh, một được mang tài liệu nhưng phải lập luận sâu sắc."
+  },
+  {
+    "wordA": "Học tủ lệch đề",
+    "wordB": "Học vẹt thuộc lòng",
+    "category": "Học đường",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai kiểu ôn thi đối phó đầy rủi ro khiến học trò dễ mất điểm, một đoán mò vài bài trọng tâm rồi ngẩn ngơ khi ra bài khác, một nhẩm thuộc từng chữ nhưng không hiểu bản chất."
+  },
+  {
+    "wordA": "Sơ đồ tư duy",
+    "wordB": "Thẻ ghi nhớ từ",
+    "category": "Học đường",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai phương pháp ghi chép thông minh giúp não bộ ôn bài nhanh nhớ lâu, một vẽ nhánh cây tỏa ý tổng quan từ chủ đề trung tâm, một lật hai mặt mảnh giấy nhỏ ôn câu hỏi đáp."
+  },
+  {
+    "wordA": "Hiệu trưởng",
+    "wordB": "Trưởng khoa",
+    "category": "Học đường",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai vị trí lãnh đạo quản lý giáo dục có thẩm quyền ký quyết định lớn, một đứng đầu điều hành toàn bộ ngôi trường, một phụ trách chuyên môn riêng một khối ngành đào tạo."
+  },
+  {
+    "wordA": "Cố vấn học tập",
+    "wordB": "Trợ giảng môn học",
+    "category": "Học đường",
+    "difficulty": "kho",
+    "hintWhyClose": "Người đồng hành gỡ rối sát sao cho sinh viên ở môi trường đại học, một tư vấn lộ trình chọn môn suốt bốn năm cho lớp, một hỗ trợ giảng viên chữa bài tập chấm thực hành."
+  },
+  {
+    "wordA": "Phòng công tác trường",
+    "wordB": "Phòng khảo thí",
+    "category": "Học đường",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai phòng ban hành chính sinh viên hay lui tới nộp đơn xin giấy tờ, một giải quyết học bổng điểm rèn luyện chế độ, một phụ trách tổ chức lịch thi chấm điểm cấp bảng điểm."
+  },
+  {
+    "wordA": "Điểm rèn luyện",
+    "wordB": "Điểm tích lũy khóa",
+    "category": "Học đường",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai thước đo song hành xét xếp loại học bổng cuối kỳ ở đại học, một chấm ý thức tham gia hoạt động kỷ luật thang một trăm, một tính trung bình nhân hệ số các môn chuyên ngành."
+  },
+  {
+    "wordA": "Chứng chỉ ngoại ngữ",
+    "wordB": "Chứng chỉ tin học",
+    "category": "Học đường",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai điều kiện cần nộp đủ hồ sơ mới được xét công nhận tốt nghiệp ra trường, một kiểm tra bốn kỹ năng ngôn ngữ quốc tế, một sát hạch kỹ năng xử lý văn bản bảng tính máy tính."
+  },
+  {
+    "wordA": "Lớp chuyên chọn",
+    "wordB": "Lớp đại trà",
+    "category": "Học đường",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai mô hình phân lớp trong cùng một trường trung học phổ thông, một tuyển gắt gao bồi dưỡng sâu môn mũi nhọn thi quốc gia, một học đồng đều chương trình chuẩn toàn diện các môn."
+  },
+  {
+    "wordA": "Học lệch môn",
+    "wordB": "Mất gốc kiến thức",
+    "category": "Học đường",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai lỗ hổng học tập khiến phụ huynh và học sinh cuối cấp lo lắng, một quá giỏi môn thích nhưng bỏ bê môn còn lại, một hổng nền tảng căn bản từ lớp dưới nên không hiểu bài mới."
+  },
+  {
+    "wordA": "Bàn đầu sát bục",
+    "wordB": "Bàn cuối góc lớp",
+    "category": "Học đường",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai vị trí chỗ ngồi mang trải nghiệm trái ngược hoàn toàn thời đi học, một luôn trong tầm mắt thầy cô chăm chú ghi bài, một khuất tầm nhìn hay rỉ tai ăn quà vặt lén."
+  },
+  {
+    "wordA": "Ghi sổ đầu bài",
+    "wordB": "Mời phụ huynh lên",
+    "category": "Học đường",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai nỗi ám ảnh lớn nhất của học trò nghịch ngợm khi mắc lỗi trên lớp, một bị lưu tên trừ điểm thi đua tuần của tập thể, một phải đối diện buổi làm việc trực tiếp giữa thầy và bố mẹ."
+  },
+  {
+    "wordA": "Chuyển trường ngang cấp",
+    "wordB": "Nhập học đầu cấp",
+    "category": "Học đường",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai thời điểm học sinh bước chân làm quen thầy cô bạn bè hoàn toàn mới, một rút hồ sơ sang trường khác khi đang học dở giữa chừng, một náo nức bước vào lớp đầu tiên của bậc học mới."
+  },
+  {
+    "wordA": "Họp lớp cũ",
+    "wordB": "Về thăm trường xưa",
+    "category": "Học đường",
+    "difficulty": "kho",
+    "hintWhyClose": "Dịp hội ngộ bồi hồi ôn kỷ niệm học trò sau nhiều năm ra trường đi làm, một hẹn hò ăn uống đông đủ bạn bè cùng khóa, một dạo lại hành lang lớp học cũ thăm thầy cô mái tóc bạc."
+  },
+  {
+    "wordA": "Tự học ở nhà",
+    "wordB": "Lò luyện cấp tốc",
+    "category": "Học đường",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai con đường ôn luyện nước rút của sĩ tử những tháng cuối trước kỳ thi lớn, một tự kỷ luật giải đề theo kế hoạch riêng yên tĩnh, một chen chân lớp đông hàng trăm người nghe mẹo giải nhanh."
   },
   {
     "wordA": "Rạp chiếu phim",
@@ -609,6 +2485,160 @@
     "hintWhyClose": "Khu vui chơi ngoài trời rộng lớn thu hút gia đình và giới trẻ dịp nghỉ lễ, một xoay quanh hồ sóng máng trượt ướt, một thiên về trò chơi cơ giới trên cạn."
   },
   {
+    "wordA": "Bỏng ngô bơ",
+    "wordB": "Nước ngọt có ga",
+    "category": "Giải trí",
+    "difficulty": "de",
+    "hintWhyClose": "Cặp đôi đồ ăn thức uống kinh điển trên tay khán giả khi bước vào rạp phim, một hộp giòn thơm mùi bơ ngọt, một ly đá mát lạnh sủi tăm."
+  },
+  {
+    "wordA": "Bơi lội",
+    "wordB": "Nhảy dây",
+    "category": "Giải trí",
+    "difficulty": "de",
+    "hintWhyClose": "Hoạt động vận động toàn thân đốt năng lượng cực tốt, một vẫy vùng mát mẻ dưới làn nước hồ xanh, một vung sợi dây bật nhảy nhịp nhàng trên sân."
+  },
+  {
+    "wordA": "Bóng rổ",
+    "wordB": "Bóng chuyền",
+    "category": "Giải trí",
+    "difficulty": "de",
+    "hintWhyClose": "Môn thể thao đồng đội dùng tay điều khiển trái bóng lớn trên sân, một dẫn bóng bật nhảy ném vào vành rổ cao, một đệm đập bóng qua tấm lưới ngang."
+  },
+  {
+    "wordA": "Bóng bàn",
+    "wordB": "Quần vợt",
+    "category": "Giải trí",
+    "difficulty": "de",
+    "hintWhyClose": "Môn đối kháng cầm vợt đánh quả bóng nhỏ nảy qua lưới, khác hẳn giữa mặt bàn gỗ xanh trong nhà và sân rộng ngoài trời chạy tốn sức."
+  },
+  {
+    "wordA": "Đàn bầu",
+    "wordB": "Sáo trúc",
+    "category": "Giải trí",
+    "difficulty": "de",
+    "hintWhyClose": "Nhạc cụ dân tộc Việt Nam mang âm sắc da diết quê hương, một chỉ có độc một dây gảy ngân rung cần đàn, một đưa lên môi thổi hơi qua các lỗ bấm."
+  },
+  {
+    "wordA": "Trống dàn",
+    "wordB": "Đàn organ",
+    "category": "Giải trí",
+    "difficulty": "de",
+    "hintWhyClose": "Hai nhạc cụ giữ linh hồn sôi động cho ban nhạc đám cưới sự kiện, một dùng dùi gõ nhịp dồn dập mạnh mẽ, một bấm phím điện tử giả lập đủ tiếng nhạc."
+  },
+  {
+    "wordA": "Tai nghe chụp tai",
+    "wordB": "Loa kéo di động",
+    "category": "Giải trí",
+    "difficulty": "de",
+    "hintWhyClose": "Thiết bị phát nhạc phục vụ hai nhu cầu thưởng thức đối lập, một tận hưởng không gian âm nhạc riêng tư một mình, một kéo ra sân hát vang cho cả xóm nghe."
+  },
+  {
+    "wordA": "Xem pháo hoa",
+    "wordB": "Xem múa lân",
+    "category": "Giải trí",
+    "difficulty": "de",
+    "hintWhyClose": "Trải nghiệm giải trí náo nức ngoài phố mỗi dịp lễ Tết trung thu, một ngước nhìn bầu trời đêm rực sáng từng chùm, một hòa theo tiếng trống thùng thình ông địa vui nhộn."
+  },
+  {
+    "wordA": "Vườn bách thú",
+    "wordB": "Thủy cung",
+    "category": "Giải trí",
+    "difficulty": "de",
+    "hintWhyClose": "Điểm tham quan cuối tuần khiến trẻ em thích mê ngắm thế giới động vật, một dạo lối cây xanh xem hươu voi hổ, một đi trong đường hầm kính ngắm cá mập san hô."
+  },
+  {
+    "wordA": "Bảo tàng mỹ thuật",
+    "wordB": "Triển lãm ảnh",
+    "category": "Giải trí",
+    "difficulty": "de",
+    "hintWhyClose": "Không gian nghệ thuật yên tĩnh dành cho người yêu cái đẹp thưởng lãm, một trưng bày tranh sơn dầu tượng điêu khắc lâu năm, một treo các khung hình khoảnh khắc nhiếp ảnh theo chủ đề."
+  },
+  {
+    "wordA": "Chơi trốn tìm",
+    "wordB": "Chơi đuổi bắt",
+    "category": "Giải trí",
+    "difficulty": "de",
+    "hintWhyClose": "Trò chơi vận động tập thể gắn liền tuổi thơ không cần đạo cụ cầu kỳ, một nín thở nấp kỹ chờ người đi tìm, một chạy hết tốc lực tránh bị chạm tay."
+  },
+  {
+    "wordA": "Thả diều",
+    "wordB": "Câu cá giải trí",
+    "category": "Giải trí",
+    "difficulty": "de",
+    "hintWhyClose": "Thú vui thư thái ngoài trời gắn với gió mát và khoảng không rộng, một chạy đón gió thả cánh diều bay tít lên mây, một ngồi yên bên bờ hồ kiên nhẫn chờ phao động."
+  },
+  {
+    "wordA": "Xếp hình lắp ghép",
+    "wordB": "Tô màu tranh số",
+    "category": "Giải trí",
+    "difficulty": "de",
+    "hintWhyClose": "Thú vui tỉ mỉ tại nhà giúp rèn sự kiên nhẫn quên đi điện thoại, một tìm từng mảnh nhỏ khớp lại thành bức hình lớn, một chấm cọ sơn lấp đầy từng ô đánh số sẵn."
+  },
+  {
+    "wordA": "Gấp giấy nghệ thuật",
+    "wordB": "Nặn đất sét màu",
+    "category": "Giải trí",
+    "difficulty": "de",
+    "hintWhyClose": "Trò khéo tay thủ công tạo hình con vật đồ vật xinh xắn, một gấp tờ giấy vuông phẳng không dùng kéo keo, một nhào bóp khối mềm dẻo bằng mười đầu ngón tay."
+  },
+  {
+    "wordA": "Chụp ảnh lấy liền",
+    "wordB": "Buồng chụp ảnh Hàn",
+    "category": "Giải trí",
+    "difficulty": "de",
+    "hintWhyClose": "Trào lưu lưu giữ kỷ niệm in ra tấm ảnh cầm tay ngay lập tức của giới trẻ, một cầm máy ảnh bấm đẩy tấm phim hiện màu từ từ, một rủ bạn chui vào phòng rèm đội phụ kiện tạo bốn dáng."
+  },
+  {
+    "wordA": "Mạng xã hội",
+    "wordB": "Ứng dụng xem video",
+    "category": "Giải trí",
+    "difficulty": "de",
+    "hintWhyClose": "Nền tảng giải trí ngốn nhiều thời gian lướt điện thoại nhất mỗi tối, một đăng ảnh trạng thái kết bạn bình luận, một cuốn vào kho clip dài ngắn phát liên tiếp."
+  },
+  {
+    "wordA": "Trò chơi điện tử",
+    "wordB": "Máy gắp thú bông",
+    "category": "Giải trí",
+    "difficulty": "de",
+    "hintWhyClose": "Trò giải trí hấp dẫn ở khu trung tâm thương mại, một cầm tay cầm điều khiển nhân vật vượt màn trên màn hình, một bỏ xu gạt cần điều khiển ngoạm sắt hồi hộp."
+  },
+  {
+    "wordA": "Vòng quay mặt trời",
+    "wordB": "Tàu lượn siêu tốc",
+    "category": "Giải trí",
+    "difficulty": "de",
+    "hintWhyClose": "Hai trò chơi nổi bật nhất nhìn từ xa ở khu vui chơi lớn, một cabin xoay thật chậm ngắm toàn cảnh thành phố lãng mạn, một lao dốc uốn lượn la hét thót tim."
+  },
+  {
+    "wordA": "Nhà bóng trẻ em",
+    "wordB": "Sân trượt patin",
+    "category": "Giải trí",
+    "difficulty": "de",
+    "hintWhyClose": "Khu vận động vui nhộn trong nhà thu hút thanh thiếu niên cuối tuần, một ngập hàng ngàn quả bóng nhựa mềm êm ái, một mang giày bánh xe lướt vòng quanh mặt sàn nhẵn."
+  },
+  {
+    "wordA": "Phim hoạt hình",
+    "wordB": "Phim hài gia đình",
+    "category": "Giải trí",
+    "difficulty": "de",
+    "hintWhyClose": "Thể loại phim nhẹ nhàng mang tiếng cười sảng khoái cho mọi lứa tuổi, một tạo nên từ nét vẽ đồ họa sinh động đầy màu sắc, một do diễn viên thật đóng các tình huống dở khóc dở cười."
+  },
+  {
+    "wordA": "Đọc báo buổi sáng",
+    "wordB": "Giải ô chữ",
+    "category": "Giải trí",
+    "difficulty": "de",
+    "hintWhyClose": "Thói quen thư giãn trí óc nhẹ nhàng bên tách cà phê đầu ngày, một cập nhật tin tức thời sự mới nhất, một suy luận điền từng chữ cái vào hàng ngang hàng dọc."
+  },
+  {
+    "wordA": "Ảo thuật bài tây",
+    "wordB": "Múa rối nước",
+    "category": "Giải trí",
+    "difficulty": "de",
+    "hintWhyClose": "Tiết mục biểu diễn khéo léo thu hút mọi ánh nhìn của người xem, một biến hóa lá bài ngay trong lòng bàn tay gần, một điều khiển quân gỗ nhảy múa sống động trên mặt hồ."
+  },
+  {
     "wordA": "Phim kinh dị",
     "wordB": "Phim trinh thám",
     "category": "Giải trí",
@@ -649,6 +2679,160 @@
     "category": "Giải trí",
     "difficulty": "trung_binh",
     "hintWhyClose": "Trò chơi bàn giấy tuổi thơ cùng gieo xúc xắc di chuyển theo vòng với bạn bè, khác giữa mua đất thu tiền thuê và đá quân nhau đua về đích."
+  },
+  {
+    "wordA": "Phòng trà ca nhạc",
+    "wordB": "Quán nhạc sôi động",
+    "category": "Giải trí",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Điểm hẹn thưởng thức âm nhạc buổi tối của người thành thị, một ngồi ghế êm lắng nghe ca sĩ hát mộc sâu lắng, một đứng nhún nhảy dưới ánh đèn xoay và nhịp bass mạnh."
+  },
+  {
+    "wordA": "Kịch nói sân khấu",
+    "wordB": "Hài độc thoại",
+    "category": "Giải trí",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Nghệ thuật biểu diễn trực tiếp kéo khán giả cười khóc ngay tại khán phòng, một có tập thể diễn viên hóa thân theo cốt truyện cảnh trí, một chỉ một người cầm micro kể chuyện châm biếm thông minh."
+  },
+  {
+    "wordA": "Cải lương Nam Bộ",
+    "wordB": "Chèo truyền thống",
+    "category": "Giải trí",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai loại hình sân khấu ca kịch dân gian đặc sắc của văn hóa Việt, một ngân nga câu vọng cổ mùi mẫn phương Nam, một rộn ràng tiếng trống phách chiếu đình làng Bắc Bộ."
+  },
+  {
+    "wordA": "Nhảy hiện đại",
+    "wordB": "Khiêu vũ cổ điển",
+    "category": "Giải trí",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Bộ môn chuyển động cơ thể cuốn hút theo tiết tấu âm nhạc, một phóng khoáng mạnh mẽ đội nhóm đường phố trẻ trung, một lịch lãm sánh đôi bước xoay uyển chuyển theo nhịp valse tango."
+  },
+  {
+    "wordA": "Tập yoga",
+    "wordB": "Thiền chánh niệm",
+    "category": "Giải trí",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Phương pháp thư giãn cân bằng thân tâm sau ngày dài căng thẳng, một uốn dẻo kéo giãn cơ khớp kết hợp nhịp thở trên thảm, một ngồi tĩnh lặng quan sát hơi thở buông bỏ suy nghĩ."
+  },
+  {
+    "wordA": "Leo núi trong nhà",
+    "wordB": "Bắn cung thể thao",
+    "category": "Giải trí",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Trải nghiệm thể thao mới lạ cuối tuần rèn sự tập trung cao độ, một bám mấu nhựa chinh phục vách tường dựng đứng có dây bảo hộ, một kéo dây nhắm hồng tâm thả mũi tên chuẩn xác."
+  },
+  {
+    "wordA": "Đua xe mô hình",
+    "wordB": "Chơi bowling",
+    "category": "Giải trí",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Trò chơi giải trí nhóm hào hứng tính điểm thắng thua rõ ràng, một ngồi ghế lái vô lăng hoặc cầm điều khiển vượt khúc cua gắt, một lấy đà lăn quả bóng nặng làm đổ mười chai gỗ cuối đường băng."
+  },
+  {
+    "wordA": "Phòng thoát hiểm",
+    "wordB": "Trò chơi nhập vai",
+    "category": "Giải trí",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hình thức giải trí nhóm đòi hỏi phối hợp suy luận trong bối cảnh giả tưởng, một bị nhốt trong căn phòng kín giải mật mã mở khóa trong một giờ, một hóa thân nhân vật theo kịch bản đối thoại tìm hung thủ."
+  },
+  {
+    "wordA": "Ma sói thẻ bài",
+    "wordB": "Cờ vây chiến thuật",
+    "category": "Giải trí",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Trò chơi đấu trí không dùng màn hình khiến người chơi say sưa hàng giờ, một đông người tranh luận tâm lý tìm kẻ nói dối mỗi đêm, một hai người tĩnh lặng đặt quân đen trắng vây đất."
+  },
+  {
+    "wordA": "Sách nói thu âm",
+    "wordB": "Truyện chữ trực tuyến",
+    "category": "Giải trí",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Cách thưởng thức tác phẩm văn học tiện lợi ngay trên chiếc điện thoại nhỏ, một nhắm mắt nghe giọng đọc truyền cảm lúc đi xe trước khi ngủ, một tự vuốt màn hình đọc từng chương mới cập nhật."
+  },
+  {
+    "wordA": "Phim tài liệu",
+    "wordB": "Chương trình thực tế",
+    "category": "Giải trí",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Nội dung quay người thật việc thật không theo kịch bản hư cấu điện ảnh, một ghi lại chiều sâu lịch sử thiên nhiên giàu tính tri thức, một đặt người nổi tiếng vào thử thách trò chơi giải trí vui nhộn."
+  },
+  {
+    "wordA": "Nhạc không lời",
+    "wordB": "Nhạc điện tử",
+    "category": "Giải trí",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai thể loại âm nhạc không đặt nặng ca từ mà dẫn dắt cảm xúc bằng giai điệu âm thanh, một êm dịu tiếng đàn dương cầm giúp tập trung thư giãn, một dồn dập tiết tấu tổng hợp khuấy động lễ hội lớn."
+  },
+  {
+    "wordA": "Danh sách phát nhạc",
+    "wordB": "Bảng xếp hạng nhạc",
+    "category": "Giải trí",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Tập hợp các bài hát được sắp xếp trên ứng dụng nghe nhạc số, một do cá nhân tự gom theo tâm trạng gu riêng, một thống kê tự động những ca khúc đang được nghe nhiều nhất tuần."
+  },
+  {
+    "wordA": "Đĩa than cổ điển",
+    "wordB": "Máy nghe nhạc số",
+    "category": "Giải trí",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Thiết bị thưởng thức âm nhạc dành cho người mê chất âm riêng biệt, một đặt kim lên vòng đĩa đen quay tròn hoài cổ ấm áp, một nhỏ gọn bỏ túi lưu hàng nghìn bản nhạc chất lượng cao."
+  },
+  {
+    "wordA": "Làm gốm thủ công",
+    "wordB": "Workshop làm nến thơm",
+    "category": "Giải trí",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Buổi hẹn hò cuối tuần tự tay làm món đồ xinh mang về kỷ niệm, một chuốt đất sét trên bàn xoay lấm lem thú vị, một đun sáp pha tinh dầu đổ khuôn trang trí hoa khô thơm dịu."
+  },
+  {
+    "wordA": "Cà phê thú cưng",
+    "wordB": "Cà phê sách",
+    "category": "Giải trí",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Mô hình quán cà phê chủ đề thu hút giới trẻ ghé ngồi hàng giờ, một rộn ràng vuốt ve chụp ảnh cùng đàn chó mèo quấn khách, một yên ắng kệ gỗ cao ngập đầu sách nhâm nhi lật trang."
+  },
+  {
+    "wordA": "Xem bói bài tarot",
+    "wordB": "Trắc nghiệm tính cách",
+    "category": "Giải trí",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Thú vui khám phá bản thân và tâm tư được bạn trẻ hào hứng chia sẻ, một rút những lá bài hình biểu tượng nghe giải mã thông điệp, một trả lời chuỗi câu hỏi tâm lý để xếp nhóm cá tính."
+  },
+  {
+    "wordA": "Sưu tầm tem phiếu",
+    "wordB": "Sưu tầm mô hình",
+    "category": "Giải trí",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Thú chơi nâng niu trưng bày những món đồ nhỏ có giá trị kỷ niệm cao, một kẹp phẳng những mảnh giấy in hình lịch sử trong cuốn sổ, một bày tủ kính các nhân vật hoạt hình tinh xảo."
+  },
+  {
+    "wordA": "Trồng cây sen đá",
+    "wordB": "Trồng rau sân thượng",
+    "category": "Giải trí",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Thú vui làm vườn tại gia giúp giải tỏa áp lực phố thị hiệu quả, một xếp những chậu nhỏ xinh mọng nước trên bệ cửa sổ bàn học, một xới đất tưới thùng xốp thu hoạch rau sạch cho bữa cơm."
+  },
+  {
+    "wordA": "Viết nhật ký tay",
+    "wordB": "Quay vlog hằng ngày",
+    "category": "Giải trí",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Cách lưu giữ kỷ niệm và cảm xúc cuộc sống thường nhật của mỗi người, một nắn nót trang sổ riêng tư chỉ mình đọc lại, một cầm máy quay chia sẻ thước phim sinh động lên mạng."
+  },
+  {
+    "wordA": "Thử thách nhảy ngắn",
+    "wordB": "Trào lưu chế ảnh",
+    "category": "Giải trí",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai cơn sốt lan truyền chóng mặt mang lại tiếng cười trên mạng xã hội, một tập vài động tác bắt tai khớp nền nhạc mười lăm giây, một ghép câu chữ hài hước lên bức hình biểu cảm đắt giá."
+  },
+  {
+    "wordA": "Đêm nhạc ngoài trời",
+    "wordB": "Lễ hội hóa trang",
+    "category": "Giải trí",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Sự kiện văn hóa quy tụ hàng nghìn bạn trẻ diện đồ ấn tượng cuối tuần, một cháy hết mình dưới sân khấu âm thanh ánh sáng mở, một biến hóa trang phục tóc tai giống hệt nhân vật yêu thích."
   },
   {
     "wordA": "Nhạc trẻ",
@@ -700,6 +2884,160 @@
     "hintWhyClose": "Hai khu vực kề sát nhau trong mọi chương trình biểu diễn lớn, một bên tất bật trang điểm chạy dây âm thanh, một bên lung linh đèn chiếu trước công chúng."
   },
   {
+    "wordA": "Bản dựng đạo diễn",
+    "wordB": "Phần phim ngoại truyện",
+    "category": "Giải trí",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai phiên bản mở rộng khiến người hâm mộ điện ảnh háo hức tìm xem thêm, một giữ nguyên các cảnh quay bị cắt khi chiếu rạp thương mại, một kể câu chuyện riêng về nhân vật phụ tách khỏi mạch chính."
+  },
+  {
+    "wordA": "Đoạn giới thiệu phim",
+    "wordB": "Cảnh ẩn cuối phim",
+    "category": "Giải trí",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai trích đoạn ngắn ngủi nhưng khơi gợi tò mò bàn tán cực lớn cho bom tấn, một tung ra trước ngày khởi chiếu để lôi kéo khán giả mua vé, một giấu sau dòng chữ danh sách đoàn phim hé lộ phần tiếp theo."
+  },
+  {
+    "wordA": "Lồng tiếng Việt",
+    "wordB": "Phụ đề song ngữ",
+    "category": "Giải trí",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai lựa chọn thưởng thức bộ phim nước ngoài tại rạp hoặc trên mạng, một nghe diễn viên thu âm lại lời thoại tiếng mẹ đẻ không cần nhìn chữ, một giữ nguyên giọng gốc diễn viên và đọc dòng dịch bên dưới."
+  },
+  {
+    "wordA": "Kịch bản chuyển thể",
+    "wordB": "Kịch bản gốc mới",
+    "category": "Giải trí",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai nguồn chất liệu tạo nên cốt truyện một bộ phim điện ảnh tranh giải, một dựa trên tiểu thuyết truyện tranh nổi tiếng có sẵn lượng fan, một được biên kịch sáng tạo hoàn toàn mới từ trang giấy trắng."
+  },
+  {
+    "wordA": "Nhạc phim chủ đề",
+    "wordB": "Hiệu ứng tiếng động",
+    "category": "Giải trí",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai lớp âm thanh hòa quyện nâng cảm xúc cảnh quay điện ảnh lên đỉnh điểm, một là ca khúc giai điệu vang lên khắc sâu tâm trạng nhân vật, một là tiếng bước chân mưa rơi va chạm tái tạo chân thực."
+  },
+  {
+    "wordA": "Hát nhép sân khấu",
+    "wordB": "Hát mộc không nhạc",
+    "category": "Giải trí",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai thái cực trình diễn thanh nhạc dễ khiến khán giả nhận ra đẳng cấp ca sĩ, một mở sẵn bản thu hoàn hảo chỉ mấp máy môi theo, một cất giọng thật trần trụi không cần cả tiếng đàn nâng đỡ."
+  },
+  {
+    "wordA": "Bản phối lại mới",
+    "wordB": "Bản hát lại cover",
+    "category": "Giải trí",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai cách làm sống dậy một ca khúc quen thuộc theo hơi thở mới mẻ, một giữ giọng gốc hoặc đổi tiết tấu hòa âm điện tử bắt tai, một do ca sĩ khác thể hiện lại bằng màu giọng và cảm xúc riêng."
+  },
+  {
+    "wordA": "Độc tấu dương cầm",
+    "wordB": "Hòa tấu giao hưởng",
+    "category": "Giải trí",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai hình thức biểu diễn nhạc hàn lâm trang trọng trong nhà hát lớn, một chỉ duy nhất một nghệ sĩ ngồi lướt phím đàn giữa sân khấu, một quy tụ hàng chục nhạc công dây kèn gõ nhìn theo đũa nhạc trưởng."
+  },
+  {
+    "wordA": "Vé đêm tổng duyệt",
+    "wordB": "Vé đứng sát đài",
+    "category": "Giải trí",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai hạng vé đặc biệt được fan săn lùng ở các đại nhạc hội lớn, một được vào xem buổi chạy thử toàn bộ chương trình trước đêm chính, một đứng chen chân ngay sát mép sân khấu nhìn thần tượng gần nhất."
+  },
+  {
+    "wordA": "Buổi ký tặng fan",
+    "wordB": "Họp báo ra mắt",
+    "category": "Giải trí",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai sự kiện truyền thông để nghệ sĩ xuất hiện giao lưu trực tiếp ngoài đời, một dành riêng trò chuyện ký tên lên album cho người hâm mộ, một mời phóng viên báo chí đặt câu hỏi giới thiệu dự án mới."
+  },
+  {
+    "wordA": "Người hâm mộ cuồng",
+    "wordB": "Khán giả trung lập",
+    "category": "Giải trí",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai nhóm người xem tạo nên doanh thu và dư luận của sản phẩm giải trí, một thuộc lòng mọi chi tiết sẵn sàng thức đêm cày lượt xem ủng hộ, một chỉ thưởng thức đánh giá khách quan dựa trên chất lượng hay dở."
+  },
+  {
+    "wordA": "Game thế giới mở",
+    "wordB": "Trò chơi đối kháng",
+    "category": "Giải trí",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai dòng game cuốn hút mang lại trải nghiệm điều khiển hoàn toàn khác biệt, một tự do phiêu lưu khám phá bản đồ rộng lớn hàng trăm giờ, một tập trung tung đòn phản xạ nhanh hạ gục đối thủ trong vài phút."
+  },
+  {
+    "wordA": "Đấu xếp hạng game",
+    "wordB": "Chơi cốt truyện đơn",
+    "category": "Giải trí",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai chế độ chơi trên cùng một tựa game điện tử hiện đại, một căng thẳng so trình trực tuyến cùng người thật để leo bậc danh hiệu, một thong thả thưởng thức mạch truyện điện ảnh một mình không áp lực."
+  },
+  {
+    "wordA": "Vật phẩm trang trí",
+    "wordB": "Bản mở rộng game",
+    "category": "Giải trí",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai nội dung người chơi thường bỏ tiền mua thêm trong trò chơi điện tử, một chỉ làm đẹp ngoại hình trang phục nhân vật không tăng sức mạnh, một mở khóa vùng đất cốt truyện nhiệm vụ mới để khám phá tiếp."
+  },
+  {
+    "wordA": "Tuyển thủ đấu game",
+    "wordB": "Người phát sóng game",
+    "category": "Giải trí",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai nghề nghiệp nổi danh gắn liền màn hình máy tính được giới trẻ ngưỡng mộ, một tập luyện kỷ luật khắc nghiệt để thi đấu giành cúp vô địch, một trò chuyện hài hước duyên dáng giải trí cho người xem trực tiếp."
+  },
+  {
+    "wordA": "Trọng tài chính sân",
+    "wordB": "Tổ trọng tài video",
+    "category": "Giải trí",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai bộ phận cầm cân nảy mực quyết định tính công bằng của trận cầu đỉnh cao, một cầm còi chạy trực tiếp theo bóng trên mặt cỏ, một ngồi phòng kín tua chậm nhiều góc máy tư vấn pha nhạy cảm."
+  },
+  {
+    "wordA": "Hiệp phụ cân não",
+    "wordB": "Loạt sút luân lưu",
+    "category": "Giải trí",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai màn phân định thắng thua nghẹt thở sau chín mươi phút hòa ở vòng loại trực tiếp, một đá tiếp ba mươi phút bào mòn thể lực toàn đội, một đặt trọn số phận vào những cú sút mười một mét đối mặt thủ môn."
+  },
+  {
+    "wordA": "Trận cầu giao hữu",
+    "wordB": "Trận chung kết cúp",
+    "category": "Giải trí",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai cuộc chạm trán trên sân cỏ có bầu không khí và tính chất trái ngược, một thử nghiệm đội hình thoải mái không đặt nặng thắng thua, một quyết chiến một mất một còn để khắc tên lên chiếc cúp vô địch."
+  },
+  {
+    "wordA": "Giải chạy phong trào",
+    "wordB": "Giải chạy marathon",
+    "category": "Giải trí",
+    "difficulty": "kho",
+    "hintWhyClose": "Sự kiện đeo số bib sải bước sáng sớm quy tụ hàng nghìn người yêu vận động, một cự ly ngắn vui vẻ cho gia đình người mới bắt đầu, một thử thách giới hạn ý chí bền bỉ suốt bốn mươi hai cây số."
+  },
+  {
+    "wordA": "Ảo giác quang học",
+    "wordB": "Kỹ xảo máy tính",
+    "category": "Giải trí",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai cách đánh lừa thị giác tạo nên những khung hình kỳ ảo không tưởng, một sắp đặt góc quay ánh sáng màu sắc thật ngay tại hiện trường, một dựng mô hình đồ họa ba chiều xử lý hậu kỳ trên máy."
+  },
+  {
+    "wordA": "Cốt truyện cú lừa",
+    "wordB": "Kết mở bỏ ngỏ",
+    "category": "Giải trí",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai thủ pháp biên kịch cao tay khiến khán giả bước ra khỏi rạp vẫn tranh luận mãi, một lật ngược toàn bộ suy đoán ở phút chót bằng sự thật bất ngờ, một khép lại lưng chừng để mỗi người xem tự suy ngẫm số phận."
+  },
+  {
+    "wordA": "Phê bình điện ảnh",
+    "wordB": "Điểm chấm khán giả",
+    "category": "Giải trí",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai thước đo khen chê thường vênh nhau thú vị khi một bộ phim mới ra rạp, một phân tích chuyên sâu góc máy nghệ thuật từ giới chuyên môn, một tổng hợp cảm nhận giải trí trực diện của số đông người mua vé."
+  },
+  {
     "wordA": "Vali kéo",
     "wordB": "Ba lô phượt",
     "category": "Du lịch",
@@ -740,6 +3078,160 @@
     "category": "Du lịch",
     "difficulty": "de",
     "hintWhyClose": "Trợ thủ tra cứu lộ trình khi đặt chân tới thành phố lạ, khác tờ in gấp gọn không sợ cạn pin và màn hình định vị dẫn hướng từng ngã rẽ."
+  },
+  {
+    "wordA": "Gối chữ U",
+    "wordB": "Bịt mắt ngủ",
+    "category": "Du lịch",
+    "difficulty": "de",
+    "hintWhyClose": "Hai phụ kiện nhỏ gọn giúp hành khách chợp mắt êm ái trên chuyến bay tàu xe dài, một ôm đỡ mỏi gáy cổ khi ngồi ghế, một che kín ánh đèn chói."
+  },
+  {
+    "wordA": "Áo phao bơi",
+    "wordB": "Kính lặn biển",
+    "category": "Du lịch",
+    "difficulty": "de",
+    "hintWhyClose": "Đồ dùng thuê hoặc mang theo khi tắm biển chơi đảo mùa hè, một mặc nổi an toàn trên mặt sóng, một đeo kín mắt cúi nhìn đàn cá dưới làn nước trong."
+  },
+  {
+    "wordA": "Dép xỏ ngón biển",
+    "wordB": "Mũ cói rộng vành",
+    "category": "Du lịch",
+    "difficulty": "de",
+    "hintWhyClose": "Phụ kiện thời trang không thể thiếu trong vali đi biển chụp ảnh sống ảo, một bước êm trên cát nóng không lo ướt, một đội đầu che nắng tôn dáng thướt tha."
+  },
+  {
+    "wordA": "Gậy chụp ảnh",
+    "wordB": "Chân máy ba chân",
+    "category": "Du lịch",
+    "difficulty": "de",
+    "hintWhyClose": "Dụng cụ hỗ trợ chụp hình cả nhóm đầy đủ mặt không cần nhờ người lạ, một cầm tay kéo dài bấm nút gọn lẹ, một dựng cố định vững vàng trên mặt đất hẹn giờ."
+  },
+  {
+    "wordA": "Máy ảnh du lịch",
+    "wordB": "Ống nhòm ngắm cảnh",
+    "category": "Du lịch",
+    "difficulty": "de",
+    "hintWhyClose": "Thiết bị quang học đeo trước ngực người mê khám phá thiên nhiên hùng vĩ, một bấm lưu giữ khung cảnh thành bức hình sắc nét, một đưa lên mắt phóng gần chim muông đỉnh núi xa."
+  },
+  {
+    "wordA": "Túi chống nước",
+    "wordB": "Áo khoác gió mỏng",
+    "category": "Du lịch",
+    "difficulty": "de",
+    "hintWhyClose": "Vật phòng thân hữu ích trước nắng mưa thất thường trên hành trình phượt, một bọc kín điện thoại giấy tờ khi đi thuyền tắm suối, một mặc cản gió lạnh sương mù lúc sáng sớm."
+  },
+  {
+    "wordA": "Bình nước dã ngoại",
+    "wordB": "Đèn pin đội đầu",
+    "category": "Du lịch",
+    "difficulty": "de",
+    "hintWhyClose": "Đồ nghề thiết yếu của dân leo núi băng rừng khám phá hang động, một đeo hông bổ sung nước suốt chặng dốc, một rọi sáng lối đi mà hai tay vẫn rảnh bám đá."
+  },
+  {
+    "wordA": "Xe khách giường nằm",
+    "wordB": "Tàu cánh ngầm biển",
+    "category": "Du lịch",
+    "difficulty": "de",
+    "hintWhyClose": "Phương tiện chở khách đi chơi xa phổ biến tại Việt Nam, một ngả lưng ngủ qua đêm theo quốc lộ lên núi về tỉnh, một rẽ sóng biển vượt ra đảo lớn cực nhanh."
+  },
+  {
+    "wordA": "Thuyền kayak",
+    "wordB": "Thuyền thúng miền biển",
+    "category": "Du lịch",
+    "difficulty": "de",
+    "hintWhyClose": "Chiếc thuyền nhỏ nổi trên mặt nước cho du khách trải nghiệm chèo dạo, một dáng thuôn dài tự cầm mái chèo hai đầu vượt vịnh, một tròn vành đan tre lắc lư thú vị gần bờ."
+  },
+  {
+    "wordA": "Sân bay quốc tế",
+    "wordB": "Nhà ga tàu hỏa",
+    "category": "Du lịch",
+    "difficulty": "de",
+    "hintWhyClose": "Điểm xuất phát tấp nập hành khách kéo vali chờ giờ khởi hành chuyến đi xa, một soi chiếu an ninh nghiêm ngặt bay lên bầu trời, một vang còi tàu bước lên sân ga sát đường ray."
+  },
+  {
+    "wordA": "Bến phà qua sông",
+    "wordB": "Cảng tàu du lịch",
+    "category": "Du lịch",
+    "difficulty": "de",
+    "hintWhyClose": "Nơi phương tiện đường thủy cập bến đón người sang bờ bên kia hoặc ra khơi, một chở cả người lẫn xe máy qua dòng sông ngắn, một neo đậu những con tàu lớn đưa đoàn tham quan đảo."
+  },
+  {
+    "wordA": "Vịnh Hạ Long",
+    "wordB": "Đảo Phú Quốc",
+    "category": "Du lịch",
+    "difficulty": "de",
+    "hintWhyClose": "Hai thiên đường du lịch biển đảo nổi tiếng bậc nhất Việt Nam trên bản đồ quốc tế, một kỳ vĩ hàng nghìn núi đá vôi miền Bắc, một nắng ấm quanh năm bãi sao biển ngọc phương Nam."
+  },
+  {
+    "wordA": "Hang Sơn Đoòng",
+    "wordB": "Động Phong Nha",
+    "category": "Du lịch",
+    "difficulty": "de",
+    "hintWhyClose": "Kỳ quan hang động đá vôi trứ danh của vùng đất Quảng Bình, một đòi hỏi thám hiểm băng rừng nhiều ngày cho người ưa mạo hiểm, một ngồi thuyền sông Son thong thả ngắm thạch nhũ lung linh."
+  },
+  {
+    "wordA": "Chợ nổi Cái Răng",
+    "wordB": "Rừng tràm Trà Sư",
+    "category": "Du lịch",
+    "difficulty": "de",
+    "hintWhyClose": "Điểm du lịch miền Tây sông nước ngồi ghe xuồng len lỏi cực kỳ đặc trưng, một nhộn nhịp ghe buôn treo trái cây trên cây bẹo sáng sớm, một xanh mướt bèo tấm chim cò yên bình."
+  },
+  {
+    "wordA": "Thác Bản Giốc",
+    "wordB": "Hồ Ba Bể",
+    "category": "Du lịch",
+    "difficulty": "de",
+    "hintWhyClose": "Tuyệt tác thắng cảnh nước non hùng vĩ vùng núi Đông Bắc Việt Nam, một dòng thác trắng xóa đổ tầng tầng ngay biên giới, một mặt hồ nước ngọt xanh ngắt phẳng lặng giữa rừng già."
+  },
+  {
+    "wordA": "Đèo Hải Vân",
+    "wordB": "Đèo Mã Pí Lèng",
+    "category": "Du lịch",
+    "difficulty": "de",
+    "hintWhyClose": "Hai cung đèo uốn lượn ngoạn mục nhất khiến dân mê phượt khao khát chinh phục, một một bên núi một bên biển xanh giữa Huế Đà Nẵng, một chênh vênh vách đá nhìn xuống dòng Nho Quế xanh ngọc."
+  },
+  {
+    "wordA": "Ruộng bậc thang",
+    "wordB": "Đồi chè xanh",
+    "category": "Du lịch",
+    "difficulty": "de",
+    "hintWhyClose": "Khung cảnh nông nghiệp vùng cao đẹp như tranh thu hút du khách săn ảnh, một uốn lượn tầng vàng óng mùa lúa chín Tây Bắc, một trải dài những luống tròn xanh mướt thơm dịu sương mai."
+  },
+  {
+    "wordA": "Làng gốm Bát Tràng",
+    "wordB": "Làng lụa Vạn Phúc",
+    "category": "Du lịch",
+    "difficulty": "de",
+    "hintWhyClose": "Làng nghề truyền thống ven Hà Nội hút khách ghé thăm dịp cuối tuần, một tự tay vuốt đất nung mua chén bát men sứ, một ngắm khung cửi dệt tơ mua khăn áo mềm mại."
+  },
+  {
+    "wordA": "Quầy làm thủ tục",
+    "wordB": "Cổng ra máy bay",
+    "category": "Du lịch",
+    "difficulty": "de",
+    "hintWhyClose": "Hai khu vực nối tiếp nhau hành khách phải đi qua tại nhà ga hàng không, một xuất trình giấy tờ cân gửi hành lý lấy thẻ lên tàu, một ngồi ghế chờ đúng số hiệu để bước lên khoang bay."
+  },
+  {
+    "wordA": "Thẻ lên máy bay",
+    "wordB": "Thẻ treo hành lý",
+    "category": "Du lịch",
+    "difficulty": "de",
+    "hintWhyClose": "Hai mảnh giấy in mã vạch nhân viên hàng không trao cho khách trước chuyến bay, một cầm tay soi qua cửa kiểm soát tìm số ghế ngồi, một quấn chặt vào quai vali để chuyển đúng sân bay đến."
+  },
+  {
+    "wordA": "Bể bơi vô cực",
+    "wordB": "Bồn tắm sục nóng",
+    "category": "Du lịch",
+    "difficulty": "de",
+    "hintWhyClose": "Tiện ích thư giãn ngâm mình sang chảnh được du khách yêu thích ở khu nghỉ dưỡng, một tràn viền phóng tầm mắt thẳng ra biển núi bao la, một sủi bọt nước ấm xoa dịu cơ bắp ngay trong phòng."
+  },
+  {
+    "wordA": "Bữa sáng tự chọn",
+    "wordB": "Tiệc nướng bãi biển",
+    "category": "Du lịch",
+    "difficulty": "de",
+    "hintWhyClose": "Trải nghiệm ẩm thực đáng nhớ nằm trong kỳ nghỉ dưỡng cùng gia đình bạn bè, một dậy sớm tự gắp hàng chục món Á Âu trong sảnh khách sạn, một quây quần thưởng thức hải sản dưới gió biển đêm."
   },
   {
     "wordA": "Đà Lạt",
@@ -791,6 +3283,160 @@
     "hintWhyClose": "Tuyến đường tấp nập ánh đèn buổi tối thu hút khách dạo mát cuối tuần, một san sát gian hàng ẩm thực mua sắm, một rộng thoáng cho nghệ thuật đường phố."
   },
   {
+    "wordA": "Nhà nghỉ bình dân",
+    "wordB": "Khách sạn năm sao",
+    "category": "Du lịch",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai phân khúc lưu trú phục vụ nhu cầu ngân sách khác hẳn nhau của người đi xa, một tối giản tiết kiệm chỉ cần chỗ tắm ngủ qua đêm, một sang trọng bể bơi sảnh lớn phục vụ tận răng."
+  },
+  {
+    "wordA": "Căn hộ dịch vụ",
+    "wordB": "Biệt thự nghỉ dưỡng",
+    "category": "Du lịch",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Lựa chọn thuê chỗ ở có sẵn bếp nấu phù hợp nhóm bạn hoặc gia đình đông người, một nằm trên tầng cao tòa chung cư tiện lợi giữa phố, một tách biệt sân vườn hồ bơi riêng tư sát biển đồi."
+  },
+  {
+    "wordA": "Phòng giường đôi",
+    "wordB": "Phòng ngủ giường tầng",
+    "category": "Du lịch",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai hạng phòng phổ biến trên các ứng dụng đặt chỗ lưu trú trực tuyến, một riêng tư khép kín dành cho cặp đôi hai người, một chia sẻ không gian tiết kiệm kết bạn bốn phương cho dân du lịch bụi."
+  },
+  {
+    "wordA": "Đặt phòng trực tuyến",
+    "wordB": "Thuê phòng trực tiếp",
+    "category": "Du lịch",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai cách tìm chỗ nghỉ chân cho chuyến du lịch của bạn, một xem ảnh đọc đánh giá thanh toán giữ chỗ trước cả tháng, một tới nơi mới dạo xem phòng thực tế rồi thỏa thuận giá tại quầy."
+  },
+  {
+    "wordA": "Săn vé giá rẻ",
+    "wordB": "Đổi dặm bay thưởng",
+    "category": "Du lịch",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Bí quyết tiết kiệm đáng kể chi phí vé máy bay của người hay xê dịch, một thức khuya canh đợt khuyến mãi không đồng của hãng, một tích điểm khách hàng thân thiết nhiều chuyến để quy đổi vé."
+  },
+  {
+    "wordA": "Bay thẳng không dừng",
+    "wordB": "Bay nối quá cảnh",
+    "category": "Du lịch",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai phương án hành trình khi đặt vé máy bay đi nước ngoài đường dài, một một mạch tới thẳng sân bay đích nhanh gọn nhưng giá cao, một hạ cánh chờ đổi máy bay ở nước trung gian để tiết kiệm tiền."
+  },
+  {
+    "wordA": "Cửa hàng miễn thuế",
+    "wordB": "Quầy đổi ngoại tệ",
+    "category": "Du lịch",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai điểm dịch vụ sầm uất ngay sau khu xuất cảnh ở sân bay quốc tế, một bày bán nước hoa bánh kẹo chính hãng không tính thuế, một quy đổi tiền đồng sang tờ tiền nước sắp đặt chân tới."
+  },
+  {
+    "wordA": "Sim mạng quốc tế",
+    "wordB": "Cục phát wifi",
+    "category": "Du lịch",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Giải pháp giữ kết nối mạng tra bản đồ liên lạc khi vừa hạ cánh nước ngoài, một tháo lắp thẻ chip trực tiếp vào từng chiếc điện thoại, một cục nhỏ sạc pin phát sóng chung cho cả nhóm năm người."
+  },
+  {
+    "wordA": "Ổ cắm chuyển đổi",
+    "wordB": "Cân móc hành lý",
+    "category": "Du lịch",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai món bảo bối nhỏ xíu nhưng cứu nguy cực lớn khi đi du lịch nước ngoài, một giúp chân sạc Việt Nam cắm vừa ổ điện ba chấu xứ người, một móc nhấc vali kiểm tra số ký ở phòng trước khi ra sân bay."
+  },
+  {
+    "wordA": "Thuê xe tự lái",
+    "wordB": "Xe buýt hai tầng",
+    "category": "Du lịch",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai cách khám phá trọn vẹn đường phố danh thắng khi đặt chân tới thành phố du lịch, một tự cầm tay lái chủ động tạt vào mọi quán nhỏ ngõ sâu, một ngồi mui trần tầng trên nghe thuyết minh qua các điểm biểu tượng."
+  },
+  {
+    "wordA": "Ngắm bình minh biển",
+    "wordB": "Săn mây đỉnh đèo",
+    "category": "Du lịch",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Khoảnh khắc thiên nhiên kỳ diệu khiến du khách sẵn sàng thức dậy từ bốn giờ sáng, một đứng chân trần trên cát đón mặt trời đỏ rực nhô khỏi mặt nước, một mặc áo ấm đứng trên cao nhìn biển mây trắng cuộn dưới thung lũng."
+  },
+  {
+    "wordA": "Tắm bùn khoáng nóng",
+    "wordB": "Suối khoáng nóng rừng",
+    "category": "Du lịch",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hoạt động ngâm mình thư giãn phục hồi sức khỏe nổi tiếng ở Nha Trang Bình Châu, một đắp lớp bùn nhuyễn mịn giàu khoáng làm đẹp làn da, một ngâm trong làn nước trong ấm áp bốc khói giữa đá cây."
+  },
+  {
+    "wordA": "Lặn ngắm san hô",
+    "wordB": "Đi bộ dưới biển",
+    "category": "Du lịch",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai dịch vụ khám phá đáy đại dương rực rỡ sắc màu tại các tour đảo, một ngậm ống thở đeo chân vịt bơi lượn tự do trên rạn đá, một đội mũ đồng cấp khí bước đi bình thường dưới đáy cát dù không biết bơi."
+  },
+  {
+    "wordA": "Chèo ván đứng sup",
+    "wordB": "Lướt ván sóng biển",
+    "category": "Du lịch",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Trải nghiệm đứng thăng bằng trên tấm ván mặt nước cực kỳ ăn ảnh mùa hè, một cầm mái chèo dài lướt êm ả trên mặt hồ vịnh lặng gió, một lao theo con sóng bạc đầu dồn dập đòi hỏi kỹ thuật điêu luyện."
+  },
+  {
+    "wordA": "Du lịch tâm linh",
+    "wordB": "Du lịch sinh thái",
+    "category": "Du lịch",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai xu hướng chọn điểm đến nghỉ ngơi tìm sự an yên cho gia đình dịp đầu năm cuối tuần, một hành hương vãng cảnh chùa chiền đền phủ cầu bình an, một về miệt vườn rừng quốc gia hít thở không khí trong lành."
+  },
+  {
+    "wordA": "Du lịch ẩm thực",
+    "wordB": "Du lịch mạo hiểm",
+    "category": "Du lịch",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai mục tiêu lên lịch trình trái ngược của những tín đồ mê xê dịch trẻ tuổi, một đi khắp các quán ngon vỉa hè thưởng thức trọn hương vị bản địa, một vượt thác leo vách đá đu dây thử thách giới hạn bản thân."
+  },
+  {
+    "wordA": "Mùa cao điểm lễ",
+    "wordB": "Mùa vắng du khách",
+    "category": "Du lịch",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai thời điểm lên đường mang lại trải nghiệm giá cả và không gian trái ngược hẳn, một đông vui náo nhiệt nhưng giá vé phòng tăng vọt kín chỗ, một vắng vẻ thư thái săn được khu nghỉ dưỡng xịn giá hời."
+  },
+  {
+    "wordA": "Phụ thu cuối tuần",
+    "wordB": "Phí hủy đổi vé",
+    "category": "Du lịch",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai khoản tiền phát sinh thêm ngoài giá gốc khiến du khách phải đọc kỹ điều khoản, một cộng thêm khi đặt nghỉ vào đêm thứ sáu thứ bảy đông khách, một bị trừ mất khi bận việc đột xuất phải dời lịch hủy chuyến."
+  },
+  {
+    "wordA": "Bảo hiểm chuyến đi",
+    "wordB": "Giấy chứng sức khỏe",
+    "category": "Du lịch",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Thủ tục đảm bảo an toàn tài chính và thể trạng cho hành khách trên chuyến đi xa, một bồi thường khi thất lạc hành lý hoãn chuyến ốm đau ở xứ người, một xác nhận của bác sĩ cho phụ nữ mang thai người cao tuổi trước khi bay."
+  },
+  {
+    "wordA": "Cẩm nang du lịch",
+    "wordB": "Bài nhận xét quán",
+    "category": "Du lịch",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai nguồn thông tin du khách đọc kỹ để lên lịch trình ăn chơi không bị hố, một biên tập bài bản tổng quan địa danh lịch sử bản đồ chính thống, một do người vừa đi về chia sẻ khen chê quán ăn giá cả chân thật."
+  },
+  {
+    "wordA": "Điểm check in hot",
+    "wordB": "Góc biển hoang sơ",
+    "category": "Du lịch",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Hai kiểu tọa độ chụp ảnh chia đôi sở thích của hội bạn khi đi du lịch cùng nhau, một nổi rần rần trên mạng ai tới cũng xếp hàng chụp đúng góc đó, một yên bình mộc mạc chưa có hàng quán biển hiệu xô bồ."
+  },
+  {
+    "wordA": "Nhật ký hành trình",
+    "wordB": "Bưu thiếp du lịch",
+    "category": "Du lịch",
+    "difficulty": "trung_binh",
+    "hintWhyClose": "Cách lưu dấu cảm xúc lãng mạn tại mỗi vùng đất mới từng đặt chân qua, một ghi chép vé tàu hoa khô câu chuyện dọc đường vào sổ riêng, một viết lời chúc lên tấm ảnh địa danh dán tem gửi bưu điện về cho người thân."
+  },
+  {
     "wordA": "Du lịch tự túc",
     "wordB": "Du lịch theo đoàn",
     "category": "Du lịch",
@@ -838,5 +3484,159 @@
     "category": "Du lịch",
     "difficulty": "kho",
     "hintWhyClose": "Hai phân loại kiện đồ đều phải cân kiểm tra khi làm thủ tục bay, khác ở việc tự mang theo lên ngăn ghế trên đầu hay giao băng chuyền đưa xuống khoang bụng."
+  },
+  {
+    "wordA": "Quá cảnh miễn visa",
+    "wordB": "Miễn visa song phương",
+    "category": "Du lịch",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai chính sách xuất nhập cảnh giúp du khách tiết kiệm thủ tục xin visa phức tạp, một chỉ cho phép lưu lại ngắn hạn quanh sân bay hoặc thành phố trung chuyển, một cho công dân hai nước tự do nhập cảnh du lịch tới ba mươi ngày."
+  },
+  {
+    "wordA": "Hoàn thuế sân bay",
+    "wordB": "Khai báo hải quan",
+    "category": "Du lịch",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai thủ tục làm việc với cơ quan cửa khẩu trước khi rời hoặc vừa tới nước ngoài, một xuất trình hóa đơn mua sắm để nhận lại khoản tiền thuế giá trị gia tăng, một kê khai hàng hóa tiền mặt mang theo vượt định mức quy định."
+  },
+  {
+    "wordA": "Lệch múi giờ bay",
+    "wordB": "Sốc văn hóa lạ",
+    "category": "Du lịch",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai trạng thái bỡ ngỡ mất vài ngày đầu mới thích nghi khi du lịch sang châu lục xa, một làm đồng hồ sinh học đảo lộn mất ngủ ban đêm buồn ngủ ban ngày, một ngỡ ngàng trước phong tục tập quán thói quen ứng xử quá khác quê nhà."
+  },
+  {
+    "wordA": "Hoãn chuyến bay dài",
+    "wordB": "Bán quá số ghế",
+    "category": "Du lịch",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai sự cố hàng không khiến hành khách có vé hợp lệ vẫn bị kẹt lại sân bay mệt mỏi, một do thời tiết kỹ thuật làm giờ cất cánh lùi lại hàng tiếng đồng hồ, một do hãng mở bán dư vé phòng khách bỏ chuyến khiến người đến sau phải đổi chuyến khác."
+  },
+  {
+    "wordA": "Phòng chờ thương gia",
+    "wordB": "Làn bay ưu tiên",
+    "category": "Du lịch",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai đặc quyền sân bay giúp hành khách cao cấp tận hưởng chuyến đi nhẹ nhàng không mệt mỏi, một là không gian yên tĩnh ăn buffet ghế massage trước giờ bay, một là làn riêng đi thẳng qua cửa soi chiếu không phải xếp hàng dài."
+  },
+  {
+    "wordA": "Du lịch bền vững",
+    "wordB": "Du lịch đại trà",
+    "category": "Du lịch",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai mô hình phát triển điểm đến có tác động trái ngược lên môi trường thiên nhiên văn hóa, một hạn chế rác nhựa tôn trọng sinh thái sinh kế người dân bản xứ, một đón ồ ạt lượng khách khổng lồ bê tông hóa gây quá tải cảnh quan."
+  },
+  {
+    "wordA": "Kỳ nghỉ tại chỗ",
+    "wordB": "Nghỉ dưỡng làm việc",
+    "category": "Du lịch",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai trào lưu nghỉ ngơi hiện đại của dân văn phòng không cần xin nghỉ phép dài ngày đi quá xa, một thuê khách sạn đẹp ngay trong chính thành phố mình sống để đổi gió cuối tuần, một mang laptop ra phố biển vừa họp vừa tắm biển chiều."
+  },
+  {
+    "wordA": "Du thuyền ngủ đêm",
+    "wordB": "Tàu hỏa hạng sang",
+    "category": "Du lịch",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai trải nghiệm du lịch chậm xa hoa biến chính phương tiện di chuyển thành khách sạn di động, một lênh đênh giữa vịnh biển ngắm sao từ ban công cabin riêng, một lăn bánh xuyên dải đất qua khung cửa kính toa gỗ cổ điển tinh tế."
+  },
+  {
+    "wordA": "Cắm trại tiện nghi",
+    "wordB": "Phượt bụi sinh tồn",
+    "category": "Du lịch",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai phong cách ngủ giữa thiên nhiên núi rừng dành cho hai nhóm du khách khác hẳn nhau, một ở lều vải lớn có sẵn nệm êm đèn vàng bàn tiệc nướng phục vụ sẵn, một tự vác lều nhẹ nhóm lửa nấu ăn vượt địa hình hoang dã khắc nghiệt."
+  },
+  {
+    "wordA": "Bản đồ ngoại tuyến",
+    "wordB": "La bàn định hướng",
+    "category": "Du lịch",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai công cụ dẫn đường sống còn khi đi sâu vào vùng núi rừng hoàn toàn mất sóng điện thoại, một tải sẵn dữ liệu vệ tinh đường mòn vào bộ nhớ máy từ ở nhà, một dùng kim từ trường chỉ hướng bắc nam không bao giờ lo cạn pin."
+  },
+  {
+    "wordA": "Trạm dừng chân đèo",
+    "wordB": "Cột mốc biên giới",
+    "category": "Du lịch",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai điểm dừng xe chụp ảnh đánh dấu cột mốc đáng nhớ trên cung đường phượt vùng cao, một nghỉ uống nước ngắm toàn cảnh thung lũng giữa lưng chừng dốc núi, một chạm tay vào khối đá thiêng liêng nơi địa đầu Tổ quốc."
+  },
+  {
+    "wordA": "Phố tây ba lô",
+    "wordB": "Làng cổ di sản",
+    "category": "Du lịch",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai không gian văn hóa thu hút rất đông du khách quốc tế tìm tới trải nghiệm ở Việt Nam, một sầm uất quán bar nhà hàng xuyên đêm giao lưu đa quốc tịch giữa trung tâm, một trầm mặc mái ngói rêu phong gìn giữ nếp sống trăm năm yên ả."
+  },
+  {
+    "wordA": "Vé chơi trọn gói",
+    "wordB": "Vé cổng cơ bản",
+    "category": "Du lịch",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai loại vé bán tại quầy khu quần thể du lịch giải trí lớn, một chi trả một lần chơi không giới hạn mọi trò cáp treo show diễn bên trong, một chỉ mở cửa vào khuôn viên tham quan chụp ảnh còn chơi trò nào mua lẻ trò đó."
+  },
+  {
+    "wordA": "Thuyết minh tự động",
+    "wordB": "Người dẫn bản địa",
+    "category": "Du lịch",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai cách tìm hiểu chiều sâu câu chuyện lịch sử khi dạo bước trong dinh thự bảo tàng danh thắng, một đeo tai nghe bấm mã số nghe giọng đọc thu sẵn theo tốc độ riêng, một đi cùng người dân địa phương nghe kể chuyện sống động hỏi đáp trực tiếp."
+  },
+  {
+    "wordA": "Đặt cọc giữ phòng",
+    "wordB": "Tất toán trả phòng",
+    "category": "Du lịch",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai bước giao dịch tiền bạc với khách sạn trong một kỳ lưu trú tiêu chuẩn, một chuyển trước một phần tiền để khóa chắc chắn lịch hẹn không bị mất chỗ, một đối chiếu thêm nước uống dịch vụ phát sinh rồi thanh toán phần còn lại lúc ra về."
+  },
+  {
+    "wordA": "Nâng hạng phòng trống",
+    "wordB": "Tặng phiếu ăn tối",
+    "category": "Du lịch",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai món quà bất ngờ lễ tân khách sạn đôi khi dành tặng du khách dịp trăng mật sinh nhật, một được chuyển từ phòng tiêu chuẩn lên phòng rộng hướng biển đẹp hơn hẳn, một được mời thưởng thức bữa tối lãng mạn tại nhà hàng của khu nghỉ."
+  },
+  {
+    "wordA": "Chặt chém giá khách",
+    "wordB": "Niêm yết giá chuẩn",
+    "category": "Du lịch",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai hình ảnh đối lập quyết định thiện cảm và ý định quay lại một thành phố du lịch, một hét giá đồ ăn cuốc xe cao gấp nhiều lần khi thấy khách lạ phương xa, một in bảng giá công khai rõ ràng bán đúng một mức cho cả dân lẫn khách."
+  },
+  {
+    "wordA": "Quà khô đóng gói",
+    "wordB": "Món ăn tại chỗ",
+    "category": "Du lịch",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai nhóm ẩm thực địa phương du khách nào cũng cân nhắc ở chặng cuối chuyến đi, một đóng gói khô hút chân không bền ngày để xách lên máy bay biếu người thân, một phải thưởng thức ngay lúc nóng hổi vừa ra lò tại quán bản xứ mới trọn vị."
+  },
+  {
+    "wordA": "Hành lý thất lạc",
+    "wordB": "Hành lý quá cước",
+    "category": "Du lịch",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai rắc rối xoay quanh chiếc vali khiến hành khách loay hoay tốn thời gian ở sân bay, một đứng chờ băng chuyền trống trơn vì kiện đồ bị chuyển nhầm chuyến chưa tới, một nhồi nhét vượt số cân mua trước phải mở vali san bớt hoặc đóng thêm phí cao."
+  },
+  {
+    "wordA": "Chuyến đi ngẫu hứng",
+    "wordB": "Lịch trình chi tiết",
+    "category": "Du lịch",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai trường phái đi du lịch dễ gây tranh cãi thú vị nhất trong một nhóm bạn thân, một hứng lên xách ba lô đi ngay tới nơi thích đâu rẽ đó không gò bó, một lập bảng tính từng khung giờ quán ăn điểm ghé dự phòng kỹ lưỡng từ trước."
+  },
+  {
+    "wordA": "Bạn đi hợp gu",
+    "wordB": "Độc hành một mình",
+    "category": "Du lịch",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai trải nghiệm tận hưởng chuyến đi xa mang lại niềm vui hoàn toàn khác biệt, một có cạ cứng cùng ăn cùng chụp ảnh chia sẻ chi phí rôm rả suốt đường, một tự do tuyệt đối lắng nghe bản thân muốn ngủ dậy đi đâu tùy ý mình."
+  },
+  {
+    "wordA": "Buồn sau chuyến đi",
+    "wordB": "Háo hức trước chuyến",
+    "category": "Du lịch",
+    "difficulty": "kho",
+    "hintWhyClose": "Hai cung bậc tâm lý đối lập trước và sau một kỳ nghỉ xa tuyệt vời, một là cảm giác tiếc nuối uể oải khi phải quay lại bàn làm việc thường nhật, một là niềm vui nôn nao chọn đồ đếm ngược từng ngày chờ giờ khởi hành."
   }
 ]

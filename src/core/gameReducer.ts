@@ -1,5 +1,6 @@
 import { getDefaultRoleCounts, validateRoleConfig } from './roleBalance';
 import {
+  buildTwoCycleTurnQueue,
   GAME_THEMES,
   isPairUsed,
   normalizePairKey,
@@ -36,14 +37,7 @@ export function pickRandomItem<T>(
   return items[Math.min(items.length - 1, Math.max(0, idx))];
 }
 
-const DEFAULT_NAMES = [
-  'Minh',
-  'Lan',
-  'Tuấn',
-  'Hương',
-  'Nam',
-  'Vy',
-];
+const DEFAULT_NAMES = ['Minh', 'Lan', 'Tuấn', 'Hương', 'Nam', 'Vy'];
 
 export function createInitialConfig(): GameConfig {
   const defaults = getDefaultRoleCounts(DEFAULT_NAMES.length);
@@ -70,9 +64,10 @@ export function createInitialState(): GameState {
     distributeIndex: 0,
     roundNumber: 1,
     firstSpeakerId: null,
-    pendingEliminatedId: null,
-    whiteGuessTrigger: null,
+    turnQueueIds: [],
+    turnCursor: 0,
     recentElimination: null,
+    roundNotice: null,
     winner: null,
     winReason: null,
     usedPairs: [],
@@ -87,11 +82,12 @@ export type GameAction =
   | { type: 'START_GAME'; pair: WordPair; rng?: RandomFn }
   | { type: 'MARK_WORD_SEEN' }
   | { type: 'NEXT_DISTRIBUTE' }
+  | { type: 'ADVANCE_SPEAKER_TURN' }
   | { type: 'START_VOTING' }
   | { type: 'CANCEL_VOTING' }
   | { type: 'ELIMINATE_PLAYER'; playerId: string; rng?: RandomFn }
+  | { type: 'ADVANCE_PEACEFUL_ROUND'; notice?: string; rng?: RandomFn }
   | { type: 'ACKNOWLEDGE_ELIMINATION' }
-  | { type: 'RESOLVE_WHITE_GUESS'; isCorrect: boolean; rng?: RandomFn }
   | { type: 'RECORD_USED_PAIR' }
   | { type: 'RESET_TO_SETUP' };
 
@@ -124,8 +120,8 @@ function buildResultTransition(
     ...state,
     phase: 'RESULT',
     players,
-    pendingEliminatedId: null,
-    whiteGuessTrigger: null,
+    turnQueueIds: [],
+    turnCursor: 0,
     winner,
     winReason,
     usedPairs: nextUsed,
@@ -149,27 +145,19 @@ function applyPostElimination(
     );
   }
 
-  if (outcome.type === 'FINAL_TWO_WHITE_GUESS') {
-    return {
-      ...state,
-      phase: 'WHITE_GUESS',
-      players: updatedPlayers,
-      pendingEliminatedId: outcome.whitePlayerId,
-      whiteGuessTrigger: 'FINAL_TWO',
-    };
-  }
-
   const alivePlayers = updatedPlayers.filter((p) => p.alive);
   const nextSpeaker = pickRandomItem(alivePlayers, rng);
+  const nextFirstId = nextSpeaker ? nextSpeaker.id : null;
+  const nextQueue = buildTwoCycleTurnQueue(updatedPlayers, nextFirstId);
 
   return {
     ...state,
     phase: 'DISCUSSING',
     players: updatedPlayers,
     roundNumber: state.roundNumber + 1,
-    firstSpeakerId: nextSpeaker ? nextSpeaker.id : null,
-    pendingEliminatedId: null,
-    whiteGuessTrigger: null,
+    firstSpeakerId: nextFirstId,
+    turnQueueIds: nextQueue,
+    turnCursor: 0,
   };
 }
 
@@ -184,10 +172,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       };
       if (total >= 5 && total <= 15 && !nextConfig.customRoleMode) {
         const balanced = getDefaultRoleCounts(total);
-        nextConfig = {
-          ...nextConfig,
-          ...balanced,
-        };
+        nextConfig = { ...nextConfig, ...balanced };
       } else if (total >= 5 && total <= 15 && nextConfig.customRoleMode) {
         const newCiv = total - nextConfig.wolfCount - nextConfig.whiteCount;
         if (newCiv >= nextConfig.wolfCount + 1) {
@@ -197,10 +182,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
           nextConfig = { ...nextConfig, ...balanced };
         }
       }
-      return {
-        ...state,
-        config: nextConfig,
-      };
+      return { ...state, config: nextConfig };
     }
 
     case 'UPDATE_CONFIG': {
@@ -219,10 +201,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         merged.wolfCount = balanced.wolfCount;
         merged.whiteCount = balanced.whiteCount;
       }
-      return {
-        ...state,
-        config: merged,
-      };
+      return { ...state, config: merged };
     }
 
     case 'APPEND_CACHED_PAIRS': {
@@ -236,10 +215,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
           existing.push(pair);
         }
       }
-      return {
-        ...state,
-        cachedPairs: existing,
-      };
+      return { ...state, cachedPairs: existing };
     }
 
     case 'START_GAME': {
@@ -254,9 +230,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         },
         total,
       );
-      if (!validation.valid) {
-        return state;
-      }
+      if (!validation.valid) return state;
 
       const rolePool: Role[] = [
         ...Array<Role>(config.civilianCount).fill('civilian'),
@@ -294,6 +268,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         speakerCandidates.length > 0 ? speakerCandidates : players,
         rng,
       );
+      const firstSpeakerId = firstSpeaker ? firstSpeaker.id : players[0].id;
 
       const pairKey = normalizePairKey(action.pair.wordA, action.pair.wordB);
       const remainingCache = state.cachedPairs.filter(
@@ -307,10 +282,11 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         currentPair: action.pair,
         distributeIndex: 0,
         roundNumber: 1,
-        firstSpeakerId: firstSpeaker ? firstSpeaker.id : players[0].id,
-        pendingEliminatedId: null,
-        whiteGuessTrigger: null,
+        firstSpeakerId,
+        turnQueueIds: buildTwoCycleTurnQueue(players, firstSpeakerId),
+        turnCursor: 0,
         recentElimination: null,
+        roundNotice: null,
         winner: null,
         winReason: null,
         cachedPairs: remainingCache,
@@ -325,10 +301,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       const updatedPlayers = state.players.map((p, idx) =>
         idx === state.distributeIndex ? { ...p, hasSeenWord: true } : p,
       );
-      return {
-        ...state,
-        players: updatedPlayers,
-      };
+      return { ...state, players: updatedPlayers };
     }
 
     case 'NEXT_DISTRIBUTE': {
@@ -349,6 +322,34 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         ...state,
         phase: 'DISCUSSING',
         players: updatedPlayers,
+        turnQueueIds: buildTwoCycleTurnQueue(
+          updatedPlayers,
+          state.firstSpeakerId,
+        ),
+        turnCursor: 0,
+      };
+    }
+
+    case 'ADVANCE_SPEAKER_TURN': {
+      if (state.phase !== 'DISCUSSING') return state;
+      const queue =
+        state.turnQueueIds.length > 0
+          ? state.turnQueueIds
+          : buildTwoCycleTurnQueue(state.players, state.firstSpeakerId);
+
+      if (state.turnCursor + 1 < queue.length) {
+        return {
+          ...state,
+          turnQueueIds: queue,
+          turnCursor: state.turnCursor + 1,
+        };
+      }
+
+      // Tất cả thành viên còn sống đã kết thúc đủ 2 lượt chơi -> Mở Phòng Bình Chọn!
+      return {
+        ...state,
+        phase: 'VOTING',
+        roundNotice: null,
       };
     }
 
@@ -357,6 +358,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return {
         ...state,
         phase: 'VOTING',
+        roundNotice: null,
       };
     }
 
@@ -383,18 +385,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         roundNumber: state.roundNumber,
       };
 
-      // 1. Khi người bị bình chọn loại có role === 'white': chuyển sang WHITE_GUESS ('ELIMINATED')
-      if (target.role === 'white') {
-        return {
-          ...state,
-          phase: 'WHITE_GUESS',
-          pendingEliminatedId: target.id,
-          whiteGuessTrigger: 'ELIMINATED',
-          recentElimination: revealInfo,
-        };
-      }
-
-      // 2. Khi người bị bình chọn loại không phải Mũ trắng: đánh dấu alive = false, eliminatedRound = roundNumber
+      // Mọi vai trò (kể cả Mũ trắng) khi bị bầu loại đều bị loại ngay, không có màn đoán từ lật kèo
       const updatedPlayers = state.players.map((p) =>
         p.id === target.id
           ? { ...p, alive: false, eliminatedRound: state.roundNumber }
@@ -405,60 +396,33 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
       return {
         ...nextState,
         recentElimination: revealInfo,
+        roundNotice: null,
+      };
+    }
+
+    case 'ADVANCE_PEACEFUL_ROUND': {
+      if (state.phase !== 'VOTING') return state;
+      const rng = action.rng ?? Math.random;
+      const alivePlayers = state.players.filter((p) => p.alive);
+      const nextSpeaker = pickRandomItem(alivePlayers, rng);
+      const nextFirstId = nextSpeaker ? nextSpeaker.id : null;
+      return {
+        ...state,
+        phase: 'DISCUSSING',
+        roundNumber: state.roundNumber + 1,
+        firstSpeakerId: nextFirstId,
+        turnQueueIds: buildTwoCycleTurnQueue(state.players, nextFirstId),
+        turnCursor: 0,
+        recentElimination: null,
+        roundNotice:
+          action.notice ??
+          `Vòng ${state.roundNumber} không có ai bị loại! Bước sang vòng mới.`,
       };
     }
 
     case 'ACKNOWLEDGE_ELIMINATION': {
       if (!state.recentElimination) return state;
-      return {
-        ...state,
-        recentElimination: null,
-      };
-    }
-
-    case 'RESOLVE_WHITE_GUESS': {
-      if (
-        state.phase !== 'WHITE_GUESS' ||
-        !state.pendingEliminatedId ||
-        !state.whiteGuessTrigger
-      ) {
-        return state;
-      }
-      const rng = action.rng ?? Math.random;
-
-      if (action.isCorrect) {
-        const winReason =
-          state.whiteGuessTrigger === 'FINAL_TWO'
-            ? 'Ở lượt 2 người cuối cùng, Mũ trắng đã suy luận chính xác từ khóa của Dân thường và giành chiến thắng!'
-            : 'Dù bị bình chọn loại, Mũ trắng đã lật kèo đoán đúng từ khóa của Dân thường và thắng ngay lập tức!';
-        return buildResultTransition(state, state.players, 'white', winReason);
-      }
-
-      // Đoán CHƯA ĐÚNG -> đánh dấu Mũ trắng bị loại
-      const updatedPlayers = state.players.map((p) =>
-        p.id === state.pendingEliminatedId
-          ? { ...p, alive: false, eliminatedRound: state.roundNumber }
-          : p,
-      );
-
-      if (state.whiteGuessTrigger === 'FINAL_TWO') {
-        const survivor = updatedPlayers.find((p) => p.alive);
-        const winnerRole: Role =
-          survivor && survivor.role === 'wolf' ? 'wolf' : 'civilian';
-        const winReason =
-          winnerRole === 'wolf'
-            ? 'Mũ trắng đoán sai ở lượt 2 người cuối cùng. Sói trụ lại sau cùng và giành chiến thắng!'
-            : 'Mũ trắng đoán sai ở lượt 2 người cuối cùng. Dân thường trụ lại sau cùng và giành chiến thắng!';
-        return buildResultTransition(
-          state,
-          updatedPlayers,
-          winnerRole,
-          winReason,
-        );
-      }
-
-      // whiteGuessTrigger === 'ELIMINATED' và đoán sai -> kiểm tra bước 3–6
-      return applyPostElimination(state, updatedPlayers, rng);
+      return { ...state, recentElimination: null };
     }
 
     case 'RECORD_USED_PAIR': {
@@ -477,10 +441,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         if (cleanedCache.length === state.cachedPairs.length) {
           return state;
         }
-        return {
-          ...state,
-          cachedPairs: cleanedCache,
-        };
+        return { ...state, cachedPairs: cleanedCache };
       }
       const nextUsed = appendPairToUsed(state.usedPairs, state.currentPair);
       return {
@@ -500,9 +461,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         distributeIndex: 0,
         roundNumber: 1,
         firstSpeakerId: null,
-        pendingEliminatedId: null,
-        whiteGuessTrigger: null,
+        turnQueueIds: [],
+        turnCursor: 0,
         recentElimination: null,
+        roundNotice: null,
         winner: null,
         winReason: null,
         usedPairs: nextUsed,

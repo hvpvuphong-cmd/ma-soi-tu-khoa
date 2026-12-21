@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       api_base_url:
-        description: 'Link Cloudflare Worker (VD: https://ma-soi-tu-khoa.<ten>.workers.dev). Để trống nếu chỉ chơi 120 cặp từ ngoại tuyến.'
+        description: 'Link Cloudflare Worker (VD: https://ma-soi-tu-khoa.<ten>.workers.dev). Để trống nếu chỉ chơi 520 cặp từ ngoại tuyến.'
         required: false
         default: ''
   push:

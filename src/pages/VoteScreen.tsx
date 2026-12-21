@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Player } from '../core/types';
+import { soundEngine } from '../services/soundService';
 
 export interface VoteScreenProps {
   players: readonly Player[];
@@ -45,6 +46,7 @@ export function VoteScreen({
               type="button"
               data-testid={`vote-candidate-${player.id}`}
               onClick={() => {
+                soundEngine.playSfx('tap');
                 setSelectedId(player.id);
                 setConfirmingPlayer(player);
               }}
@@ -73,7 +75,6 @@ export function VoteScreen({
         Quay lại thảo luận
       </button>
 
-      {/* Hộp thoại xác nhận 2 bước */}
       {confirmingPlayer && (
         <div
           role="dialog"

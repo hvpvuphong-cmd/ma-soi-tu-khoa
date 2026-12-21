@@ -1,15 +1,9 @@
-import type {
-  EliminationReveal,
-  Phase,
-  Role,
-  WhiteGuessTrigger,
-} from '../core/types';
+import type { EliminationReveal, Phase, Role } from '../core/types';
 
 export interface EliminationRevealModalProps {
   reveal: EliminationReveal;
   nextPhase: Phase;
   nextRoundNumber: number;
-  whiteGuessTrigger: WhiteGuessTrigger | null;
   onContinue: () => void;
 }
 
@@ -25,14 +19,14 @@ const ROLE_REVEAL_CONFIG: Record<
 > = {
   civilian: {
     roleTitle: 'DÂN THƯỜNG',
-    subtitle: 'Nhóm vừa loại nhầm một Dân thường! Hãy cẩn thận hơn ở lượt sau.',
+    subtitle: 'Nhóm vừa loại nhầm một Dân thường! Hãy cẩn thận hơn ở vòng sau.',
     cardClass: 'border-emerald-400/50 bg-emerald-500/10',
     badgeClass: 'border-emerald-400/50 bg-emerald-500/20 text-emerald-200',
     titleClass: 'text-emerald-300',
   },
   wolf: {
     roleTitle: 'MA SÓI',
-    subtitle: 'Chính xác! Cả nhóm đã vạch mặt thành công một con Sói!',
+    subtitle: 'Chính xác! Cả nhóm đã vạch mặt và loại thành công một Ma Sói!',
     cardClass: 'border-rose-400/50 bg-rose-500/10',
     badgeClass: 'border-rose-400/50 bg-rose-500/20 text-rose-200',
     titleClass: 'text-rose-300',
@@ -40,7 +34,7 @@ const ROLE_REVEAL_CONFIG: Record<
   white: {
     roleTitle: 'MŨ TRẮNG',
     subtitle:
-      'Bất ngờ chưa! Người vừa bị chỉ mặt là Mũ trắng — chuẩn bị đến màn đoán từ lật kèo!',
+      'Chuẩn xác! Nhóm đã phát hiện và loại thành công kẻ ẩn mình Mũ trắng!',
     cardClass: 'border-fuchsia-400/50 bg-fuchsia-500/10',
     badgeClass: 'border-fuchsia-400/50 bg-fuchsia-500/20 text-fuchsia-200',
     titleClass: 'text-fuchsia-300',
@@ -51,20 +45,14 @@ export function EliminationRevealModal({
   reveal,
   nextPhase,
   nextRoundNumber,
-  whiteGuessTrigger,
   onContinue,
 }: EliminationRevealModalProps) {
   const meta = ROLE_REVEAL_CONFIG[reveal.role];
 
-  let continueLabel = `Tiếp tục sang Vòng thảo luận ${nextRoundNumber}`;
-  if (nextPhase === 'WHITE_GUESS') {
-    continueLabel =
-      whiteGuessTrigger === 'FINAL_TWO'
-        ? 'Tiếp tục — Phán quyết 2 người cuối'
-        : 'Tiếp tục — Mũ trắng đoán từ lật kèo';
-  } else if (nextPhase === 'RESULT') {
-    continueLabel = 'Xem kết quả chung cuộc';
-  }
+  const continueLabel =
+    nextPhase === 'RESULT'
+      ? 'Xem kết quả chung cuộc'
+      : `Tiếp tục sang Vòng ${nextRoundNumber}`;
 
   return (
     <div
@@ -72,8 +60,8 @@ export function EliminationRevealModal({
       data-testid="elimination-reveal-screen"
     >
       <div className="space-y-1 text-center">
-        <span className="inline-block rounded-full border border-slate-700 bg-slate-900 px-3.5 py-1 text-xs font-bold tracking-wider text-slate-200 uppercase">
-          Kết quả biểu quyết vòng {reveal.roundNumber}
+        <span className="inline-block rounded-full border border-rose-400/40 bg-rose-500/15 px-3.5 py-1 text-xs font-extrabold tracking-wider text-rose-200 uppercase">
+          Kết quả bình chọn vòng {reveal.roundNumber}
         </span>
       </div>
 
@@ -82,7 +70,7 @@ export function EliminationRevealModal({
       >
         <div className="space-y-1.5">
           <p className="text-sm font-semibold text-slate-300">
-            Người chơi bị loại
+            Thành viên bị bình chọn loại
           </p>
           <h1
             data-testid="eliminated-player-name"
@@ -96,7 +84,7 @@ export function EliminationRevealModal({
           <span
             className={`inline-block rounded-full border px-3.5 py-1 text-xs font-bold tracking-wider uppercase ${meta.badgeClass}`}
           >
-            Thân phận thực sự
+            Vai trò thực sự
           </span>
           <p
             data-testid="eliminated-player-role"

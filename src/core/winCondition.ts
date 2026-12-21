@@ -2,7 +2,6 @@ import type { Player, Role } from './types';
 
 export type PostEliminationOutcome =
   | { type: 'WIN'; winner: Role; winReason: string }
-  | { type: 'FINAL_TWO_WHITE_GUESS'; whitePlayerId: string }
   | { type: 'CONTINUE' };
 
 export function countAliveByRole(players: readonly Player[]): {
@@ -10,41 +9,39 @@ export function countAliveByRole(players: readonly Player[]): {
   civAlive: number;
   wolfAlive: number;
   whiteAlive: number;
-  whitePlayersAlive: Player[];
 } {
   let totalAlive = 0;
   let civAlive = 0;
   let wolfAlive = 0;
-  const whitePlayersAlive: Player[] = [];
+  let whiteAlive = 0;
 
   for (const p of players) {
     if (!p.alive) continue;
     totalAlive++;
     if (p.role === 'civilian') civAlive++;
     else if (p.role === 'wolf') wolfAlive++;
-    else if (p.role === 'white') whitePlayersAlive.push(p);
+    else if (p.role === 'white') whiteAlive++;
   }
 
   return {
     totalAlive,
     civAlive,
     wolfAlive,
-    whiteAlive: whitePlayersAlive.length,
-    whitePlayersAlive,
+    whiteAlive,
   };
 }
 
 /**
- * Đánh giá điều kiện thắng/chuyển pha sau khi đã loại người chơi (bước 3–6 trong GEMINI.md):
- * 3. Nếu wolfAlive === 0 && whiteAlive === 0 -> Dân thường thắng.
- * 4. Nếu alive.length === 2 && whiteAlive === 1 -> Chuyển sang WHITE_GUESS ('FINAL_TWO').
- * 5. Nếu wolfAlive >= civAlive + whiteAlive -> Sói thắng.
- * 6. Chưa kết thúc -> Tiếp tục sang vòng kế tiếp.
+ * Đánh giá thắng/thua sau khi đã loại người chơi (không còn màn Mũ trắng đoán từ lật kèo):
+ * 1. Nếu wolfAlive === 0 && whiteAlive === 0 -> Dân thường thắng.
+ * 2. Nếu totalAlive <= 2 && whiteAlive >= 1 -> Mũ trắng thắng (ẩn mình sống sót tới 2 người cuối).
+ * 3. Nếu wolfAlive >= civAlive + whiteAlive -> Sói thắng.
+ * 4. Chưa kết thúc -> Tiếp tục sang vòng kế tiếp.
  */
 export function evaluatePostElimination(
   players: readonly Player[],
 ): PostEliminationOutcome {
-  const { totalAlive, civAlive, wolfAlive, whiteAlive, whitePlayersAlive } =
+  const { totalAlive, civAlive, wolfAlive, whiteAlive } =
     countAliveByRole(players);
 
   if (wolfAlive === 0 && whiteAlive === 0) {
@@ -56,10 +53,12 @@ export function evaluatePostElimination(
     };
   }
 
-  if (totalAlive === 2 && whiteAlive === 1) {
+  if (totalAlive <= 2 && whiteAlive >= 1) {
     return {
-      type: 'FINAL_TWO_WHITE_GUESS',
-      whitePlayerId: whitePlayersAlive[0].id,
+      type: 'WIN',
+      winner: 'white',
+      winReason:
+        'Dù không có từ khóa trong tay, Mũ trắng đã ẩn mình xuất sắc sống sót đến 2 người cuối cùng và giành chiến thắng!',
     };
   }
 

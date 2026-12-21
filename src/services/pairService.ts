@@ -7,11 +7,31 @@ import {
   type Difficulty,
   type WordPair,
 } from '../core/types';
+import {
+  loadPermanentUsedPairs,
+  mergeUniqueUsedPairs,
+} from '../core/usedPairsStorage';
 import { resolveApiEndpoint } from './apiOrigin';
 
 export const RANDOM_THEME_OPTION = 'Ngẫu nhiên';
 
 const FALLBACK_PAIRS: readonly WordPair[] = fallbackPairsJson as WordPair[];
+
+export const TOTAL_FALLBACK_PAIRS_COUNT = FALLBACK_PAIRS.length;
+
+export function countRemainingFallbackPairs(
+  usedPairs: readonly string[] = [],
+  permanentUsedPairs?: readonly string[],
+): { remaining: number; total: number } {
+  const merged = mergeUniqueUsedPairs(
+    usedPairs,
+    permanentUsedPairs ?? loadPermanentUsedPairs(),
+  );
+  const remaining = FALLBACK_PAIRS.filter(
+    (p) => !isPairUsed(merged, p.wordA, p.wordB),
+  ).length;
+  return { remaining, total: FALLBACK_PAIRS.length };
+}
 
 export type PairSourceMode =
   | 'ai_ready'
@@ -111,12 +131,17 @@ export function countUnusedCachedPairs(
 export function selectWordPairInstant(params: {
   cachedPairs: readonly WordPair[];
   usedPairs: readonly string[];
+  permanentUsedPairs?: readonly string[];
   theme: string;
   difficulty: Difficulty;
   rng?: RandomFn;
 }): { pair: WordPair; source: 'ai_cache' | 'fallback' } {
   const rng = params.rng ?? Math.random;
-  const { cachedPairs, usedPairs, theme, difficulty } = params;
+  const { cachedPairs, theme, difficulty } = params;
+  const usedPairs = mergeUniqueUsedPairs(
+    params.usedPairs,
+    params.permanentUsedPairs ?? loadPermanentUsedPairs(),
+  );
   const wantSpecificTheme = theme !== RANDOM_THEME_OPTION;
 
   const unusedCache = cachedPairs.filter(
@@ -150,7 +175,7 @@ export function selectWordPairInstant(params: {
     }
   }
 
-  // Rút từ kho 120 cặp dự phòng ngoại tuyến
+  // Rút từ kho 520 cặp dự phòng ngoại tuyến (loại trừ vĩnh viễn mọi cặp đã hoàn thành trên thiết bị)
   const unusedFallback = FALLBACK_PAIRS.filter(
     (p) => !isPairUsed(usedPairs, p.wordA, p.wordB),
   );
@@ -204,7 +229,11 @@ export async function prefetchIfNeeded(params: {
   difficulty: Difficulty;
   onPairsFetched: (pairs: WordPair[]) => void;
 }): Promise<WordPair[]> {
-  const { cachedPairs, usedPairs, theme, difficulty, onPairsFetched } = params;
+  const { cachedPairs, theme, difficulty, onPairsFetched } = params;
+  const usedPairs = mergeUniqueUsedPairs(
+    params.usedPairs,
+    loadPermanentUsedPairs(),
+  );
 
   const matchingUnused = countUnusedCachedPairs(
     cachedPairs,

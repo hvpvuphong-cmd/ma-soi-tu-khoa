@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
-  "versionCode": 1,
-  "releasedAt": "2026-12-18",
-  "changelog": "Phiên bản đầu tiên cho Android: 120 cặp từ tiếng Việt, AI Gemini và chế độ ngoại tuyến.",
+  "version": "2.2.0",
+  "versionCode": 4,
+  "releasedAt": "2026-12-21",
+  "changelog": "Bổ sung 400 cặp từ mới (520 cặp), 8 bản nhạc sảnh phát ngẫu nhiên, khóa từ đã chơi vĩnh viễn và giao diện 1 máy truyền thống.",
   "apkDownloadUrl": "https://github.com/hvpvuphong-cmd/ma-soi-tu-khoa/releases/latest/download/MaSoiTuKhoa-latest.apk"
 }

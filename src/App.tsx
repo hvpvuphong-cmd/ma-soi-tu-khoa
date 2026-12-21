@@ -1,15 +1,23 @@
 import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import { EliminationRevealModal } from './components/EliminationRevealModal';
+import { SoundToggleButton } from './components/SoundToggleButton';
 import { gameReducer } from './core/gameReducer';
 import { loadGameState, saveGameState } from './core/storage';
 import type { GameConfig, Phase } from './core/types';
+import {
+  loadPermanentUsedPairs,
+  mergeUniqueUsedPairs,
+  recordPermanentUsedPair,
+} from './core/usedPairsStorage';
 import { DiscussScreen } from './pages/DiscussScreen';
 import { DistributeScreen } from './pages/DistributeScreen';
+import { OnlineRoomScreen } from './pages/OnlineRoomScreen';
 import { ResultScreen } from './pages/ResultScreen';
 import { SetupScreen } from './pages/SetupScreen';
 import { VoteScreen } from './pages/VoteScreen';
-import { WhiteGuessScreen } from './pages/WhiteGuessScreen';
+import { onlineRoomController } from './services/onlineRoomClient';
 import {
+  countRemainingFallbackPairs,
   countUnusedCachedPairs,
   getPairServiceSnapshot,
   prefetchIfNeeded,
@@ -17,12 +25,12 @@ import {
   subscribePairService,
   type PairSourceMode,
 } from './services/pairService';
+import { soundEngine } from './services/soundService';
 
 const PROTECTED_PHASES: readonly Phase[] = [
   'DISTRIBUTING',
   'DISCUSSING',
   'VOTING',
-  'WHITE_GUESS',
 ];
 
 export function App() {
@@ -32,15 +40,48 @@ export function App() {
   const [pairSourceMode, setPairSourceMode] = useState<PairSourceMode>(
     () => getPairServiceSnapshot().mode,
   );
+  const [appMode, setAppMode] = useState<'LOCAL' | 'ONLINE'>(() =>
+    onlineRoomController.getState().snapshot ? 'ONLINE' : 'LOCAL',
+  );
   const [showExitConfirm, setShowExitConfirm] = useState(false);
   const hasHistoryGuardRef = useRef(false);
 
-  // Đồng bộ trạng thái vào localStorage mỗi khi thay đổi
+  // Điều phối Âm thanh tự động cho chế độ 1 máy chuyền tay:
+  // - Công bố vai trò: 'reveal' (cao trào kịch tính nhất)
+  // - Phòng Bình Chọn: 'voting' (nhạc trống trận kịch tính)
+  // - Lúc đang chơi theo lượt & phát từ: 'silent' (KHÔNG phát nhạc nền lúc chơi)
+  // - Màn hình chính & Kết quả: 'lobby'
+  useEffect(() => {
+    if (appMode !== 'LOCAL') return;
+    if (state.recentElimination) {
+      soundEngine.setScene('reveal');
+      return;
+    }
+    if (state.phase === 'VOTING') {
+      soundEngine.setScene('voting');
+      return;
+    }
+    if (state.phase === 'DISCUSSING' || state.phase === 'DISTRIBUTING') {
+      soundEngine.setScene('silent');
+      return;
+    }
+    soundEngine.setScene('lobby');
+  }, [appMode, state.phase, state.recentElimination]);
+
   useEffect(() => {
     saveGameState(state);
   }, [state]);
 
-  // Lắng nghe trạng thái kho từ AI / ngoại tuyến
+  // Khóa vĩnh viễn cặp từ trên thiết bị ngay khoảnh khắc ván chơi chạm trạng thái kết thúc (RESULT)
+  useEffect(() => {
+    if (state.phase === 'RESULT' && state.currentPair) {
+      recordPermanentUsedPair(
+        state.currentPair.wordA,
+        state.currentPair.wordB,
+      );
+    }
+  }, [state.phase, state.currentPair]);
+
   useEffect(() => {
     const unsub = subscribePairService((snap) => {
       setPairSourceMode(snap.mode);
@@ -74,7 +115,6 @@ export function App() {
     state.config.difficulty,
   ]);
 
-  // Tự nạp nền từ khóa AI khi đang ở màn hình SETUP và kho còn < 2 cặp
   useEffect(() => {
     if (state.phase !== 'SETUP') return;
     void prefetchIfNeeded({
@@ -93,7 +133,6 @@ export function App() {
     state.usedPairs,
   ]);
 
-  // Chặn vuốt / nhấn nút Back quay lại màn hình phát từ cũ (TC-03)
   useEffect(() => {
     const isProtected = PROTECTED_PHASES.includes(state.phase);
     const currentUrl = window.location.pathname + window.location.search;
@@ -154,7 +193,6 @@ export function App() {
     };
   }, [state.phase, state.distributeIndex, state.roundNumber]);
 
-  // Cảnh báo beforeunload khi ván đang diễn ra
   useEffect(() => {
     if (!PROTECTED_PHASES.includes(state.phase)) return;
 
@@ -169,13 +207,13 @@ export function App() {
     };
   }, [state.phase]);
 
-  // Cuộn lên đầu trang khi chuyển pha hoặc đổi lượt chuyền máy (tương thích mọi bản iOS Safari & Android)
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [
     state.phase,
     state.distributeIndex,
     state.roundNumber,
+    state.turnCursor,
     state.recentElimination,
   ]);
 
@@ -203,148 +241,196 @@ export function App() {
   ]);
 
   const handleRecordUsedAndPrefetch = useCallback(() => {
+    if (state.currentPair) {
+      recordPermanentUsedPair(
+        state.currentPair.wordA,
+        state.currentPair.wordB,
+      );
+    }
     dispatch({ type: 'RECORD_USED_PAIR' });
+    const allExcluded = mergeUniqueUsedPairs(
+      state.usedPairs,
+      loadPermanentUsedPairs(),
+    );
     void prefetchIfNeeded({
       cachedPairs: state.cachedPairs,
-      usedPairs: state.usedPairs,
+      usedPairs: allExcluded,
       theme: state.config.theme,
       difficulty: state.config.difficulty,
       onPairsFetched: (pairs) =>
         dispatch({ type: 'APPEND_CACHED_PAIRS', pairs }),
     });
   }, [
+    state.currentPair,
     state.cachedPairs,
     state.usedPairs,
     state.config.theme,
     state.config.difficulty,
   ]);
 
+  const allDeviceExcludedPairs = mergeUniqueUsedPairs(
+    state.usedPairs,
+    loadPermanentUsedPairs(),
+  );
+
   const unusedAiPairsCount = countUnusedCachedPairs(
     state.cachedPairs,
-    state.usedPairs,
+    allDeviceExcludedPairs,
     state.config.theme,
     state.config.difficulty,
   );
 
-  const pendingWhitePlayer =
-    state.players.find((p) => p.id === state.pendingEliminatedId) ?? null;
+  const fallbackStats = countRemainingFallbackPairs(allDeviceExcludedPairs);
 
   return (
     <div className="w-full overflow-x-hidden bg-slate-950 text-slate-50 antialiased">
       <main className="safe-mobile-shell mx-auto w-full max-w-md">
-        {state.phase !== 'SETUP' && (
-          <div className="mb-3 flex items-center justify-between rounded-2xl border border-slate-800/90 bg-slate-900/75 px-3.5 py-1.5">
-            <span className="text-sm font-extrabold tracking-tight text-slate-200">
-              Ma Sói Từ Khóa
-            </span>
-            <button
-              type="button"
-              data-testid="exit-to-setup-button"
-              onClick={() => {
-                if (state.phase === 'RESULT' && !state.recentElimination) {
-                  dispatch({ type: 'RESET_TO_SETUP' });
-                } else {
-                  setShowExitConfirm(true);
-                }
+        {appMode === 'ONLINE' ? (
+          <div className="space-y-3">
+            <div className="flex items-center justify-between rounded-2xl border border-slate-800/90 bg-slate-900/75 px-3.5 py-1.5">
+              <span className="text-sm font-extrabold tracking-tight text-slate-200">
+                Ma Sói Online
+              </span>
+              <SoundToggleButton />
+            </div>
+            <OnlineRoomScreen
+              onBackToLocalMode={() => {
+                onlineRoomController.leaveRoom();
+                setAppMode('LOCAL');
               }}
-              className="flex min-h-[48px] items-center gap-1.5 rounded-xl border border-rose-500/40 bg-rose-500/15 px-3.5 text-xs font-extrabold text-rose-200 transition-colors hover:bg-rose-500/25 active:scale-[0.99]"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                className="h-4 w-4"
-                aria-hidden="true"
-              >
-                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                <polyline points="16 17 21 12 16 7" />
-                <line x1="21" x2="9" y1="12" y2="12" />
-              </svg>
-              <span>Kết thúc & Thoát</span>
-            </button>
+            />
           </div>
-        )}
-
-        {state.recentElimination ? (
-          <EliminationRevealModal
-            reveal={state.recentElimination}
-            nextPhase={state.phase}
-            nextRoundNumber={state.roundNumber}
-            whiteGuessTrigger={state.whiteGuessTrigger}
-            onContinue={() => dispatch({ type: 'ACKNOWLEDGE_ELIMINATION' })}
-          />
         ) : (
           <>
-            {state.phase === 'SETUP' && (
-              <SetupScreen
-                config={state.config}
-                unusedAiPairsCount={unusedAiPairsCount}
-                pairSourceMode={pairSourceMode}
-                onSetPlayerNames={handleSetPlayerNames}
-                onUpdateConfig={handleUpdateConfig}
-                onStartGame={handleStartGame}
-              />
+            {state.phase !== 'SETUP' && (
+              <div className="mb-3 flex items-center justify-between gap-2 rounded-2xl border border-slate-800/90 bg-slate-900/75 px-3 py-1.5">
+                <SoundToggleButton />
+                <button
+                  type="button"
+                  data-testid="exit-to-setup-button"
+                  onClick={() => {
+                    if (state.phase === 'RESULT' && !state.recentElimination) {
+                      dispatch({ type: 'RESET_TO_SETUP' });
+                    } else {
+                      setShowExitConfirm(true);
+                    }
+                  }}
+                  className="flex min-h-[48px] items-center gap-1.5 rounded-xl border border-rose-500/40 bg-rose-500/15 px-3 text-xs font-extrabold text-rose-200 transition-colors hover:bg-rose-500/25 active:scale-[0.99]"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="h-4 w-4"
+                    aria-hidden="true"
+                  >
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <polyline points="16 17 21 12 16 7" />
+                    <line x1="21" x2="9" y1="12" y2="12" />
+                  </svg>
+                  <span>Kết thúc & Thoát</span>
+                </button>
+              </div>
             )}
 
-            {state.phase === 'DISTRIBUTING' && (
-              <DistributeScreen
-                players={state.players}
-                distributeIndex={state.distributeIndex}
-                onMarkWordSeen={() => dispatch({ type: 'MARK_WORD_SEEN' })}
-                onNextDistribute={() => dispatch({ type: 'NEXT_DISTRIBUTE' })}
+            {state.recentElimination ? (
+              <EliminationRevealModal
+                reveal={state.recentElimination}
+                nextPhase={state.phase}
+                nextRoundNumber={state.roundNumber}
+                onContinue={() => {
+                  soundEngine.playSfx('tap');
+                  dispatch({ type: 'ACKNOWLEDGE_ELIMINATION' });
+                }}
               />
-            )}
+            ) : (
+              <>
+                {state.phase === 'SETUP' && (
+                  <SetupScreen
+                    config={state.config}
+                    unusedAiPairsCount={unusedAiPairsCount}
+                    remainingFallbackCount={fallbackStats.remaining}
+                    totalFallbackCount={fallbackStats.total}
+                    pairSourceMode={pairSourceMode}
+                    onSetPlayerNames={handleSetPlayerNames}
+                    onUpdateConfig={handleUpdateConfig}
+                    onStartGame={() => {
+                      soundEngine.playSfx('tap');
+                      handleStartGame();
+                    }}
+                    onOpenOnlineMode={() => {
+                      soundEngine.playSfx('tap');
+                      setAppMode('ONLINE');
+                    }}
+                  />
+                )}
 
-            {state.phase === 'DISCUSSING' && (
-              <DiscussScreen
-                players={state.players}
-                roundNumber={state.roundNumber}
-                firstSpeakerId={state.firstSpeakerId}
-                onStartVoting={() => dispatch({ type: 'START_VOTING' })}
-              />
-            )}
+                {state.phase === 'DISTRIBUTING' && (
+                  <DistributeScreen
+                    players={state.players}
+                    distributeIndex={state.distributeIndex}
+                    onMarkWordSeen={() => {
+                      soundEngine.playSfx('reveal_card');
+                      dispatch({ type: 'MARK_WORD_SEEN' });
+                    }}
+                    onNextDistribute={() => {
+                      soundEngine.playSfx('tap');
+                      dispatch({ type: 'NEXT_DISTRIBUTE' });
+                    }}
+                  />
+                )}
 
-            {state.phase === 'VOTING' && (
-              <VoteScreen
-                players={state.players}
-                roundNumber={state.roundNumber}
-                onEliminatePlayer={(playerId) =>
-                  dispatch({ type: 'ELIMINATE_PLAYER', playerId })
-                }
-                onCancelVoting={() => dispatch({ type: 'CANCEL_VOTING' })}
-              />
-            )}
+                {state.phase === 'DISCUSSING' && (
+                  <DiscussScreen
+                    players={state.players}
+                    roundNumber={state.roundNumber}
+                    firstSpeakerId={state.firstSpeakerId}
+                    onStartVoting={() => {
+                      soundEngine.playSfx('tap');
+                      dispatch({ type: 'START_VOTING' });
+                    }}
+                  />
+                )}
 
-            {state.phase === 'WHITE_GUESS' && state.whiteGuessTrigger && (
-              <WhiteGuessScreen
-                whitePlayer={pendingWhitePlayer}
-                trigger={state.whiteGuessTrigger}
-                onResolveGuess={(isCorrect) =>
-                  dispatch({ type: 'RESOLVE_WHITE_GUESS', isCorrect })
-                }
-              />
-            )}
+                {state.phase === 'VOTING' && (
+                  <VoteScreen
+                    players={state.players}
+                    roundNumber={state.roundNumber}
+                    onEliminatePlayer={(playerId) => {
+                      soundEngine.playSfx('role_boom');
+                      dispatch({ type: 'ELIMINATE_PLAYER', playerId });
+                    }}
+                    onCancelVoting={() => {
+                      soundEngine.playSfx('tap');
+                      dispatch({ type: 'CANCEL_VOTING' });
+                    }}
+                  />
+                )}
 
-            {state.phase === 'RESULT' && state.winner && (
-              <ResultScreen
-                winner={state.winner}
-                winReason={state.winReason}
-                pair={state.currentPair}
-                players={state.players}
-                onRecordUsedAndPrefetch={handleRecordUsedAndPrefetch}
-                onPlayAgainSameNames={() =>
-                  dispatch({ type: 'RESET_TO_SETUP' })
-                }
-              />
+                {state.phase === 'RESULT' && state.winner && (
+                  <ResultScreen
+                    winner={state.winner}
+                    winReason={state.winReason}
+                    pair={state.currentPair}
+                    players={state.players}
+                    onRecordUsedAndPrefetch={() => {
+                      soundEngine.playSfx('victory');
+                      handleRecordUsedAndPrefetch();
+                    }}
+                    onPlayAgainSameNames={() =>
+                      dispatch({ type: 'RESET_TO_SETUP' })
+                    }
+                  />
+                )}
+              </>
             )}
           </>
         )}
 
-        {/* Hộp thoại xác nhận kết thúc màn chơi và quay về giao diện chính */}
         {showExitConfirm && state.phase !== 'SETUP' && (
           <div
             role="dialog"

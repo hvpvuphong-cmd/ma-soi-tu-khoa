@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { AndroidAppPanel } from '../components/AndroidAppPanel';
+import { SoundToggleButton } from '../components/SoundToggleButton';
 import {
   MAX_PLAYERS,
   MIN_PLAYERS,
@@ -18,10 +19,13 @@ import {
 export interface SetupScreenProps {
   config: GameConfig;
   unusedAiPairsCount: number;
+  remainingFallbackCount: number;
+  totalFallbackCount: number;
   pairSourceMode: PairSourceMode;
   onSetPlayerNames: (names: string[]) => void;
   onUpdateConfig: (patch: Partial<GameConfig>) => void;
   onStartGame: () => void;
+  onOpenOnlineMode: () => void;
 }
 
 const SUGGESTED_VIET_NAMES = [
@@ -52,10 +56,13 @@ const DIFFICULTY_OPTIONS: { value: Difficulty; label: string; desc: string }[] =
 export function SetupScreen({
   config,
   unusedAiPairsCount,
+  remainingFallbackCount,
+  totalFallbackCount,
   pairSourceMode,
   onSetPlayerNames,
   onUpdateConfig,
   onStartGame,
+  onOpenOnlineMode,
 }: SetupScreenProps) {
   const [quickInput, setQuickInput] = useState('');
 
@@ -146,20 +153,36 @@ export function SetupScreen({
 
   return (
     <div className="space-y-5 pb-6">
-      {/* Đầu trang & Trạng thái nguồn từ */}
-      <header className="space-y-2.5 rounded-2xl border border-slate-800 bg-slate-900/90 p-4">
+      {/* Đầu trang & Chuyển chế độ Chuyền tay / Phòng Online */}
+      <header className="space-y-3 rounded-2xl border border-slate-800 bg-slate-900/90 p-4">
         <div className="flex items-start justify-between gap-2">
           <div>
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-50">
               Ma Sói Từ Khóa
             </h1>
-            <p className="text-sm text-slate-300">
-              Chuyền tay 1 điện thoại • 5–15 người chơi
+            <p className="text-xs text-slate-300">
+              3 Vai trò • 5–15 người • Hỗ trợ Mic Online
             </p>
           </div>
-          <span className="rounded-xl border border-amber-400/40 bg-amber-500/15 px-2.5 py-1 text-xs font-bold text-amber-200">
-            3 Vai trò
-          </span>
+          <SoundToggleButton />
+        </div>
+
+        {/* Thanh chọn chế độ chơi */}
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            className="min-h-[50px] rounded-xl border-2 border-amber-400 bg-amber-500/20 px-3 text-xs font-extrabold text-amber-200"
+          >
+            📱 Chuyền tay 1 máy
+          </button>
+          <button
+            type="button"
+            data-testid="switch-online-mode-button"
+            onClick={onOpenOnlineMode}
+            className="min-h-[50px] rounded-xl border border-emerald-400/50 bg-emerald-500/15 px-3 text-xs font-extrabold text-emerald-200 transition-colors hover:bg-emerald-500/25"
+          >
+            🎙️ Phòng Online + Mic
+          </button>
         </div>
 
         <div
@@ -183,10 +206,10 @@ export function SetupScreen({
           />
           <span>
             {unusedAiPairsCount > 0
-              ? `Kho AI sẵn sàng: ${unusedAiPairsCount} cặp`
+              ? `Kho AI sẵn sàng: ${unusedAiPairsCount} cặp • Kho máy: ${remainingFallbackCount}/${totalFallbackCount} cặp`
               : pairSourceMode === 'fetching'
-                ? 'Đang nạp ngầm từ AI • Kho sẵn có 120 cặp'
-                : 'Chế độ ngoại tuyến • Kho sẵn có 120 cặp'}
+                ? `Đang nạp ngầm từ AI • Kho sẵn có ${remainingFallbackCount}/${totalFallbackCount} cặp`
+                : `Chế độ ngoại tuyến • Kho sẵn có ${remainingFallbackCount}/${totalFallbackCount} cặp`}
           </span>
         </div>
       </header>

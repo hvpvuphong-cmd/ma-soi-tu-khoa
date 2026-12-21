@@ -5,12 +5,15 @@ export type Phase =
   | 'DISTRIBUTING'
   | 'DISCUSSING'
   | 'VOTING'
-  | 'WHITE_GUESS'
   | 'RESULT';
 
-export type WhiteGuessTrigger = 'ELIMINATED' | 'FINAL_TWO';
-
 export type Difficulty = 'de' | 'trung_binh' | 'kho';
+
+export const TURN_DURATION_SECONDS = 40;
+export const TURNS_PER_PLAYER_PER_ROUND = 2;
+export const VOTE_DURATION_SECONDS = 180;
+export const FINAL_COUNTDOWN_SECONDS = 10;
+export const BLANK_VOTE_TARGET = 'ABSTAIN';
 
 export const GAME_THEMES = [
   'Đời sống Việt Nam',
@@ -69,13 +72,39 @@ export interface GameState {
   distributeIndex: number;
   roundNumber: number;
   firstSpeakerId: string | null;
-  pendingEliminatedId: string | null;
-  whiteGuessTrigger: WhiteGuessTrigger | null;
+  turnQueueIds: string[];
+  turnCursor: number;
   recentElimination: EliminationReveal | null;
+  roundNotice: string | null;
   winner: Role | null;
   winReason: string | null;
   usedPairs: string[];
   cachedPairs: WordPair[];
+}
+
+/**
+ * Xây dựng hàng đợi lượt nói cho 1 vòng:
+ * Bắt đầu từ firstSpeakerId theo thứ tự vòng tròn những người còn sống, lặp lại đủ 2 hiệp (2 lượt / mỗi thành viên).
+ */
+export function buildTwoCycleTurnQueue(
+  players: readonly Pick<Player, 'id' | 'alive'>[],
+  firstSpeakerId: string | null,
+  cycles = TURNS_PER_PLAYER_PER_ROUND,
+): string[] {
+  const aliveIds = players.filter((p) => p.alive).map((p) => p.id);
+  if (aliveIds.length === 0) return [];
+
+  const startIdx = firstSpeakerId ? aliveIds.indexOf(firstSpeakerId) : -1;
+  const orderedOnce =
+    startIdx >= 0
+      ? [...aliveIds.slice(startIdx), ...aliveIds.slice(0, startIdx)]
+      : aliveIds;
+
+  const queue: string[] = [];
+  for (let c = 0; c < cycles; c++) {
+    queue.push(...orderedOnce);
+  }
+  return queue;
 }
 
 export function normalizeWord(word: string): string {

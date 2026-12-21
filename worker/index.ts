@@ -1,5 +1,10 @@
+import { GameRoomDO } from './gameRoomDO';
+
+export { GameRoomDO };
+
 export interface Env {
   ASSETS: Fetcher;
+  GAME_ROOMS?: DurableObjectNamespace;
   GEMINI_API_KEY?: string;
   GEMINI_MODEL?: string;
   APP_LATEST_VERSION?: string;
@@ -429,6 +434,85 @@ ${DIFFICULTY_GUIDANCE[difficulty]}
   }
 }
 
+function generateSixDigitRoomId(): string {
+  const num = Math.floor(100000 + Math.random() * 900000);
+  return String(num);
+}
+
+export async function handleCreateRoom(
+  request: Request,
+  env: Env,
+): Promise<Response> {
+  const cors = buildCorsHeaders(request);
+  if (request.method === 'OPTIONS') {
+    return new Response(null, {
+      status: 204,
+      headers: { Allow: 'POST, OPTIONS', ...cors },
+    });
+  }
+  if (request.method !== 'POST') {
+    return jsonResponse(
+      { error: 'Method Not Allowed' },
+      405,
+      { Allow: 'POST, OPTIONS', ...cors },
+    );
+  }
+  if (!env.GAME_ROOMS) {
+    return jsonResponse(
+      { error: 'Chế độ Phòng Online chưa được bật trên máy chủ này.' },
+      503,
+      cors,
+    );
+  }
+
+  // Thử tối đa 5 mã ngẫu nhiên để tránh trùng phòng đang hoạt động
+  for (let i = 0; i < 5; i++) {
+    const candidateId = generateSixDigitRoomId();
+    const stub = env.GAME_ROOMS.get(env.GAME_ROOMS.idFromName(candidateId));
+    const checkRes = await stub.fetch('https://room.internal/exists');
+    if (checkRes.status === 404) {
+      await stub.fetch('https://room.internal/init', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ roomId: candidateId }),
+      });
+      return jsonResponse({ roomId: candidateId }, 200, cors);
+    }
+  }
+
+  const fallbackId = generateSixDigitRoomId();
+  const stub = env.GAME_ROOMS.get(env.GAME_ROOMS.idFromName(fallbackId));
+  await stub.fetch('https://room.internal/init', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ roomId: fallbackId }),
+  });
+  return jsonResponse({ roomId: fallbackId }, 200, cors);
+}
+
+export async function handleRoomWebSocket(
+  request: Request,
+  env: Env,
+  roomId: string,
+): Promise<Response> {
+  const cors = buildCorsHeaders(request);
+  if (!/^\d{6}$/.test(roomId)) {
+    return jsonResponse({ error: 'Mã phòng gồm đúng 6 chữ số.' }, 400, cors);
+  }
+  if (!env.GAME_ROOMS) {
+    return jsonResponse(
+      { error: 'Máy chủ chưa cấu hình Durable Objects cho phòng chơi.' },
+      503,
+      cors,
+    );
+  }
+
+  const stub = env.GAME_ROOMS.get(env.GAME_ROOMS.idFromName(roomId));
+  const targetUrl = new URL(request.url);
+  targetUrl.searchParams.set('roomId', roomId);
+  return stub.fetch(new Request(targetUrl.toString(), request));
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -437,6 +521,13 @@ export default {
     }
     if (url.pathname === '/api/generate-pair') {
       return handleGeneratePair(request, env);
+    }
+    if (url.pathname === '/api/rooms/create') {
+      return handleCreateRoom(request, env);
+    }
+    const roomMatch = /^\/api\/rooms\/(\d{6})\/ws$/.exec(url.pathname);
+    if (roomMatch) {
+      return handleRoomWebSocket(request, env, roomMatch[1]);
     }
     return env.ASSETS.fetch(request);
   },
