@@ -25,9 +25,9 @@
   ],
   "vars": {
     "GEMINI_MODEL": "gemini-3.5-flash-lite",
-    "APP_LATEST_VERSION": "2.2.0",
-    "APP_VERSION_CODE": "4",
-    "APP_CHANGELOG": "Bổ sung 400 cặp từ mới (520 cặp), 8 bản nhạc sảnh phát ngẫu nhiên, khóa từ đã chơi vĩnh viễn và giao diện 1 máy truyền thống.",
+    "APP_LATEST_VERSION": "2.3.0",
+    "APP_VERSION_CODE": "5",
+    "APP_CHANGELOG": "Tích hợp sẵn máy chủ Phòng Online đám mây 24/7 (Cloudflare Workers) chơi mọi nơi không cần bật máy tính.",
     "APK_DOWNLOAD_URL": "https://github.com/hvpvuphong-cmd/ma-soi-tu-khoa/releases/latest/download/MaSoiTuKhoa-latest.apk"
   }
 }

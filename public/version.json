@@ -1,7 +1,7 @@
 {
-  "version": "2.2.0",
-  "versionCode": 4,
-  "releasedAt": "2026-12-21",
-  "changelog": "Bổ sung 400 cặp từ mới (520 cặp), 8 bản nhạc sảnh phát ngẫu nhiên, khóa từ đã chơi vĩnh viễn và giao diện 1 máy truyền thống.",
+  "version": "2.3.0",
+  "versionCode": 5,
+  "releasedAt": "2026-12-26",
+  "changelog": "Tích hợp sẵn máy chủ Phòng Online đám mây 24/7 (Cloudflare Workers) chơi mọi nơi không cần bật máy tính.",
   "apkDownloadUrl": "https://github.com/hvpvuphong-cmd/ma-soi-tu-khoa/releases/latest/download/MaSoiTuKhoa-latest.apk"
 }

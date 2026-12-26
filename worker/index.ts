@@ -159,9 +159,22 @@ const ALLOWED_APP_ORIGINS = new Set([
   'capacitor://localhost',
 ]);
 
+function isAllowedCorsOrigin(origin: string): boolean {
+  if (!origin) return false;
+  if (ALLOWED_APP_ORIGINS.has(origin)) return true;
+  return (
+    origin.startsWith('https://') ||
+    origin.startsWith('http://localhost:') ||
+    origin.startsWith('http://127.0.0.1:') ||
+    origin.startsWith('http://192.168.') ||
+    origin.startsWith('http://10.') ||
+    origin.startsWith('http://172.')
+  );
+}
+
 function buildCorsHeaders(request: Request): Record<string, string> {
   const origin = request.headers.get('Origin') ?? '';
-  if (ALLOWED_APP_ORIGINS.has(origin)) {
+  if (isAllowedCorsOrigin(origin)) {
     return {
       'Access-Control-Allow-Origin': origin,
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',

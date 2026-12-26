@@ -17,7 +17,7 @@ import {
   type Phase,
   type Role,
 } from '../core/types';
-import { isCapacitorNativeAndroid } from '../services/apiOrigin';
+import { DEFAULT_CLOUD_SERVER_ORIGIN } from '../services/apiOrigin';
 import {
   getSavedOnlineNickname,
   getSavedServerOrigin,
@@ -66,16 +66,19 @@ export function OnlineRoomScreen({
   const [serverUrl, setServerUrl] = useState<string>(() =>
     getSavedServerOrigin(),
   );
-  const [showServerBox, setShowServerBox] = useState<boolean>(() =>
-    Boolean(isCapacitorNativeAndroid() && !getSavedServerOrigin()),
-  );
+  const [showServerBox, setShowServerBox] = useState<boolean>(false);
   const [selectedVoteId, setSelectedVoteId] = useState<string | null>(null);
   const [submittedVoteId, setSubmittedVoteId] = useState<string | null>(null);
   const [localSawWord, setLocalSawWord] = useState(false);
   const [confirmLeave, setConfirmLeave] = useState(false);
 
   useEffect(() => {
-    return onlineRoomController.subscribe(setClient);
+    return onlineRoomController.subscribe((nextState) => {
+      setClient(nextState);
+      if (nextState.error?.includes('Cài đặt địa chỉ máy chủ Online')) {
+        setShowServerBox(true);
+      }
+    });
   }, []);
 
   const snap = client.snapshot;
@@ -254,7 +257,7 @@ export function OnlineRoomScreen({
             onClick={() => setShowServerBox((prev) => !prev)}
             className="flex min-h-[48px] w-full items-center justify-between text-left text-xs font-bold text-slate-300"
           >
-            <span>Cài đặt địa chỉ máy chủ Online (tùy chọn cho APK)</span>
+            <span>Máy chủ đám mây: Đã kết nối tự động (nâng cao)</span>
             <span>{showServerBox ? '▲' : '▼'}</span>
           </button>
           {showServerBox && (
@@ -266,13 +269,13 @@ export function OnlineRoomScreen({
                   setServerUrl(e.target.value);
                   saveCustomServerOrigin(e.target.value);
                 }}
-                placeholder="VD: https://ma-soi-tu-khoa.tenban.workers.dev"
+                placeholder={`Mặc định: ${DEFAULT_CLOUD_SERVER_ORIGIN}`}
                 className="min-h-[48px] w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 text-base text-slate-100 placeholder:text-sm placeholder:text-slate-400 focus:border-amber-400 focus:outline-none"
               />
               <p className="text-[11px] leading-relaxed text-slate-400">
-                Trên trình duyệt Web, để trống để tự dùng máy chủ hiện tại. Trên
-                bản APK Android, dán link `https://...workers.dev` để kết nối
-                bạn bè từ xa.
+                Để trống để tự động kết nối máy chủ đám mây 24/7 (
+                {DEFAULT_CLOUD_SERVER_ORIGIN}). Chỉ cần điền khi muốn đổi sang
+                máy chủ riêng khác.
               </p>
             </div>
           )}

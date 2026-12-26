@@ -9,7 +9,11 @@ import {
   loadPermanentUsedPairs,
   recordPermanentUsedPair,
 } from '../core/usedPairsStorage';
-import { getConfiguredApiBaseUrl } from './apiOrigin';
+import {
+  DEFAULT_CLOUD_SERVER_ORIGIN,
+  getConfiguredApiBaseUrl,
+  isCapacitorNativeAndroid,
+} from './apiOrigin';
 import { soundEngine } from './soundService';
 
 const CLIENT_TOKEN_KEY = 'masoi_online_token_v1';
@@ -93,13 +97,31 @@ export function saveOnlineNickname(name: string): void {
   }
 }
 
+function normalizeServerOriginInput(raw: string): string {
+  const trimmed = raw.trim().replace(/\/+$/, '');
+  if (!trimmed) return '';
+  if (trimmed.startsWith('https://') || trimmed.startsWith('http://')) {
+    return trimmed;
+  }
+  if (
+    trimmed.startsWith('127.0.0.1') ||
+    trimmed.startsWith('localhost') ||
+    trimmed.startsWith('192.168.') ||
+    trimmed.startsWith('10.') ||
+    /^\d+\.\d+\.\d+\.\d+(:\d+)?$/.test(trimmed)
+  ) {
+    return `http://${trimmed}`;
+  }
+  return `https://${trimmed}`;
+}
+
 export function getSavedServerOrigin(): string {
   const envBase = getConfiguredApiBaseUrl();
-  if (envBase) return envBase;
+  if (envBase) return normalizeServerOriginInput(envBase);
   try {
-    return (window.localStorage.getItem(CUSTOM_SERVER_KEY) ?? '')
-      .trim()
-      .replace(/\/+$/, '');
+    return normalizeServerOriginInput(
+      window.localStorage.getItem(CUSTOM_SERVER_KEY) ?? '',
+    );
   } catch {
     return '';
   }
@@ -107,10 +129,12 @@ export function getSavedServerOrigin(): string {
 
 export function saveCustomServerOrigin(originUrl: string): void {
   try {
-    window.localStorage.setItem(
-      CUSTOM_SERVER_KEY,
-      originUrl.trim().replace(/\/+$/, ''),
-    );
+    const normalized = normalizeServerOriginInput(originUrl);
+    if (!normalized) {
+      window.localStorage.removeItem(CUSTOM_SERVER_KEY);
+    } else {
+      window.localStorage.setItem(CUSTOM_SERVER_KEY, normalized);
+    }
   } catch {
     // Bỏ qua
   }
@@ -119,11 +143,11 @@ export function saveCustomServerOrigin(originUrl: string): void {
 function resolveHttpBase(): string {
   const configured = getSavedServerOrigin();
   if (configured) return configured;
+  if (isCapacitorNativeAndroid()) return DEFAULT_CLOUD_SERVER_ORIGIN;
   return window.location.origin;
 }
 
-function resolveWsBase(): string {
-  const httpBase = resolveHttpBase();
+function toWsOrigin(httpBase: string): string {
   if (httpBase.startsWith('https://')) {
     return `wss://${httpBase.slice('https://'.length)}`;
   }
@@ -141,6 +165,7 @@ export class OnlineRoomController {
   private intentionalClose = false;
   private activeRoomId = '';
   private activeNickname = '';
+  private activeServerOverride = '';
 
   private localStream: MediaStream | null = null;
   private localMeterCleanup: (() => void) | null = null;
@@ -192,10 +217,21 @@ export class OnlineRoomController {
       return false;
     }
     saveOnlineNickname(trimmedName);
+
+    let targetBase = resolveHttpBase();
+    if (!targetBase) {
+      this.patchState({
+        status: 'disconnected',
+        error:
+          'Bản APK chưa có địa chỉ máy chủ Online. Hãy mở mục "Cài đặt địa chỉ máy chủ Online" bên dưới và nhập link Cloudflare Worker (https://...workers.dev) hoặc IP Wi-Fi máy chủ (VD: http://192.168.1.155:8788).',
+      });
+      return false;
+    }
+
     this.patchState({ status: 'connecting', error: null });
 
-    try {
-      const res = await fetch(`${resolveHttpBase()}/api/rooms/create`, {
+    const tryCreateAt = async (base: string) => {
+      const res = await fetch(`${base}/api/rooms/create`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
       });
@@ -203,22 +239,44 @@ export class OnlineRoomController {
         roomId?: string;
         error?: string;
       };
+      return { res, data };
+    };
+
+    try {
+      let attempt: {
+        res: Response;
+        data: { roomId?: string; error?: string };
+      };
+      try {
+        attempt = await tryCreateAt(targetBase);
+      } catch (err) {
+        // Nếu địa chỉ tùy chỉnh hoặc máy chủ cục bộ 127.0.0.1 đang tắt -> tự chuyển mượt sang đám mây Cloudflare!
+        if (targetBase !== DEFAULT_CLOUD_SERVER_ORIGIN) {
+          targetBase = DEFAULT_CLOUD_SERVER_ORIGIN;
+          attempt = await tryCreateAt(targetBase);
+        } else {
+          throw err;
+        }
+      }
+
+      const { res, data } = attempt;
       if (!res.ok || !data.roomId) {
         this.patchState({
           status: 'disconnected',
           error:
             data.error ??
-            'Không thể tạo phòng Online. Hãy kiểm tra kết nối tới máy chủ Cloudflare Worker.',
+            `Máy chủ trả lỗi (HTTP ${res.status}). Hãy kiểm tra kết nối mạng.`,
         });
         return false;
       }
-      this.connectToRoom(data.roomId, trimmedName, true);
+      this.activeServerOverride = targetBase;
+      this.connectToRoom(data.roomId, trimmedName, true, targetBase);
       return true;
     } catch {
       this.patchState({
         status: 'disconnected',
         error:
-          'Không kết nối được máy chủ Phòng Online. Nếu dùng bản APK, hãy điền link máy chủ Cloudflare Worker của bạn.',
+          'Không kết nối được máy chủ Phòng Online đám mây. Vui lòng kiểm tra kết nối mạng Internet (Wi-Fi / 4G) của thiết bị!',
       });
       return false;
     }
@@ -228,6 +286,7 @@ export class OnlineRoomController {
     rawRoomId: string,
     nickname: string,
     isCreate = false,
+    preferredHttpBase?: string,
   ): void {
     const roomId = rawRoomId.replace(/\D/g, '').slice(0, 6);
     const trimmedName = nickname.trim();
@@ -239,12 +298,22 @@ export class OnlineRoomController {
       this.patchState({ error: 'Vui lòng nhập tên hiển thị của bạn.' });
       return;
     }
+    const chosenHttpBase =
+      preferredHttpBase || this.activeServerOverride || resolveHttpBase();
+    if (!chosenHttpBase) {
+      this.patchState({
+        status: 'disconnected',
+        error: 'Chưa xác định được địa chỉ máy chủ Phòng Online.',
+      });
+      return;
+    }
 
     saveOnlineNickname(trimmedName);
     this.cleanupSocketOnly();
     this.intentionalClose = false;
     this.activeRoomId = roomId;
     this.activeNickname = trimmedName;
+    this.activeServerOverride = chosenHttpBase;
 
     this.patchState({
       status: this.state.snapshot ? 'reconnecting' : 'connecting',
@@ -257,7 +326,7 @@ export class OnlineRoomController {
       name: trimmedName,
       create: isCreate ? '1' : '0',
     });
-    const wsUrl = `${resolveWsBase()}/api/rooms/${roomId}/ws?${qs.toString()}`;
+    const wsUrl = `${toWsOrigin(chosenHttpBase)}/api/rooms/${roomId}/ws?${qs.toString()}`;
 
     let socket: WebSocket;
     try {
@@ -272,8 +341,10 @@ export class OnlineRoomController {
 
     this.ws = socket;
 
+    let openedOnce = false;
     socket.addEventListener('open', () => {
       if (this.ws !== socket) return;
+      openedOnce = true;
       this.patchState({ status: 'connected', error: null });
       this.startHeartbeat();
       const permanentUsed = loadPermanentUsedPairs();
@@ -300,6 +371,23 @@ export class OnlineRoomController {
       this.stopHeartbeat();
       this.ws = null;
 
+      // Nếu đang mở trên localhost mà cổng cục bộ tắt khi bấm "Vào phòng" -> tự chuyển sang đám mây Cloudflare ngay!
+      if (
+        !openedOnce &&
+        !this.intentionalClose &&
+        chosenHttpBase !== DEFAULT_CLOUD_SERVER_ORIGIN &&
+        this.activeRoomId
+      ) {
+        this.activeServerOverride = DEFAULT_CLOUD_SERVER_ORIGIN;
+        this.connectToRoom(
+          this.activeRoomId,
+          this.activeNickname,
+          false,
+          DEFAULT_CLOUD_SERVER_ORIGIN,
+        );
+        return;
+      }
+
       if (this.intentionalClose || ev.code === 4404 || ev.code === 4403 || ev.code === 4401) {
         this.teardownAllVoice();
         this.patchState({
@@ -323,6 +411,7 @@ export class OnlineRoomController {
   public leaveRoom(): void {
     this.intentionalClose = true;
     this.activeRoomId = '';
+    this.activeServerOverride = '';
     this.cleanupSocketOnly();
     this.teardownAllVoice();
     this.patchState({

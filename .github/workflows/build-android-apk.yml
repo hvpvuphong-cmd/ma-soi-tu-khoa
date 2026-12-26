@@ -59,7 +59,7 @@ jobs:
 
       - name: Đóng gói giao diện Web và đồng bộ sang dự án Android
         env:
-          VITE_API_BASE_URL: ${{ inputs.api_base_url || vars.VITE_API_BASE_URL || '' }}
+          VITE_API_BASE_URL: ${{ inputs.api_base_url || vars.VITE_API_BASE_URL || 'https://ma-soi-tu-khoa.hvpvuphong.workers.dev' }}
         run: |
           npm run build
           npx cap sync android

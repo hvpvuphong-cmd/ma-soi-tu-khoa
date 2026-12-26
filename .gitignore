@@ -13,3 +13,6 @@ android/local.properties
 *.apk
 *.aab
 *.docx
+
+# Ma API Cloudflare (bi mat, khong day len GitHub)
+cloudflare-token.txt
