@@ -204,12 +204,13 @@ class CinematicSoundEngine {
   private targetBgmVolume(): number {
     if (!this.enabled || this.scene === 'silent') return 0;
     if (this.scene === 'reveal') {
-      return this.voiceDucked ? 0.24 : 0.36;
+      return this.voiceDucked ? 0.22 : 0.36;
     }
     if (this.scene === 'voting') {
-      return this.voiceDucked ? 0.17 : 0.28;
+      return this.voiceDucked ? 0.14 : 0.28;
     }
-    return this.voiceDucked ? 0.12 : 0.24;
+    // Hạ nhạc nền sảnh xuống êm dịu khi phòng đang bật đàm thoại Mic để nghe rõ giọng bạn bè
+    return this.voiceDucked ? 0.06 : 0.24;
   }
 
   private syncVolume(): void {

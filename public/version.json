@@ -1,7 +1,7 @@
 {
-  "version": "2.3.0",
-  "versionCode": 5,
-  "releasedAt": "2026-12-26",
-  "changelog": "Tích hợp sẵn máy chủ Phòng Online đám mây 24/7 (Cloudflare Workers) chơi mọi nơi không cần bật máy tính.",
+  "version": "2.4.0",
+  "versionCode": 6,
+  "releasedAt": "2026-12-27",
+  "changelog": "Khắc phục triệt để lỗi nghe tiếng Mic hai chiều trong Sảnh chờ trên bản APK và mọi mạng 4G/Wi-Fi.",
   "apkDownloadUrl": "https://github.com/hvpvuphong-cmd/ma-soi-tu-khoa/releases/latest/download/MaSoiTuKhoa-latest.apk"
 }

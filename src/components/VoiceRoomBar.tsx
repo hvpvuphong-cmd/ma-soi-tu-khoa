@@ -85,7 +85,7 @@ export function VoiceRoomBar({
               onClick={onJoinVoice}
               className="flex min-h-[48px] animate-pulse items-center gap-1.5 rounded-xl bg-emerald-400 px-3.5 text-xs font-extrabold text-slate-950 shadow-sm transition-colors hover:bg-emerald-300"
             >
-              <span>🎙️ Kết nối Mic</span>
+              <span>🎙️ Bật Mic nói chuyện</span>
             </button>
           ) : micLocked ? (
             <div
@@ -118,13 +118,21 @@ export function VoiceRoomBar({
             className={`flex min-h-[48px] min-w-[48px] items-center justify-center rounded-xl border px-2.5 text-xs font-bold ${
               speakerMuted
                 ? 'border-rose-500/40 bg-rose-500/15 text-rose-200'
-                : 'border-slate-700 bg-slate-800 text-slate-200'
+                : 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
             }`}
           >
-            {speakerMuted ? 'Tắt loa' : 'Loa'}
+            {speakerMuted ? '🔇 Tắt loa' : '🔊 Loa BẬT'}
           </button>
         </div>
       </div>
+
+      {snapshot.phase === 'LOBBY' && !micPermissionError && (
+        <p className="text-[11px] font-medium text-slate-300">
+          {voiceJoined && localMicEffective
+            ? '🟢 Mic & Loa sảnh đang bật — cả nhóm có thể trò chuyện trực tiếp trước khi vào ván!'
+            : '🔊 Loa sảnh đang bật để nghe bạn bè — chạm "Bật Mic" để nói chuyện cùng cả phòng.'}
+        </p>
+      )}
 
       {micPermissionError && (
         <p className="rounded-xl border border-rose-500/40 bg-rose-500/15 px-3 py-2 text-xs font-medium text-rose-200">

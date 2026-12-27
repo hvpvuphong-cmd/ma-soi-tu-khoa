@@ -714,6 +714,54 @@ export class GameRoomDO {
         return;
       }
 
+      case 'VOICE_AUDIO_CHUNK': {
+        // Kiểm soát quyền mở Mic tại máy chủ (tại LOBBY / RESULT / VOTING người sống / DISCUSSING đúng lượt đều = 'NONE')
+        if (this.getMicLockReason(sender) !== 'NONE') return;
+        if (
+          typeof msg.data !== 'string' ||
+          msg.data.length === 0 ||
+          msg.data.length > 16_384
+        ) {
+          return;
+        }
+        if (!sender.micEnabled) {
+          sender.micEnabled = true;
+          this.broadcastSnapshots();
+        }
+
+        const sampleRate =
+          typeof msg.sampleRate === 'number' &&
+          msg.sampleRate >= 8000 &&
+          msg.sampleRate <= 24000
+            ? msg.sampleRate
+            : 12000;
+        const seq = typeof msg.seq === 'number' ? msg.seq : 0;
+        const targetSet =
+          Array.isArray(msg.targetIds) && msg.targetIds.length > 0
+            ? new Set(msg.targetIds)
+            : null;
+
+        const outbound: ServerToClientMessage = {
+          type: 'VOICE_AUDIO_CHUNK',
+          fromPlayerId: sender.id,
+          seq,
+          sampleRate,
+          data: msg.data,
+        };
+        const serialized = JSON.stringify(outbound);
+
+        for (const p of this.players) {
+          if (!p.socket || p.id === sender.id) continue;
+          if (targetSet && !targetSet.has(p.id)) continue;
+          try {
+            p.socket.send(serialized);
+          } catch {
+            // Socket đã đóng
+          }
+        }
+        return;
+      }
+
       case 'SET_MIC_STATUS': {
         const lockReason = this.getMicLockReason(sender);
         sender.micEnabled = lockReason === 'NONE' ? Boolean(msg.enabled) : false;

@@ -25,9 +25,9 @@
   ],
   "vars": {
     "GEMINI_MODEL": "gemini-3.5-flash-lite",
-    "APP_LATEST_VERSION": "2.3.0",
-    "APP_VERSION_CODE": "5",
-    "APP_CHANGELOG": "Tích hợp sẵn máy chủ Phòng Online đám mây 24/7 (Cloudflare Workers) chơi mọi nơi không cần bật máy tính.",
+    "APP_LATEST_VERSION": "2.4.0",
+    "APP_VERSION_CODE": "6",
+    "APP_CHANGELOG": "Khắc phục triệt để lỗi nghe tiếng Mic hai chiều trong Sảnh chờ trên bản APK và mọi mạng 4G/Wi-Fi.",
     "APK_DOWNLOAD_URL": "https://github.com/hvpvuphong-cmd/ma-soi-tu-khoa/releases/latest/download/MaSoiTuKhoa-latest.apk"
   }
 }

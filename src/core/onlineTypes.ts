@@ -83,6 +83,13 @@ export type ServerToClientMessage =
       fromPlayerId: string;
       payload: WebRtcSignalPayload;
     }
+  | {
+      type: 'VOICE_AUDIO_CHUNK';
+      fromPlayerId: string;
+      seq: number;
+      sampleRate: number;
+      data: string;
+    }
   | { type: 'PONG' };
 
 export type WebRtcSignalPayload =
@@ -113,4 +120,11 @@ export type ClientToServerMessage =
       type: 'WEBRTC_SIGNAL';
       toPlayerId: string;
       payload: WebRtcSignalPayload;
+    }
+  | {
+      type: 'VOICE_AUDIO_CHUNK';
+      seq: number;
+      sampleRate: number;
+      data: string;
+      targetIds?: string[];
     };

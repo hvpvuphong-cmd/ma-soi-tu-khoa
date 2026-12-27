@@ -10,6 +10,14 @@ import {
   recordPermanentUsedPair,
 } from '../core/usedPairsStorage';
 import {
+  computeRmsEnergy,
+  decodeMuLawBase64,
+  downsampleFloat32,
+  encodeMuLawBase64,
+  VOICE_RELAY_FRAME_SAMPLES,
+  VOICE_RELAY_SAMPLE_RATE,
+} from '../core/voiceCodec';
+import {
   DEFAULT_CLOUD_SERVER_ORIGIN,
   getConfiguredApiBaseUrl,
   isCapacitorNativeAndroid,
@@ -19,11 +27,20 @@ import { soundEngine } from './soundService';
 const CLIENT_TOKEN_KEY = 'masoi_online_token_v1';
 const PLAYER_NAME_KEY = 'masoi_online_name_v1';
 const CUSTOM_SERVER_KEY = 'masoi_online_server_v1';
+const VOICE_SINK_CONTAINER_ID = 'masoi-voice-sink';
 
-const RTC_ICE_SERVERS: RTCIceServer[] = [
-  { urls: 'stun:stun.cloudflare.com:3478' },
-  { urls: 'stun:stun.l.google.com:19302' },
-];
+const RTC_CONFIG: RTCConfiguration = {
+  iceServers: [
+    { urls: 'stun:stun.cloudflare.com:3478' },
+    { urls: 'stun:stun.l.google.com:19302' },
+    { urls: 'stun:stun1.l.google.com:19302' },
+  ],
+  iceCandidatePoolSize: 4,
+};
+
+// Ngưỡng phát hiện tiếng nói (VAD) & số gói giữ đuôi âm (hangover ~400ms để không cụt âm cuối tiếng Việt)
+const RELAY_VAD_RMS_THRESHOLD = 0.0085;
+const RELAY_VAD_HANGOVER_FRAMES = 4;
 
 export type ConnectionStatus =
   | 'disconnected'
@@ -55,8 +72,16 @@ type Listener = (state: OnlineClientState) => void;
 interface PeerSession {
   pc: RTCPeerConnection;
   audioEl: HTMLAudioElement;
+  remoteStream: MediaStream;
   pendingIce: RTCIceCandidateInit[];
   analyserCleanup: (() => void) | null;
+  makingOffer: boolean;
+  ignoreOffer: boolean;
+  isSettingRemoteAnswerPending: boolean;
+  negotiationQueued: boolean;
+  hasRemoteTrack: boolean;
+  lastRealRtcAudioMs: number;
+  relayPlayingUntilMs: number;
 }
 
 function getOrCreateClientToken(): string {
@@ -158,6 +183,24 @@ function toWsOrigin(httpBase: string): string {
   return `${proto}//${window.location.host}`;
 }
 
+function getOrCreateDomVoiceSink(): HTMLElement | null {
+  if (typeof document === 'undefined' || !document.body) return null;
+  let sink = document.getElementById(VOICE_SINK_CONTAINER_ID);
+  if (!sink) {
+    sink = document.createElement('div');
+    sink.id = VOICE_SINK_CONTAINER_ID;
+    sink.setAttribute('aria-hidden', 'true');
+    sink.style.position = 'fixed';
+    sink.style.width = '0';
+    sink.style.height = '0';
+    sink.style.overflow = 'hidden';
+    sink.style.pointerEvents = 'none';
+    sink.style.opacity = '0';
+    document.body.appendChild(sink);
+  }
+  return sink;
+}
+
 export class OnlineRoomController {
   private ws: WebSocket | null = null;
   private pingTimer: number | null = null;
@@ -166,11 +209,22 @@ export class OnlineRoomController {
   private activeRoomId = '';
   private activeNickname = '';
   private activeServerOverride = '';
+  private autoVoicePromptedRoomId = '';
 
   private localStream: MediaStream | null = null;
   private localMeterCleanup: (() => void) | null = null;
+  private relayCaptureCleanup: (() => void) | null = null;
+  private relaySeq = 0;
+
   private peers = new Map<string, PeerSession>();
-  private meterCtx: AudioContext | null = null;
+  private voiceAudioCtx: AudioContext | null = null;
+  private voiceCompressor: DynamicsCompressorNode | null = null;
+  private audioUnlockPrimed = false;
+  private globalUnlockBound = false;
+
+  // Bộ đệm chống giật (jitter buffer) cho luồng thoại chuyển tiếp từng người chơi
+  private relayNextPlayTime = new Map<string, number>();
+  private relaySpeakingTimers = new Map<string, number>();
 
   private state: OnlineClientState = {
     status: 'disconnected',
@@ -187,6 +241,72 @@ export class OnlineRoomController {
   };
 
   private listeners = new Set<Listener>();
+
+  constructor() {
+    this.bindGlobalAudioUnlock();
+  }
+
+  private bindGlobalAudioUnlock(): void {
+    if (this.globalUnlockBound || typeof window === 'undefined') return;
+    this.globalUnlockBound = true;
+
+    const handleGesture = () => {
+      this.unlockAudioPlayback();
+    };
+    window.addEventListener('pointerdown', handleGesture, { passive: true });
+    window.addEventListener('touchstart', handleGesture, { passive: true });
+    window.addEventListener('keydown', handleGesture, { passive: true });
+  }
+
+  private ensureVoiceAudioContext(): AudioContext | null {
+    if (typeof window === 'undefined') return null;
+    if (!this.voiceAudioCtx) {
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext?: typeof AudioContext })
+          .webkitAudioContext;
+      if (!AudioCtx) return null;
+      this.voiceAudioCtx = new AudioCtx();
+      this.voiceCompressor = this.voiceAudioCtx.createDynamicsCompressor();
+      this.voiceCompressor.threshold.value = -16;
+      this.voiceCompressor.knee.value = 16;
+      this.voiceCompressor.ratio.value = 3.5;
+      this.voiceCompressor.attack.value = 0.003;
+      this.voiceCompressor.release.value = 0.15;
+      this.voiceCompressor.connect(this.voiceAudioCtx.destination);
+    }
+    return this.voiceAudioCtx;
+  }
+
+  /**
+   * Mở khóa đầu ra loa cho cả WebAudio lẫn mọi thẻ <audio> WebRTC trên Android APK / iOS Safari.
+   */
+  public unlockAudioPlayback(): void {
+    const ctx = this.ensureVoiceAudioContext();
+    if (ctx) {
+      if (ctx.state === 'suspended') {
+        void ctx.resume().catch(() => {});
+      }
+      if (!this.audioUnlockPrimed && ctx.state === 'running') {
+        try {
+          const silent = ctx.createBuffer(1, 1, 22050);
+          const src = ctx.createBufferSource();
+          src.buffer = silent;
+          src.connect(ctx.destination);
+          src.start(0);
+          this.audioUnlockPrimed = true;
+        } catch {
+          // Bỏ qua
+        }
+      }
+    }
+
+    for (const [, session] of this.peers) {
+      if (session.hasRemoteTrack && session.audioEl.paused) {
+        void session.audioEl.play().catch(() => {});
+      }
+    }
+  }
 
   public getState(): OnlineClientState {
     return this.state;
@@ -216,14 +336,14 @@ export class OnlineRoomController {
       this.patchState({ error: 'Vui lòng nhập tên hiển thị của bạn.' });
       return false;
     }
+    this.unlockAudioPlayback();
     saveOnlineNickname(trimmedName);
 
     let targetBase = resolveHttpBase();
     if (!targetBase) {
       this.patchState({
         status: 'disconnected',
-        error:
-          'Bản APK chưa có địa chỉ máy chủ Online. Hãy mở mục "Cài đặt địa chỉ máy chủ Online" bên dưới và nhập link Cloudflare Worker (https://...workers.dev) hoặc IP Wi-Fi máy chủ (VD: http://192.168.1.155:8788).',
+        error: 'Chưa xác định được địa chỉ máy chủ Phòng Online.',
       });
       return false;
     }
@@ -250,7 +370,6 @@ export class OnlineRoomController {
       try {
         attempt = await tryCreateAt(targetBase);
       } catch (err) {
-        // Nếu địa chỉ tùy chỉnh hoặc máy chủ cục bộ 127.0.0.1 đang tắt -> tự chuyển mượt sang đám mây Cloudflare!
         if (targetBase !== DEFAULT_CLOUD_SERVER_ORIGIN) {
           targetBase = DEFAULT_CLOUD_SERVER_ORIGIN;
           attempt = await tryCreateAt(targetBase);
@@ -298,6 +417,8 @@ export class OnlineRoomController {
       this.patchState({ error: 'Vui lòng nhập tên hiển thị của bạn.' });
       return;
     }
+    this.unlockAudioPlayback();
+
     const chosenHttpBase =
       preferredHttpBase || this.activeServerOverride || resolveHttpBase();
     if (!chosenHttpBase) {
@@ -371,7 +492,6 @@ export class OnlineRoomController {
       this.stopHeartbeat();
       this.ws = null;
 
-      // Nếu đang mở trên localhost mà cổng cục bộ tắt khi bấm "Vào phòng" -> tự chuyển sang đám mây Cloudflare ngay!
       if (
         !openedOnce &&
         !this.intentionalClose &&
@@ -388,7 +508,12 @@ export class OnlineRoomController {
         return;
       }
 
-      if (this.intentionalClose || ev.code === 4404 || ev.code === 4403 || ev.code === 4401) {
+      if (
+        this.intentionalClose ||
+        ev.code === 4404 ||
+        ev.code === 4403 ||
+        ev.code === 4401
+      ) {
         this.teardownAllVoice();
         this.patchState({
           status: 'disconnected',
@@ -398,7 +523,6 @@ export class OnlineRoomController {
         return;
       }
 
-      // Tự động kết nối lại khi mạng chập chờn
       this.patchState({ status: 'reconnecting' });
       this.reconnectTimer = window.setTimeout(() => {
         if (!this.intentionalClose && this.activeRoomId) {
@@ -412,6 +536,7 @@ export class OnlineRoomController {
     this.intentionalClose = true;
     this.activeRoomId = '';
     this.activeServerOverride = '';
+    this.autoVoicePromptedRoomId = '';
     this.cleanupSocketOnly();
     this.teardownAllVoice();
     this.patchState({
@@ -442,7 +567,12 @@ export class OnlineRoomController {
         const nextMe =
           nextSnap.players.find((p) => p.id === nextSnap.myPlayerId) ?? null;
 
-        // Khóa vĩnh viễn cặp từ vừa chơi xong trên thiết bị ngay khi ván Online kết thúc (RESULT)
+        // Hạ nhỏ nhạc nền sảnh ngay khi có bất kỳ ai trong phòng đang bật Mic để nghe rõ giọng nhau
+        const anyoneHasMicOn = nextSnap.players.some(
+          (p) => p.connected && p.micEnabled && !p.micLocked,
+        );
+        soundEngine.setVoiceDucking(this.state.voiceJoined || anyoneHasMicOn);
+
         if (nextSnap.phase === 'RESULT' && nextSnap.revealedPair) {
           const updatedUsed = recordPermanentUsedPair(
             nextSnap.revealedPair.wordA,
@@ -453,7 +583,6 @@ export class OnlineRoomController {
           }
         }
 
-        // Hiệu ứng âm thanh theo đúng sự kiện chuyển pha
         if (!prevElim && nextSnap.recentElimination) {
           soundEngine.playSfx('role_boom');
         } else if (prevPhase !== 'RESULT' && nextSnap.phase === 'RESULT') {
@@ -471,10 +600,6 @@ export class OnlineRoomController {
           soundEngine.playSfx('tie');
         }
 
-        // Tự động bật Mic khi:
-        // 1. Tới đúng lượt nói của mình ở pha DISCUSSING
-        // 2. Bước vào Phòng Bình Chọn (VOTING) mà mình còn sống -> Tất cả Mic người chơi còn sống đều bật!
-        // 3. Kết thúc ván sang RESULT
         let nextMicWanted = this.state.localMicWanted;
         if (
           (nextSnap.phase === 'DISCUSSING' &&
@@ -492,8 +617,19 @@ export class OnlineRoomController {
           snapshot: nextSnap,
           localMicWanted: nextMicWanted,
         });
+
         this.reconcileVoicePeersWithSnapshot(nextSnap);
         this.syncLocalMicTrackAndBroadcast(nextSnap);
+
+        // Ngay lần đầu bước vào Sảnh chờ (LOBBY), tự động kích hoạt kết nối Mic để cả nhóm nói chuyện ngay!
+        if (
+          nextSnap.phase === 'LOBBY' &&
+          !this.state.voiceJoined &&
+          this.autoVoicePromptedRoomId !== nextSnap.roomId
+        ) {
+          this.autoVoicePromptedRoomId = nextSnap.roomId;
+          void this.joinVoiceChat();
+        }
         return;
       }
 
@@ -512,15 +648,25 @@ export class OnlineRoomController {
         return;
       }
 
+      case 'VOICE_AUDIO_CHUNK': {
+        this.handleIncomingVoiceRelayChunk(
+          msg.fromPlayerId,
+          msg.sampleRate,
+          msg.data,
+        );
+        return;
+      }
+
       case 'PONG': {
         return;
       }
     }
   }
 
-  // ==================== ĐÀM THOẠI MIC WEBRTC & TỰ KHÓA MIC KHI BỊ LOẠI ====================
+  // ==================== ĐÀM THOẠI HAI CHIỀU: WEBRTC PERFECT NEGOTIATION + RELAY XUYÊN MẠNG 4G ====================
 
   public async joinVoiceChat(): Promise<void> {
+    this.unlockAudioPlayback();
     if (this.state.voiceJoined && this.localStream) return;
     if (
       typeof navigator === 'undefined' ||
@@ -528,7 +674,7 @@ export class OnlineRoomController {
     ) {
       this.patchState({
         micPermissionError:
-          'Trình duyệt yêu cầu kết nối HTTPS (hoặc localhost) để cấp quyền Micro đàm thoại.',
+          'Trình duyệt yêu cầu kết nối HTTPS (hoặc ứng dụng APK) để cấp quyền Micro đàm thoại.',
       });
       return;
     }
@@ -539,18 +685,24 @@ export class OnlineRoomController {
           echoCancellation: true,
           noiseSuppression: true,
           autoGainControl: true,
+          channelCount: 1,
         },
         video: false,
       });
 
       this.localStream = stream;
+      this.unlockAudioPlayback();
+
+      this.localMeterCleanup?.();
       this.localMeterCleanup = this.attachSpeechMeter(stream, (speaking) => {
-        if (this.state.localSpeaking !== speaking) {
-          this.patchState({
-            localSpeaking: speaking && this.state.localMicEffective,
-          });
+        const effectiveSpeak = speaking && this.state.localMicEffective;
+        if (this.state.localSpeaking !== effectiveSpeak) {
+          this.patchState({ localSpeaking: effectiveSpeak });
         }
       });
+
+      this.relayCaptureCleanup?.();
+      this.relayCaptureCleanup = this.attachRelayVoiceCapture(stream);
 
       soundEngine.setVoiceDucking(true);
       this.patchState({
@@ -561,20 +713,18 @@ export class OnlineRoomController {
 
       this.syncLocalMicTrackAndBroadcast();
 
-      // Gắn track âm thanh vào các kết nối peer hiện có và khởi tạo kết nối mới
-      for (const [, session] of this.peers) {
-        for (const track of stream.getAudioTracks()) {
-          session.pc.addTrack(track, stream);
-        }
+      // Gắn hoặc nâng cấp track âm thanh trên tất cả các PeerConnection hiện có và thương lượng lại ngay
+      for (const [peerId, session] of this.peers) {
+        await this.attachLocalTracksToPeer(peerId, session);
       }
 
       if (this.state.snapshot) {
-        this.reconcileVoicePeersWithSnapshot(this.state.snapshot, true);
+        this.reconcileVoicePeersWithSnapshot(this.state.snapshot);
       }
     } catch {
       this.patchState({
         micPermissionError:
-          'Chưa được cấp quyền Micro. Hãy bấm cho phép Micro trên trình duyệt / cài đặt Android!',
+          'Chưa cấp quyền Micro. Hãy bấm nút "🎙️ Kết nối Mic" và chọn Cho phép (Allow) Micro để nói chuyện cùng bạn bè!',
       });
     }
   }
@@ -585,13 +735,13 @@ export class OnlineRoomController {
   }
 
   public toggleLocalMic(): void {
+    this.unlockAudioPlayback();
     if (!this.state.voiceJoined) {
       void this.joinVoiceChat();
       return;
     }
     const me = this.getMyPublicPlayer();
     if (me?.micLocked) {
-      // Đang bị khóa Mic (chưa tới lượt nói hoặc đã bị loại) -> không cho bật!
       return;
     }
     const nextWanted = !this.state.localMicWanted;
@@ -600,6 +750,7 @@ export class OnlineRoomController {
   }
 
   public toggleSpeakerMute(): void {
+    this.unlockAudioPlayback();
     const nextMuted = !this.state.speakerMuted;
     this.patchState({ speakerMuted: nextMuted });
     this.syncRemoteAudioMuting(this.state.snapshot, nextMuted);
@@ -632,7 +783,8 @@ export class OnlineRoomController {
       });
     }
 
-    if (me && me.micEnabled !== effective) {
+    // Luôn đồng bộ lên máy chủ khi trạng thái hiển thị của mình trên snapshot chưa khớp
+    if (snap && me && me.micEnabled !== effective) {
       this.send({ type: 'SET_MIC_STATUS', enabled: effective });
     }
 
@@ -644,18 +796,89 @@ export class OnlineRoomController {
     speakerMuted: boolean,
   ): void {
     if (!snap) return;
+    const now = Date.now();
     for (const p of snap.players) {
       const session = this.peers.get(p.id);
       if (!session) continue;
-      // Khóa kép: bất kỳ ai đang bị khóa Mic (chưa tới lượt nói hoặc đã bị loại) đều bị ngắt tiếng đầu thu!
       session.audioEl.muted = speakerMuted || p.micLocked;
+      // Tránh phát chồng tiếng nếu bộ phát chuyển tiếp (relay) đang phát câu nói hiện tại
+      session.audioEl.volume =
+        now < session.relayPlayingUntilMs ? 0 : 1.0;
     }
   }
 
-  private reconcileVoicePeersWithSnapshot(
-    snap: PublicRoomSnapshot,
-    forceOfferAll = false,
-  ): void {
+  /**
+   * Đánh giá bất đối xứng phục vụ RFC 8829 Perfect Negotiation (tránh xung đột Glare khi 2 máy cùng gửi Offer).
+   */
+  private isPoliteWith(peerId: string): boolean {
+    const myId = this.state.snapshot?.myPlayerId ?? '';
+    return myId.localeCompare(peerId) > 0;
+  }
+
+  private async attachLocalTracksToPeer(
+    peerId: string,
+    session: PeerSession,
+  ): Promise<void> {
+    if (!this.localStream) return;
+    const audioTrack = this.localStream.getAudioTracks()[0];
+    if (!audioTrack) return;
+
+    let attachedOrReplaced = false;
+    let needsNegotiation = false;
+
+    const transceivers =
+      typeof session.pc.getTransceivers === 'function'
+        ? session.pc.getTransceivers()
+        : [];
+    const audioTransceiver = transceivers.find(
+      (t) =>
+        t.sender.track?.kind === 'audio' ||
+        t.receiver.track?.kind === 'audio',
+    );
+
+    if (audioTransceiver) {
+      if (audioTransceiver.sender.track !== audioTrack) {
+        try {
+          await audioTransceiver.sender.replaceTrack(audioTrack);
+        } catch {
+          // Bỏ qua nếu kết nối đã đóng
+        }
+      }
+      if (audioTransceiver.direction !== 'sendrecv') {
+        try {
+          audioTransceiver.direction = 'sendrecv';
+          needsNegotiation = true;
+        } catch {
+          // Một số WebView cũ không cho gán direction trực tiếp -> fallback addTrack
+        }
+      }
+      attachedOrReplaced = true;
+    }
+
+    if (!attachedOrReplaced) {
+      const existingSender = session.pc
+        .getSenders()
+        .find((s) => s.track === audioTrack || s.track?.kind === 'audio');
+      if (existingSender) {
+        if (existingSender.track !== audioTrack) {
+          try {
+            await existingSender.replaceTrack(audioTrack);
+          } catch {
+            // Bỏ qua
+          }
+        }
+      } else {
+        session.pc.addTrack(audioTrack, this.localStream);
+        needsNegotiation = true;
+      }
+    }
+
+    if (needsNegotiation) {
+      void this.negotiatePeer(peerId, session);
+    }
+  }
+
+  private reconcileVoicePeersWithSnapshot(snap: PublicRoomSnapshot): void {
     const activeRemoteIds = new Set(
       snap.players
         .filter((p) => p.id !== snap.myPlayerId && p.connected)
@@ -669,15 +892,23 @@ export class OnlineRoomController {
       }
     }
 
-    if (!this.state.voiceJoined) return;
+    // Thiết lập kết nối hai chiều ngay cho tất cả người chơi trong phòng (kể cả để NGHE khi mình chưa bật Mic)
+    const anyoneElseHasMic = snap.players.some(
+      (p) => p.id !== snap.myPlayerId && p.connected && p.micEnabled,
+    );
+    if (!this.state.voiceJoined && !anyoneElseHasMic) {
+      return;
+    }
 
     for (const remoteId of activeRemoteIds) {
       const existed = this.peers.has(remoteId);
       const session = this.getOrCreatePeerSession(remoteId);
-      const shouldInitiate =
-        forceOfferAll || (!existed && snap.myPlayerId < remoteId);
-      if (shouldInitiate && session.pc.signalingState === 'stable') {
-        void this.createAndSendOffer(remoteId, session);
+      if (this.localStream) {
+        void this.attachLocalTracksToPeer(remoteId, session);
+      }
+      // Máy có ID nhỏ hơn chủ động khởi tạo Offer ban đầu, hoặc bất kỳ máy nào vừa gắn Mic mới
+      if (!existed && !this.isPoliteWith(remoteId)) {
+        void this.negotiatePeer(remoteId, session);
       }
     }
 
@@ -688,22 +919,55 @@ export class OnlineRoomController {
     const existing = this.peers.get(peerId);
     if (existing) return existing;
 
-    const pc = new RTCPeerConnection({ iceServers: RTC_ICE_SERVERS });
+    const pc = new RTCPeerConnection(RTC_CONFIG);
     const audioEl = document.createElement('audio');
     audioEl.autoplay = true;
     audioEl.setAttribute('playsinline', 'true');
+    audioEl.setAttribute('webkit-playsinline', 'true');
+    audioEl.volume = 1.0;
+
+    // Bắt buộc gắn thẻ <audio> vào DOM để Android WebView (APK) và iOS Safari phát tiếng ra loa ngoài
+    const sink = getOrCreateDomVoiceSink();
+    sink?.appendChild(audioEl);
+
+    const remoteStream = new MediaStream();
 
     if (this.localStream) {
       for (const track of this.localStream.getAudioTracks()) {
         pc.addTrack(track, this.localStream);
+      }
+    } else if (typeof pc.addTransceiver === 'function') {
+      try {
+        pc.addTransceiver('audio', { direction: 'recvonly' });
+      } catch {
+        // Bỏ qua nếu trình duyệt không hỗ trợ addTransceiver
       }
     }
 
     const session: PeerSession = {
       pc,
       audioEl,
+      remoteStream,
       pendingIce: [],
       analyserCleanup: null,
+      makingOffer: false,
+      ignoreOffer: false,
+      isSettingRemoteAnswerPending: false,
+      negotiationQueued: false,
+      hasRemoteTrack: false,
+      lastRealRtcAudioMs: 0,
+      relayPlayingUntilMs: 0,
+    };
+
+    pc.onnegotiationneeded = () => {
+      void this.negotiatePeer(peerId, session);
+    };
+
+    pc.onsignalingstatechange = () => {
+      if (pc.signalingState === 'stable' && session.negotiationQueued) {
+        session.negotiationQueued = false;
+        void this.negotiatePeer(peerId, session);
+      }
     };
 
     pc.onicecandidate = (ev) => {
@@ -720,23 +984,62 @@ export class OnlineRoomController {
       });
     };
 
-    pc.onconnectionstatechange = () => {
+    const handleConnChange = () => {
       const isConn =
         pc.connectionState === 'connected' ||
-        pc.iceConnectionState === 'connected';
+        pc.iceConnectionState === 'connected' ||
+        pc.iceConnectionState === 'completed';
       this.updatePeerVoiceState(peerId, { connected: isConn });
+
+      if (pc.iceConnectionState === 'failed' && !this.isPoliteWith(peerId)) {
+        if (typeof pc.restartIce === 'function') {
+          pc.restartIce();
+        }
+        void this.negotiatePeer(peerId, session);
+      }
     };
 
+    pc.onconnectionstatechange = handleConnChange;
+    pc.oniceconnectionstatechange = handleConnChange;
+
     pc.ontrack = (ev) => {
-      const [remoteStream] = ev.streams;
-      if (!remoteStream) return;
-      audioEl.srcObject = remoteStream;
+      session.hasRemoteTrack = true;
+      const incomingStream = ev.streams && ev.streams[0] ? ev.streams[0] : null;
+      if (incomingStream) {
+        audioEl.srcObject = incomingStream;
+      } else {
+        if (!remoteStream.getTracks().some((t) => t.id === ev.track.id)) {
+          remoteStream.addTrack(ev.track);
+        }
+        audioEl.srcObject = remoteStream;
+      }
+
+      const activeStream = (audioEl.srcObject as MediaStream) || remoteStream;
       void audioEl.play().catch(() => {});
 
       session.analyserCleanup?.();
+      // Dùng bản clone của track cho AnalyserNode để tránh lỗi WebView Android nuốt luồng <audio>
+      let meterStream = activeStream;
+      try {
+        if (typeof ev.track?.clone === 'function') {
+          meterStream = new MediaStream([ev.track.clone()]);
+        }
+      } catch {
+        meterStream = activeStream;
+      }
+
       session.analyserCleanup = this.attachSpeechMeter(
-        remoteStream,
-        (speaking) => {
+        meterStream,
+        (speaking, rawAvg) => {
+          if (rawAvg > 6) {
+            session.lastRealRtcAudioMs = Date.now();
+            if (
+              Date.now() >= session.relayPlayingUntilMs &&
+              audioEl.volume !== 1.0
+            ) {
+              audioEl.volume = 1.0;
+            }
+          }
           const peerPlayer = this.state.snapshot?.players.find(
             (p) => p.id === peerId,
           );
@@ -749,6 +1052,7 @@ export class OnlineRoomController {
             speaking: allowed,
           });
         },
+        true,
       );
 
       this.syncRemoteAudioMuting(this.state.snapshot, this.state.speakerMuted);
@@ -758,24 +1062,41 @@ export class OnlineRoomController {
     return session;
   }
 
-  private async createAndSendOffer(
+  private async negotiatePeer(
     peerId: string,
     session: PeerSession,
   ): Promise<void> {
+    if (
+      session.makingOffer ||
+      session.isSettingRemoteAnswerPending ||
+      session.pc.signalingState !== 'stable'
+    ) {
+      session.negotiationQueued = true;
+      return;
+    }
+
     try {
+      session.makingOffer = true;
       const offer = await session.pc.createOffer({
         offerToReceiveAudio: true,
       });
+      if (session.pc.signalingState !== 'stable') {
+        session.negotiationQueued = true;
+        return;
+      }
       await session.pc.setLocalDescription(offer);
-      if (offer.sdp) {
+      const sdp = session.pc.localDescription?.sdp ?? offer.sdp;
+      if (sdp) {
         this.send({
           type: 'WEBRTC_SIGNAL',
           toPlayerId: peerId,
-          payload: { kind: 'offer', sdp: offer.sdp },
+          payload: { kind: 'offer', sdp },
         });
       }
     } catch {
-      // Bỏ qua lỗi thương lượng tạm thời
+      // Sẽ tự thử lại khi trạng thái ổn định
+    } finally {
+      session.makingOffer = false;
     }
   }
 
@@ -783,41 +1104,80 @@ export class OnlineRoomController {
     fromPlayerId: string,
     payload: WebRtcSignalPayload,
   ): Promise<void> {
-    // Kể cả khi người dùng chưa bật mic nói, vẫn nhận kết nối để NGHE bạn bè trong phòng nói chuyện!
     const session = this.getOrCreatePeerSession(fromPlayerId);
     const { pc } = session;
 
     try {
       if (payload.kind === 'offer') {
+        const readyForOffer =
+          !session.makingOffer &&
+          (pc.signalingState === 'stable' ||
+            session.isSettingRemoteAnswerPending);
+        const offerCollision = !readyForOffer;
+        const polite = this.isPoliteWith(fromPlayerId);
+
+        session.ignoreOffer = !polite && offerCollision;
+        if (session.ignoreOffer) {
+          return;
+        }
+
+        if (offerCollision) {
+          try {
+            await pc.setLocalDescription({ type: 'rollback' });
+          } catch {
+            // Trình duyệt tự xử lý rollback trong setRemoteDescription
+          }
+        }
+
+        if (this.localStream) {
+          await this.attachLocalTracksToPeer(fromPlayerId, session);
+        }
+
         await pc.setRemoteDescription({ type: 'offer', sdp: payload.sdp });
         await this.flushPendingIce(session);
+
         const answer = await pc.createAnswer();
         await pc.setLocalDescription(answer);
-        if (answer.sdp) {
+        const sdp = pc.localDescription?.sdp ?? answer.sdp;
+        if (sdp) {
           this.send({
             type: 'WEBRTC_SIGNAL',
             toPlayerId: fromPlayerId,
-            payload: { kind: 'answer', sdp: answer.sdp },
+            payload: { kind: 'answer', sdp },
           });
         }
         return;
       }
 
       if (payload.kind === 'answer') {
-        if (pc.signalingState === 'have-local-offer') {
+        if (session.ignoreOffer || pc.signalingState !== 'have-local-offer') {
+          return;
+        }
+        session.isSettingRemoteAnswerPending = true;
+        try {
           await pc.setRemoteDescription({ type: 'answer', sdp: payload.sdp });
-          await this.flushPendingIce(session);
+        } finally {
+          session.isSettingRemoteAnswerPending = false;
+        }
+        await this.flushPendingIce(session);
+        if (
+          session.negotiationQueued &&
+          (pc.signalingState as RTCSignalingState) === 'stable'
+        ) {
+          session.negotiationQueued = false;
+          void this.negotiatePeer(fromPlayerId, session);
         }
         return;
       }
 
       if (payload.kind === 'ice') {
+        if (session.ignoreOffer) return;
         const candidateInit: RTCIceCandidateInit = {
           candidate: payload.candidate,
           sdpMid: payload.sdpMid,
           sdpMLineIndex: payload.sdpMLineIndex,
         };
-        if (pc.remoteDescription) {
+        if (pc.remoteDescription && pc.remoteDescription.type) {
           await pc.addIceCandidate(candidateInit);
         } else {
           session.pendingIce.push(candidateInit);
@@ -839,6 +1199,208 @@ export class OnlineRoomController {
         }
       }
     }
+  }
+
+  // ==================== KÊNH THOẠI DỰ PHÒNG G.711 µ-LAW QUA WEBSOCKET (XUYÊN MỌI NAT 4G/5G) ====================
+
+  private attachRelayVoiceCapture(stream: MediaStream): (() => void) | null {
+    try {
+      const ctx = this.ensureVoiceAudioContext();
+      if (!ctx || typeof ctx.createScriptProcessor !== 'function') return null;
+      if (ctx.state === 'suspended') {
+        void ctx.resume().catch(() => {});
+      }
+
+      const source = ctx.createMediaStreamSource(stream);
+      const processor = ctx.createScriptProcessor(4096, 1, 1);
+      const muteSink = ctx.createGain();
+      muteSink.gain.value = 0;
+
+      source.connect(processor);
+      processor.connect(muteSink);
+      muteSink.connect(ctx.destination);
+
+      let pending = new Float32Array(0);
+      let hangoverFrames = 0;
+
+      processor.onaudioprocess = (ev) => {
+        if (
+          !this.state.localMicEffective ||
+          !this.ws ||
+          this.ws.readyState !== WebSocket.OPEN
+        ) {
+          if (pending.length > 0) pending = new Float32Array(0);
+          hangoverFrames = 0;
+          return;
+        }
+
+        const snap = this.state.snapshot;
+        if (!snap) return;
+        const otherConnected = snap.players.filter(
+          (p) => p.id !== snap.myPlayerId && p.connected,
+        );
+        if (otherConnected.length === 0) return;
+
+        const inputData = ev.inputBuffer.getChannelData(0);
+        const downsampled = downsampleFloat32(
+          inputData,
+          ev.inputBuffer.sampleRate,
+          VOICE_RELAY_SAMPLE_RATE,
+        );
+        if (downsampled.length === 0) return;
+
+        const merged = new Float32Array(pending.length + downsampled.length);
+        merged.set(pending, 0);
+        merged.set(downsampled, pending.length);
+
+        let offset = 0;
+        while (offset + VOICE_RELAY_FRAME_SAMPLES <= merged.length) {
+          const frame = merged.subarray(
+            offset,
+            offset + VOICE_RELAY_FRAME_SAMPLES,
+          );
+          offset += VOICE_RELAY_FRAME_SAMPLES;
+
+          const rms = computeRmsEnergy(frame);
+          if (rms >= RELAY_VAD_RMS_THRESHOLD) {
+            hangoverFrames = RELAY_VAD_HANGOVER_FRAMES;
+          } else if (hangoverFrames > 0) {
+            hangoverFrames -= 1;
+          } else {
+            continue;
+          }
+
+          // Tránh tràn hàng đợi nếu mạng đang nghẽn nặng
+          if (this.ws.bufferedAmount > 96_000) {
+            continue;
+          }
+
+          const encoded = encodeMuLawBase64(frame);
+          this.relaySeq = (this.relaySeq + 1) % 1_000_000;
+          this.send({
+            type: 'VOICE_AUDIO_CHUNK',
+            seq: this.relaySeq,
+            sampleRate: VOICE_RELAY_SAMPLE_RATE,
+            data: encoded,
+          });
+        }
+
+        pending =
+          offset < merged.length
+            ? merged.slice(offset)
+            : new Float32Array(0);
+      };
+
+      return () => {
+        processor.onaudioprocess = null;
+        try {
+          source.disconnect();
+          processor.disconnect();
+          muteSink.disconnect();
+        } catch {
+          // Bỏ qua
+        }
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  private handleIncomingVoiceRelayChunk(
+    fromPlayerId: string,
+    sampleRate: number,
+    base64Data: string,
+  ): void {
+    const snap = this.state.snapshot;
+    if (!snap || fromPlayerId === snap.myPlayerId) return;
+
+    const sender = snap.players.find((p) => p.id === fromPlayerId);
+    if (!sender || sender.micLocked) return;
+
+    // Luôn hiển thị hiệu ứng sóng âm người đang nói trên giao diện sảnh chờ
+    this.markRelayPeerSpeaking(fromPlayerId);
+
+    if (this.state.speakerMuted) return;
+
+    const session = this.peers.get(fromPlayerId);
+    const nowMs = Date.now();
+    // Chỉ bỏ qua kênh Relay khi WebRTC P2P đã CHỨNG MINH thực sự đang phát âm thanh giải mã ra loa!
+    const rtcProvenActive = Boolean(
+      session &&
+        !session.audioEl.paused &&
+        nowMs >= session.relayPlayingUntilMs &&
+        nowMs - session.lastRealRtcAudioMs < 2200,
+    );
+    if (rtcProvenActive) {
+      return;
+    }
+
+    const ctx = this.ensureVoiceAudioContext();
+    if (!ctx) return;
+    if (ctx.state === 'suspended') {
+      void ctx.resume().catch(() => {});
+    }
+
+    const pcm = decodeMuLawBase64(base64Data);
+    if (pcm.length === 0) return;
+
+    const validRate =
+      sampleRate >= 8000 && sampleRate <= 24000
+        ? sampleRate
+        : VOICE_RELAY_SAMPLE_RATE;
+
+    try {
+      const audioBuf = ctx.createBuffer(1, pcm.length, validRate);
+      const ch = audioBuf.getChannelData(0);
+      // Khuếch đại nhẹ 1.25x qua bộ nén (DynamicsCompressor) để nghe trên loa thoại điện thoại to và rõ
+      for (let i = 0; i < pcm.length; i++) {
+        ch[i] = Math.max(-1, Math.min(1, pcm[i] * 1.25));
+      }
+
+      const nowSec = ctx.currentTime;
+      let startAt = this.relayNextPlayTime.get(fromPlayerId) ?? 0;
+      if (startAt < nowSec) {
+        // Đệm 75ms ở đầu câu nói giúp các gói 100ms nối đuôi mượt không bị khựng tiếng
+        startAt = nowSec + 0.075;
+      } else if (startAt > nowSec + 0.6) {
+        // Chống trễ tích lũy nếu mạng vừa giật cục
+        startAt = nowSec + 0.09;
+      }
+
+      const endAt = startAt + audioBuf.duration;
+      this.relayNextPlayTime.set(fromPlayerId, endAt);
+
+      if (session) {
+        session.relayPlayingUntilMs =
+          nowMs + Math.ceil((endAt - nowSec) * 1000) + 180;
+        session.audioEl.volume = 0;
+      }
+
+      const bufSource = ctx.createBufferSource();
+      bufSource.buffer = audioBuf;
+      bufSource.connect(this.voiceCompressor ?? ctx.destination);
+      bufSource.onended = () => {
+        if (session && Date.now() >= session.relayPlayingUntilMs - 30) {
+          session.audioEl.volume = 1.0;
+        }
+      };
+      bufSource.start(startAt);
+    } catch {
+      // Bỏ qua nếu AudioContext chưa sẵn sàng
+    }
+  }
+
+  private markRelayPeerSpeaking(peerId: string): void {
+    this.updatePeerVoiceState(peerId, { connected: true, speaking: true });
+    const prevTimer = this.relaySpeakingTimers.get(peerId);
+    if (prevTimer !== undefined) {
+      window.clearTimeout(prevTimer);
+    }
+    const timer = window.setTimeout(() => {
+      this.relaySpeakingTimers.delete(peerId);
+      this.updatePeerVoiceState(peerId, { speaking: false });
+    }, 280);
+    this.relaySpeakingTimers.set(peerId, timer);
   }
 
   private updatePeerVoiceState(
@@ -863,24 +1425,27 @@ export class OnlineRoomController {
 
   private attachSpeechMeter(
     stream: MediaStream,
-    onSpeakingChange: (speaking: boolean) => void,
+    onSpeakingChange: (speaking: boolean, rawAvg: number) => void,
+    pullThroughZeroGain = false,
   ): (() => void) | null {
     try {
-      const AudioCtx =
-        window.AudioContext ||
-        (window as unknown as { webkitAudioContext?: typeof AudioContext })
-          .webkitAudioContext;
-      if (!AudioCtx) return null;
-      if (!this.meterCtx) {
-        this.meterCtx = new AudioCtx();
+      const ctx = this.ensureVoiceAudioContext();
+      if (!ctx) return null;
+      if (ctx.state === 'suspended') {
+        void ctx.resume().catch(() => {});
       }
-      if (this.meterCtx.state === 'suspended') {
-        void this.meterCtx.resume().catch(() => {});
-      }
-      const source = this.meterCtx.createMediaStreamSource(stream);
-      const analyser = this.meterCtx.createAnalyser();
+      const source = ctx.createMediaStreamSource(stream);
+      const analyser = ctx.createAnalyser();
       analyser.fftSize = 256;
       source.connect(analyser);
+
+      let silentPull: GainNode | null = null;
+      if (pullThroughZeroGain) {
+        silentPull = ctx.createGain();
+        silentPull.gain.value = 0;
+        analyser.connect(silentPull);
+        silentPull.connect(ctx.destination);
+      }
 
       const buf = new Uint8Array(analyser.frequencyBinCount);
       let lastSpeaking = false;
@@ -892,17 +1457,19 @@ export class OnlineRoomController {
           sum += buf[i];
         }
         const avg = sum / buf.length;
-        const isSpeaking = avg > 16;
-        if (isSpeaking !== lastSpeaking) {
+        const isSpeaking = avg > 12;
+        if (isSpeaking !== lastSpeaking || avg > 6) {
           lastSpeaking = isSpeaking;
-          onSpeakingChange(isSpeaking);
+          onSpeakingChange(isSpeaking, avg);
         }
-      }, 180);
+      }, 150);
 
       return () => {
         window.clearInterval(timer);
         try {
           source.disconnect();
+          analyser.disconnect();
+          silentPull?.disconnect();
         } catch {
           // Bỏ qua
         }
@@ -913,11 +1480,26 @@ export class OnlineRoomController {
   }
 
   private closePeer(peerId: string): void {
+    const speakTimer = this.relaySpeakingTimers.get(peerId);
+    if (speakTimer !== undefined) {
+      window.clearTimeout(speakTimer);
+      this.relaySpeakingTimers.delete(peerId);
+    }
+    this.relayNextPlayTime.delete(peerId);
+
     const session = this.peers.get(peerId);
     if (!session) return;
     session.analyserCleanup?.();
+    try {
+      for (const t of session.remoteStream.getTracks()) {
+        t.stop();
+      }
+    } catch {
+      // Bỏ qua
+    }
     session.audioEl.pause();
     session.audioEl.srcObject = null;
+    session.audioEl.remove();
     try {
       session.pc.close();
     } catch {
@@ -933,6 +1515,15 @@ export class OnlineRoomController {
     for (const [peerId] of this.peers) {
       this.closePeer(peerId);
     }
+    for (const [, timer] of this.relaySpeakingTimers) {
+      window.clearTimeout(timer);
+    }
+    this.relaySpeakingTimers.clear();
+    this.relayNextPlayTime.clear();
+
+    this.relayCaptureCleanup?.();
+    this.relayCaptureCleanup = null;
+
     this.localMeterCleanup?.();
     this.localMeterCleanup = null;
 
